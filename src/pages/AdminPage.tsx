@@ -1,16 +1,17 @@
 import React, { useState, useEffect, useCallback } from "react";
-import { Link, Navigate } from "react-router-dom";
+import { Link, Navigate, useLocation } from "react-router-dom";
 import { useUser, useAuth } from "@clerk/react";
 import { useAtelier, ShowcaseImages } from "@/context/AtelierContext";
 import CdnImageUploader from "@/components/CdnImageUploader";
 import {
+  AtelierFilm,
   Creation,
   LineCategory,
   SilhouetteMood,
   BridalCut,
 } from "@/data/collections";
 
-type AdminTab = "catalog" | "landing" | "users" | "newsletter";
+type AdminTab = "catalog" | "landing" | "films" | "roles" | "newsletter";
 
 interface ClerkAdminUser {
   id: string;
@@ -28,12 +29,26 @@ export default function AdminPage() {
     creations,
     addCreation,
     deleteCreation,
+    films,
+    addFilm,
+    deleteFilm,
     landingConfig,
     updateLandingConfig,
     subscribers,
   } = useAtelier();
 
-  const [activeTab, setActiveTab] = useState<AdminTab>("catalog");
+  const { pathname } = useLocation();
+  const segment = pathname.replace(/^\/admin\/?/, "").split("/")[0];
+  const validTabs: AdminTab[] = [
+    "catalog",
+    "landing",
+    "films",
+    "roles",
+    "newsletter",
+  ];
+  const activeTab: AdminTab = validTabs.includes(segment as AdminTab)
+    ? (segment as AdminTab)
+    : "catalog";
 
   // Catalog Form State
   const [title, setTitle] = useState("");
@@ -53,6 +68,16 @@ export default function AdminPage() {
   // Landing Config Draft
   const [draftLanding, setDraftLanding] = useState(landingConfig);
   const [landingNotice, setLandingNotice] = useState("");
+
+  // Films Form State
+  const [filmTitle, setFilmTitle] = useState("");
+  const [filmChapter, setFilmChapter] = useState("Chapter IV · Runway Monograph");
+  const [filmDuration, setFilmDuration] = useState("03:15");
+  const [filmLocation, setFilmLocation] = useState("Manila · Pangasinan");
+  const [filmVideoUrl, setFilmVideoUrl] = useState("");
+  const [filmPoster, setFilmPoster] = useState("/images/hero-couture.jpg");
+  const [filmSynopsis, setFilmSynopsis] = useState("");
+  const [filmNotice, setFilmNotice] = useState("");
 
   // Users & Roles State
   const [usersList, setUsersList] = useState<ClerkAdminUser[]>([]);
@@ -107,7 +132,7 @@ export default function AdminPage() {
   }, [getToken, user]);
 
   useEffect(() => {
-    if (activeTab === "users" && isAdmin) {
+    if (activeTab === "roles" && isAdmin) {
       fetchUsers();
     }
   }, [activeTab, isAdmin, fetchUsers]);
@@ -115,7 +140,7 @@ export default function AdminPage() {
   if (!isLoaded) {
     return (
       <main className="mx-auto max-w-6xl px-6 py-24 text-center">
-        <p className="text-[10px] uppercase tracking-[0.3em] text-[#A6895B]">
+        <p className="text-[11px] uppercase tracking-[0.3em] text-[#7D633A]">
           Verifying Atelier Credentials...
         </p>
       </main>
@@ -129,24 +154,28 @@ export default function AdminPage() {
   if (!isAdmin) {
     return (
       <main className="mx-auto max-w-3xl px-6 py-24 text-center">
-        <p className="text-[10px] uppercase tracking-[0.32em] text-[#A6895B]">
+        <p className="text-[11px] uppercase tracking-[0.32em] text-[#7D633A]">
           Restricted Area
         </p>
         <h1 className="mt-3 font-editorial text-4xl text-[#161412]">
           Atelier Administration Only
         </h1>
-        <p className="mt-4 text-xs leading-relaxed text-[#6E675F]">
+        <p className="mt-4 text-xs leading-relaxed text-[#4A443E]">
           This portal is reserved exclusively for Rian Fernandez Atelier
           administrators.
         </p>
         <Link
           to="/profile"
-          className="mt-8 inline-block border-b border-[#161412] pb-1 text-[11px] uppercase tracking-[0.24em] text-[#161412] hover:text-[#A6895B]"
+          className="mt-8 inline-block border-b border-[#161412] pb-1 text-[11px] uppercase tracking-[0.24em] text-[#161412] hover:text-[#7D633A]"
         >
           Return to Client Dossier
         </Link>
       </main>
     );
+  }
+
+  if (!validTabs.includes(segment as AdminTab)) {
+    return <Navigate to="/admin/catalog" replace />;
   }
 
   const handleAddCreation = (e: React.FormEvent) => {
@@ -276,30 +305,33 @@ export default function AdminPage() {
         </Link>
       </div>
 
-      {/* Editorial Tabs */}
-      <div className="mt-8 flex flex-wrap gap-3 border-b border-[#161412]/10 pb-5">
+      {/* Editorial Clean-URL Tabs */}
+      <nav
+        aria-label="Admin sections"
+        className="mt-8 flex flex-wrap gap-2 border-b border-[#161412]/10 pb-5 sm:gap-3"
+      >
         {(
           [
-            { id: "catalog", label: `Catalog (${creations.length})` },
-            { id: "landing", label: "Landing Page Content" },
-            { id: "users", label: "Users & Roles" },
-            { id: "newsletter", label: `Newsletter (${subscribers.length})` },
+            { id: "catalog", to: "/admin/catalog", label: `Catalog (${creations.length})` },
+            { id: "landing", to: "/admin/landing", label: "Landing Page Content" },
+            { id: "films", to: "/admin/films", label: `Films (${films.length})` },
+            { id: "roles", to: "/admin/roles", label: "Users & Roles" },
+            { id: "newsletter", to: "/admin/newsletter", label: `Newsletter (${subscribers.length})` },
           ] as const
         ).map((tab) => (
-          <button
+          <Link
             key={tab.id}
-            type="button"
-            onClick={() => setActiveTab(tab.id)}
-            className={`px-5 py-2.5 text-[10px] uppercase tracking-[0.22em] transition-colors ${
+            to={tab.to}
+            className={`px-3.5 py-2 text-[10px] uppercase tracking-[0.18em] transition-colors sm:px-5 sm:py-2.5 sm:text-[11px] sm:tracking-[0.2em] ${
               activeTab === tab.id
                 ? "bg-[#161412] text-[#FAF8F5]"
-                : "border border-[#161412]/15 text-[#6E675F] hover:border-[#161412] hover:text-[#161412]"
+                : "border border-[#161412]/20 text-[#4A443E] hover:border-[#161412] hover:text-[#161412]"
             }`}
           >
             {tab.label}
-          </button>
+          </Link>
         ))}
-      </div>
+      </nav>
 
       {/* TAB 1: CATALOG MANAGER */}
       {activeTab === "catalog" && (
@@ -462,28 +494,28 @@ export default function AdminPage() {
               {creations.map((item) => (
                 <div
                   key={item.id}
-                  className="flex items-center justify-between gap-4 py-4"
+                  className="flex flex-col justify-between gap-3 py-4 sm:flex-row sm:items-center sm:gap-4"
                 >
-                  <div className="flex items-center gap-4">
+                  <div className="flex min-w-0 items-center gap-4">
                     <img
                       src={item.image}
                       alt={item.title}
-                      className="h-16 w-12 object-cover bg-[#F3EFEA]"
+                      className="h-16 w-12 shrink-0 object-cover bg-[#F3EFEA]"
                     />
-                    <div>
-                      <p className="text-[9px] uppercase tracking-[0.22em] text-[#A6895B]">
+                    <div className="min-w-0">
+                      <p className="text-[9px] uppercase tracking-[0.22em] text-[#7D633A]">
                         {item.line.toUpperCase()} · {item.seasonYear}
                       </p>
-                      <h3 className="font-editorial text-xl text-[#161412]">
+                      <h3 className="truncate font-editorial text-xl text-[#161412]">
                         {item.title}
                       </h3>
-                      <p className="text-xs text-[#6E675F]">{item.subtitle}</p>
+                      <p className="truncate text-xs text-[#4A443E]">{item.subtitle}</p>
                     </div>
                   </div>
                   <button
                     type="button"
                     onClick={() => deleteCreation(item.id)}
-                    className="text-[10px] uppercase tracking-[0.2em] text-[#9E3B33] hover:underline"
+                    className="self-start text-[10px] uppercase tracking-[0.2em] text-[#9E3B33] hover:underline sm:self-center"
                   >
                     Remove
                   </button>
@@ -713,8 +745,176 @@ export default function AdminPage() {
         </form>
       )}
 
-      {/* TAB 3: USERS & ROLES */}
-      {activeTab === "users" && (
+      {/* TAB 3: ATELIER FILMS MANAGER */}
+      {activeTab === "films" && (
+        <div className="mt-10 grid grid-cols-1 gap-12 lg:grid-cols-12">
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              const newFilm: AtelierFilm = {
+                id: `film-${Date.now()}`,
+                title: filmTitle.trim(),
+                chapter: filmChapter.trim(),
+                duration: filmDuration.trim(),
+                location: filmLocation.trim(),
+                synopsis: filmSynopsis.trim(),
+                posterImage: filmPoster,
+                videoUrl: filmVideoUrl.trim(),
+              };
+              addFilm(newFilm);
+              setFilmTitle("");
+              setFilmVideoUrl("");
+              setFilmSynopsis("");
+              setFilmNotice(`"${newFilm.title}" published to Atelier Films.`);
+            }}
+            className="border border-[#161412]/12 bg-[#F3EFEA] p-7 sm:p-9 lg:col-span-5 space-y-5"
+          >
+            <h2 className="font-editorial text-2xl text-[#161412]">
+              Publish New Film
+            </h2>
+
+            <div>
+              <label className="block text-[10px] uppercase tracking-[0.22em] text-[#4A443E]">
+                Film Title
+              </label>
+              <input
+                type="text"
+                required
+                value={filmTitle}
+                onChange={(e) => setFilmTitle(e.target.value)}
+                placeholder="e.g. La Couronne — Runway Presentation"
+                className="mt-1.5 w-full border-b border-[#161412]/25 bg-transparent py-2 text-sm outline-none focus:border-[#7D633A]"
+              />
+            </div>
+
+            <div>
+              <label className="block text-[10px] uppercase tracking-[0.22em] text-[#4A443E]">
+                Video URL (Vimeo, YouTube, or MP4)
+              </label>
+              <input
+                type="url"
+                required
+                value={filmVideoUrl}
+                onChange={(e) => setFilmVideoUrl(e.target.value)}
+                placeholder="https://vimeo.com/... or https://youtube.com/watch?v=..."
+                className="mt-1.5 w-full border-b border-[#161412]/25 bg-transparent py-2 text-xs outline-none focus:border-[#7D633A]"
+              />
+            </div>
+
+            <div className="grid grid-cols-2 gap-4">
+              <div>
+                <label className="block text-[10px] uppercase tracking-[0.22em] text-[#4A443E]">
+                  Chapter
+                </label>
+                <input
+                  type="text"
+                  value={filmChapter}
+                  onChange={(e) => setFilmChapter(e.target.value)}
+                  className="mt-1.5 w-full border-b border-[#161412]/25 bg-transparent py-2 text-xs outline-none"
+                />
+              </div>
+              <div>
+                <label className="block text-[10px] uppercase tracking-[0.22em] text-[#4A443E]">
+                  Duration
+                </label>
+                <input
+                  type="text"
+                  value={filmDuration}
+                  onChange={(e) => setFilmDuration(e.target.value)}
+                  className="mt-1.5 w-full border-b border-[#161412]/25 bg-transparent py-2 text-xs outline-none"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-[10px] uppercase tracking-[0.22em] text-[#4A443E]">
+                Location
+              </label>
+              <input
+                type="text"
+                value={filmLocation}
+                onChange={(e) => setFilmLocation(e.target.value)}
+                className="mt-1.5 w-full border-b border-[#161412]/25 bg-transparent py-2 text-xs outline-none"
+              />
+            </div>
+
+            <CdnImageUploader
+              label="Film Poster Cover"
+              value={filmPoster}
+              onChange={setFilmPoster}
+              slugHint={filmTitle || "atelier-film"}
+            />
+
+            <div>
+              <label className="block text-[10px] uppercase tracking-[0.22em] text-[#4A443E]">
+                Synopsis
+              </label>
+              <textarea
+                rows={2}
+                required
+                value={filmSynopsis}
+                onChange={(e) => setFilmSynopsis(e.target.value)}
+                placeholder="Brief editorial description of the runway or atelier film..."
+                className="mt-1.5 w-full border border-[#161412]/20 bg-transparent p-2.5 text-xs outline-none focus:border-[#7D633A]"
+              />
+            </div>
+
+            {filmNotice && (
+              <p className="text-xs text-[#7D633A]">{filmNotice}</p>
+            )}
+
+            <button
+              type="submit"
+              className="w-full bg-[#161412] py-3.5 text-[11px] uppercase tracking-[0.24em] text-[#FAF8F5] hover:bg-[#7D633A]"
+            >
+              Publish Film Post
+            </button>
+          </form>
+
+          <div className="lg:col-span-7 space-y-4">
+            <h2 className="font-editorial text-2xl text-[#161412]">
+              Published Films ({films.length})
+            </h2>
+            <div className="divide-y divide-[#161412]/10 border-y border-[#161412]/10">
+              {films.map((film) => (
+                <div
+                  key={film.id}
+                  className="flex flex-col justify-between gap-3 py-4 sm:flex-row sm:items-center sm:gap-4"
+                >
+                  <div className="flex min-w-0 items-center gap-4">
+                    <img
+                      src={film.posterImage}
+                      alt={film.title}
+                      className="h-14 w-20 shrink-0 object-cover bg-[#F3EFEA]"
+                    />
+                    <div className="min-w-0">
+                      <p className="text-[10px] uppercase tracking-[0.2em] text-[#7D633A]">
+                        {film.chapter} · {film.duration}
+                      </p>
+                      <h3 className="truncate font-editorial text-xl text-[#161412]">
+                        {film.title}
+                      </h3>
+                      <p className="truncate text-xs text-[#4A443E]">
+                        {film.videoUrl ? film.videoUrl : "No video URL attached yet"}
+                      </p>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => deleteFilm(film.id)}
+                    className="self-start text-[10px] uppercase tracking-[0.2em] text-[#9E3B33] hover:underline sm:self-center"
+                  >
+                    Remove
+                  </button>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* TAB 4: USERS & ROLES */}
+      {activeTab === "roles" && (
         <div className="mt-10 border border-[#161412]/12 bg-[#FAF8F5] p-8">
           <div className="flex items-center justify-between border-b border-[#161412]/10 pb-4">
             <h2 className="font-editorial text-3xl text-[#161412]">

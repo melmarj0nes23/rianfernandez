@@ -107,20 +107,21 @@ export default function ProfilePage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
-          {isAdmin && (
+          {isAdmin ? (
             <Link
-              to="/admin"
-              className="border border-[#A6895B] bg-[#F3EFEA] px-6 py-3 text-[10px] uppercase tracking-[0.24em] text-[#161412] transition-colors hover:bg-[#A6895B] hover:text-[#FAF8F5]"
+              to="/admin/catalog"
+              className="border border-[#7D633A] bg-[#F3EFEA] px-6 py-3 text-[11px] uppercase tracking-[0.22em] text-[#161412] transition-colors hover:bg-[#7D633A] hover:text-[#FAF8F5]"
             >
               Admin Atelier →
             </Link>
+          ) : (
+            <Link
+              to="/book-an-appointment"
+              className="bg-[#161412] px-6 py-3 text-[10px] uppercase tracking-[0.24em] text-[#FAF8F5] transition-colors hover:bg-[#A6895B]"
+            >
+              Book Private Salon
+            </Link>
           )}
-          <Link
-            to="/book-an-appointment"
-            className="bg-[#161412] px-6 py-3 text-[10px] uppercase tracking-[0.24em] text-[#FAF8F5] transition-colors hover:bg-[#A6895B]"
-          >
-            Book Private Salon
-          </Link>
           <button
             type="button"
             onClick={() => signOut({ redirectUrl: "/" })}
@@ -134,7 +135,7 @@ export default function ProfilePage() {
       {/* Main Grid: Left = Client Details & Measurements, Right = Fitting Selection & Atelier Bag */}
       <div className="mt-12 grid grid-cols-1 gap-12 lg:grid-cols-12">
         {/* Client Details & Bespoke Measurements */}
-        <section className="border border-[#161412]/12 bg-[#F3EFEA] p-7 sm:p-10 lg:col-span-6">
+        <section className="border border-[#161412]/12 bg-[#F3EFEA] p-5 sm:p-10 lg:col-span-6">
           <p className="text-[10px] uppercase tracking-[0.28em] text-[#A6895B]">
             Client Profile
           </p>

@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useState, useEffect } from "react";
-import { CREATIONS, Creation, CurrencyCode } from "@/data/collections";
+import { ATELIER_FILMS, AtelierFilm, CREATIONS, Creation, CurrencyCode } from "@/data/collections";
 import { BagItem } from "@/components/SelectionDrawer";
 
 export interface ShowcaseImages {
@@ -77,6 +77,9 @@ interface AtelierContextValue {
   addCreation: (c: Creation) => void;
   updateCreation: (c: Creation) => void;
   deleteCreation: (id: string) => void;
+  films: AtelierFilm[];
+  addFilm: (f: AtelierFilm) => void;
+  deleteFilm: (id: string) => void;
   landingConfig: LandingConfig;
   updateLandingConfig: (cfg: LandingConfig) => void;
   subscribers: string[];
@@ -100,6 +103,7 @@ const AtelierContext = createContext<AtelierContextValue | null>(null);
 
 const STORAGE_KEYS = {
   creations: "rf_atelier_creations_v1",
+  films: "rf_atelier_films_v1",
   landing: "rf_atelier_landing_v1",
   subscribers: "rf_atelier_subscribers_v1",
 };
@@ -110,6 +114,14 @@ export function AtelierProvider({ children }: { children: React.ReactNode }) {
     try {
       const saved = localStorage.getItem(STORAGE_KEYS.creations);
       return saved !== null ? JSON.parse(saved) : CREATIONS;
+    } catch {
+      return [];
+    }
+  });
+  const [films, setFilms] = useState<AtelierFilm[]>(() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEYS.films);
+      return saved !== null ? JSON.parse(saved) : ATELIER_FILMS;
     } catch {
       return [];
     }
@@ -149,6 +161,14 @@ export function AtelierProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     try {
+      localStorage.setItem(STORAGE_KEYS.films, JSON.stringify(films));
+    } catch {
+      // ignore storage quota errors
+    }
+  }, [films]);
+
+  useEffect(() => {
+    try {
       localStorage.setItem(STORAGE_KEYS.landing, JSON.stringify(landingConfig));
     } catch {
       // ignore storage quota errors
@@ -168,6 +188,10 @@ export function AtelierProvider({ children }: { children: React.ReactNode }) {
     setCreations((prev) => prev.map((item) => (item.id === c.id ? c : item)));
   const deleteCreation = (id: string) =>
     setCreations((prev) => prev.filter((item) => item.id !== id));
+
+  const addFilm = (f: AtelierFilm) => setFilms((prev) => [f, ...prev]);
+  const deleteFilm = (id: string) =>
+    setFilms((prev) => prev.filter((item) => item.id !== id));
 
   const updateLandingConfig = (cfg: LandingConfig) => setLandingConfig(cfg);
 
@@ -240,6 +264,9 @@ export function AtelierProvider({ children }: { children: React.ReactNode }) {
         addCreation,
         updateCreation,
         deleteCreation,
+        films,
+        addFilm,
+        deleteFilm,
         landingConfig,
         updateLandingConfig,
         subscribers,

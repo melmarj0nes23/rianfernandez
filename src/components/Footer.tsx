@@ -78,23 +78,16 @@ export default function Footer() {
 
           {/* Column 3: Salons */}
           <div>
-            <div className="flex items-center gap-2.5">
-              <img
-                src="/images/rf-logo.png"
-                alt="Rian Fernandez Atelier"
-                className="h-5 w-auto object-contain"
-              />
-              <h4 className="text-[10px] uppercase tracking-[0.26em] text-[#161412]">
-                Client Care &amp; Salons
-              </h4>
-            </div>
-            <p className="mt-4 text-xs leading-relaxed text-[#6E675F]">
+            <h4 className="text-[11px] font-medium uppercase tracking-[0.24em] text-[#161412]">
+              Client Care &amp; Salons
+            </h4>
+            <p className="mt-4 text-xs leading-relaxed text-[#4A443E]">
               20 Namtan Bldg., National Road, Alcala, 2425 Pangasinan, Philippines
             </p>
-            <div className="mt-3 space-y-1 text-xs">
+            <div className="mt-3 space-y-1.5 text-xs">
               <a
                 href="mailto:rianfernandez888@gmail.com"
-                className="block text-[#161412] underline decoration-[#161412]/30 underline-offset-4 hover:text-[#A6895B]"
+                className="block text-[#161412] underline decoration-[#161412]/40 underline-offset-4 hover:text-[#7D633A]"
               >
                 rianfernandez888@gmail.com
               </a>
@@ -102,7 +95,7 @@ export default function Footer() {
                 href="https://wa.me/639275642888"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block text-[#161412] underline decoration-[#161412]/30 underline-offset-4 hover:text-[#A6895B]"
+                className="block text-[#161412] underline decoration-[#161412]/40 underline-offset-4 hover:text-[#7D633A]"
               >
                 WhatsApp: +63 927 564 2888
               </a>
@@ -111,21 +104,21 @@ export default function Footer() {
 
           {/* Column 4: The Inner Circle */}
           <div>
-            <h4 className="text-[10px] uppercase tracking-[0.26em] text-[#161412]">
+            <h4 className="text-[11px] font-medium uppercase tracking-[0.24em] text-[#161412]">
               The Inner Circle
             </h4>
-            <p className="mt-4 text-xs leading-relaxed text-[#6E675F]">
+            <p className="mt-4 text-xs leading-relaxed text-[#4A443E]">
               Receive private dispatches on seasonal couture presentations and
               trunk shows.
             </p>
             {joined ? (
-              <p className="mt-4 text-[11px] uppercase tracking-[0.2em] text-[#A6895B]">
+              <p className="mt-4 text-xs uppercase tracking-[0.18em] text-[#7D633A]">
                 Welcome to the Inner Circle ✓
               </p>
             ) : (
               <form
                 onSubmit={handleJoin}
-                className="mt-4 flex border-b border-[#161412]/30 pb-1.5"
+                className="mt-4 flex items-center gap-2 border-b border-[#161412]/40 pb-1.5"
               >
                 <input
                   type="email"
@@ -133,11 +126,11 @@ export default function Footer() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Email address"
-                  className="w-full bg-transparent text-xs outline-none placeholder:text-[#6E675F]/70"
+                  className="w-full bg-transparent text-xs text-[#161412] outline-none placeholder:text-[#4A443E]/80"
                 />
                 <button
                   type="submit"
-                  className="pl-3 text-[10px] uppercase tracking-[0.24em] text-[#161412] hover:text-[#A6895B]"
+                  className="shrink-0 bg-[#161412] px-3 py-1.5 text-[10px] uppercase tracking-[0.2em] text-[#FAF8F5] transition-colors hover:bg-[#7D633A]"
                 >
                   Join
                 </button>
@@ -146,8 +139,15 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-[#161412]/10 pt-8 text-[10px] uppercase tracking-[0.22em] text-[#6E675F] sm:flex-row">
-          <p>© {new Date().getFullYear()} Rian Fernandez Atelier</p>
+        <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-[#161412]/12 pt-8 text-[11px] uppercase tracking-[0.2em] text-[#4A443E] sm:flex-row">
+          <div className="flex items-center gap-3">
+            <img
+              src="/images/rf-logo.png"
+              alt="Rian Fernandez Atelier"
+              className="h-5 w-auto object-contain"
+            />
+            <p>© {new Date().getFullYear()} Rian Fernandez Atelier</p>
+          </div>
           <p>Alcala · Makati · New York · Dubai · @rianfernandez888</p>
         </div>
       </div>

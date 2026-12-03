@@ -1,10 +1,19 @@
-import React from "react";
-import { MILESTONES } from "@/data/collections";
+import React, { useEffect } from "react";
+import { useNavigate, useParams } from "react-router-dom";
+import { MILESTONES, getCreationSlug } from "@/data/collections";
 import { useAtelier } from "@/context/AtelierContext";
 
 export default function ArchivePage() {
+  const { slug } = useParams<{ slug?: string }>();
+  const navigate = useNavigate();
   const { creations, setActiveCreation } = useAtelier();
   const archivalPieces = creations.filter((c) => c.seasonYear !== "2026–2027");
+
+  useEffect(() => {
+    if (!slug) return;
+    const match = creations.find((c) => getCreationSlug(c) === slug);
+    if (match) setActiveCreation(match);
+  }, [slug, creations, setActiveCreation]);
 
   return (
     <main className="mx-auto max-w-7xl px-6 py-16 lg:px-12 lg:py-24">
@@ -72,7 +81,7 @@ export default function ArchivePage() {
           {archivalPieces.map((item) => (
             <article
               key={item.id}
-              onClick={() => setActiveCreation(item)}
+              onClick={() => navigate(`/couture-archive/${getCreationSlug(item)}`)}
               className="group cursor-pointer"
             >
               <div className="aspect-[3/4] overflow-hidden bg-[#F3EFEA]">

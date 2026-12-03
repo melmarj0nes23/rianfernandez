@@ -88,7 +88,7 @@ export default function Navbar() {
               <span className="font-editorial text-base tracking-[0.16em] text-[#161412] sm:text-2xl sm:tracking-[0.22em]">
                 RIAN FERNANDEZ
               </span>
-              <span className="text-[8px] uppercase tracking-[0.3em] text-[#A6895B] sm:text-[10px] sm:tracking-[0.38em]">
+              <span className="text-[9px] uppercase tracking-[0.3em] text-[#7D633A] sm:text-[11px] sm:tracking-[0.36em]">
                 Atelier
               </span>
             </div>
@@ -121,7 +121,7 @@ export default function Navbar() {
               aria-label="Select currency"
               value={currency}
               onChange={(e) => setCurrency(e.target.value as CurrencyCode)}
-              className="hidden cursor-pointer bg-transparent text-xs uppercase tracking-[0.16em] text-[#6E675F] outline-none hover:text-[#161412] sm:block"
+              className="hidden shrink-0 whitespace-nowrap cursor-pointer bg-transparent text-xs uppercase tracking-[0.14em] text-[#4A443E] outline-none hover:text-[#161412] sm:block"
             >
               <option value="USD">USD $</option>
               <option value="PHP">PHP ₱</option>

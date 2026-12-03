@@ -60,8 +60,8 @@ export default function CdnImageUploader({
         />
 
         <div className="min-w-0 flex-1 space-y-2">
-          <div className="flex items-center justify-between gap-2">
-            <span className="text-[10px] uppercase tracking-[0.2em] text-[#6E675F]">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="text-[10px] uppercase tracking-[0.18em] text-[#4A443E]">
               {label}
             </span>
             <button

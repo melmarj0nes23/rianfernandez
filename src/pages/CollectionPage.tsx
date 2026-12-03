@@ -1,15 +1,17 @@
 import React, { useMemo, useState, useEffect } from "react";
-import { useSearchParams } from "react-router-dom";
+import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import {
   LineCategory,
   SilhouetteMood,
   BridalCut,
   formatPrice,
+  getCreationSlug,
 } from "@/data/collections";
 import { useAtelier } from "@/context/AtelierContext";
 
 interface CollectionPageProps {
   line: LineCategory;
+  basePath: string;
   eyebrow: string;
   title: string;
   description: string;
@@ -17,10 +19,13 @@ interface CollectionPageProps {
 
 export default function CollectionPage({
   line,
+  basePath,
   eyebrow,
   title,
   description,
 }: CollectionPageProps) {
+  const { slug } = useParams<{ slug?: string }>();
+  const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const initialCut = searchParams.get("cut") as BridalCut | null;
 
@@ -35,6 +40,16 @@ export default function CollectionPage({
     setBridalCut(initialCut || "all");
   }, [line, initialCut]);
 
+  useEffect(() => {
+    if (!slug) return;
+    const match = creations.find(
+      (c) => c.line === line && getCreationSlug(c) === slug
+    );
+    if (match) {
+      setActiveCreation(match);
+    }
+  }, [slug, line, creations, setActiveCreation]);
+
   const items = useMemo(() => {
     return creations.filter((c) => {
       if (c.line !== line) return false;
@@ -48,13 +63,13 @@ export default function CollectionPage({
   return (
     <main className="mx-auto max-w-7xl px-6 py-16 lg:px-12 lg:py-24">
       <div className="border-b border-[#161412]/10 pb-10">
-        <p className="text-[10px] uppercase tracking-[0.32em] text-[#A6895B]">
+        <p className="text-[11px] font-medium uppercase tracking-[0.3em] text-[#7D633A]">
           {eyebrow}
         </p>
         <h1 className="mt-3 font-editorial text-5xl font-normal text-[#161412] sm:text-6xl">
           {title}
         </h1>
-        <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[#6E675F]">
+        <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[#4A443E]">
           {description}
         </p>
       </div>
@@ -62,7 +77,7 @@ export default function CollectionPage({
       {/* Filters */}
       <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
         <div className="flex flex-wrap items-center gap-4">
-          <span className="text-[10px] uppercase tracking-[0.22em] text-[#6E675F]">
+          <span className="text-[11px] uppercase tracking-[0.2em] text-[#4A443E]">
             Silhouette:
           </span>
           {(["all", "Architectural", "Romantic", "Beaded", "Minimalist"] as const).map(
@@ -71,10 +86,10 @@ export default function CollectionPage({
                 key={m}
                 type="button"
                 onClick={() => setMoodFilter(m)}
-                className={`text-[11px] tracking-[0.14em] transition-colors ${
+                className={`text-xs tracking-[0.14em] transition-colors ${
                   moodFilter === m
-                    ? "font-medium text-[#161412] underline decoration-[#A6895B] underline-offset-8"
-                    : "text-[#6E675F] hover:text-[#161412]"
+                    ? "font-medium text-[#161412] underline decoration-[#7D633A] underline-offset-8"
+                    : "text-[#4A443E] hover:text-[#161412]"
                 }`}
               >
                 {m === "all" ? "All" : m}
@@ -106,11 +121,15 @@ export default function CollectionPage({
       </div>
 
       {/* Grid */}
-      <div className="mt-12 grid grid-cols-1 gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+      <div
+        className={`mt-12 grid grid-cols-1 gap-x-8 gap-y-14 sm:grid-cols-2 ${
+          items.length === 2 ? "lg:grid-cols-2" : "lg:grid-cols-3"
+        }`}
+      >
         {items.map((item) => (
           <article
             key={item.id}
-            onClick={() => setActiveCreation(item)}
+            onClick={() => navigate(`${basePath}/${getCreationSlug(item)}`)}
             className="group cursor-pointer"
           >
             <div className="relative aspect-[3/4] overflow-hidden bg-[#F3EFEA]">
@@ -122,7 +141,7 @@ export default function CollectionPage({
                 }`}
               />
               {item.featuredBadge && (
-                <span className="absolute left-4 top-4 bg-[#FAF8F5]/92 px-3 py-1 text-[9px] uppercase tracking-[0.22em] text-[#161412]">
+                <span className="absolute left-4 top-4 bg-[#FAF8F5] px-3 py-1 text-[10px] font-medium uppercase tracking-[0.2em] text-[#161412]">
                   {item.featuredBadge}
                 </span>
               )}
@@ -130,20 +149,20 @@ export default function CollectionPage({
 
             <div className="mt-4 flex items-baseline justify-between gap-4">
               <div>
-                <p className="text-[9px] uppercase tracking-[0.24em] text-[#A6895B]">
+                <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#7D633A]">
                   {item.seasonYear}
                 </p>
                 <h2 className="mt-1 font-editorial text-2xl text-[#161412]">
                   {item.title}
                 </h2>
               </div>
-              <span className="shrink-0 text-xs text-[#6E675F]">
+              <span className="shrink-0 text-xs font-medium text-[#4A443E]">
                 {item.line === "rtw" && item.priceUSD
                   ? formatPrice(item.priceUSD, currency)
                   : "By Inquiry"}
               </span>
             </div>
-            <p className="mt-1 text-xs text-[#6E675F]">{item.subtitle}</p>
+            <p className="mt-1 text-xs text-[#4A443E]">{item.subtitle}</p>
           </article>
         ))}
       </div>

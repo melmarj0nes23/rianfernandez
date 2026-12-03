@@ -91,7 +91,7 @@ export default function SignUpPage() {
   };
 
   return (
-    <main className="mx-auto max-w-6xl px-6 py-12 lg:px-12 lg:py-20">
+    <main className="mx-auto max-w-6xl px-6 py-8 lg:px-12 lg:py-12">
       <div className="grid grid-cols-1 items-stretch border border-[#161412]/12 bg-[#FAF8F5] lg:grid-cols-12">
         {/* Left Editorial Image */}
         <div className="relative hidden overflow-hidden bg-[#F3EFEA] lg:col-span-5 lg:block">
@@ -100,15 +100,15 @@ export default function SignUpPage() {
             alt="Rian Fernandez Atelier Couture"
             className="h-full w-full object-cover object-center"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#161412]/75 via-[#161412]/20 to-transparent" />
-          <div className="absolute inset-x-0 bottom-0 p-10 text-[#FAF8F5]">
-            <p className="text-[10px] uppercase tracking-[0.32em] text-[#EDE6DC]">
+          <div className="absolute inset-0 bg-gradient-to-t from-[#161412]/90 via-[#161412]/45 to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 p-9 text-[#FAF8F5]">
+            <p className="text-[11px] font-medium uppercase tracking-[0.3em] text-[#EDE6DC]">
               Private Membership
             </p>
             <h2 className="mt-2 font-editorial text-4xl font-normal leading-tight">
               Begin Your Atelier Journey
             </h2>
-            <p className="mt-3 text-xs leading-relaxed text-[#FAF8F5]/85">
+            <p className="mt-3 text-xs leading-relaxed text-[#FAF8F5]">
               Create your personal client profile to curate silhouettes for
               private fittings and seasonal trunk show previews.
             </p>
@@ -116,21 +116,21 @@ export default function SignUpPage() {
         </div>
 
         {/* Right Bespoke Editorial Sign-Up Form */}
-        <div className="flex flex-col justify-center bg-[#FAF8F5] px-5 py-10 sm:px-16 lg:col-span-7 lg:py-20">
+        <div className="flex flex-col justify-center bg-[#FAF8F5] px-5 py-10 sm:px-14 lg:col-span-7 lg:py-12">
           <div className="mx-auto w-full max-w-md">
             <div className="flex flex-col items-center text-center">
               <img
                 src="/images/rf-logo.png"
                 alt="Rian Fernandez Monogram"
-                className="h-10 w-auto object-contain"
+                className="h-9 w-auto object-contain"
               />
-              <p className="mt-4 text-[10px] uppercase tracking-[0.32em] text-[#A6895B]">
+              <p className="mt-3 text-[11px] font-medium uppercase tracking-[0.28em] text-[#7D633A]">
                 Private Registration
               </p>
               <h1 className="mt-2 font-editorial text-4xl font-normal text-[#161412]">
                 {pendingVerification ? "Verify Your Email" : "Create Account"}
               </h1>
-              <p className="mt-2 text-xs text-[#6E675F]">
+              <p className="mt-2 text-xs text-[#4A443E]">
                 {pendingVerification
                   ? `Enter the verification code sent to ${email}.`
                   : "Join the Rian Fernandez Atelier Inner Circle."}

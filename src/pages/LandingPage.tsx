@@ -151,12 +151,12 @@ const SHOWCASE_DATA: Record<
 };
 
 const COUTURE_STRIP_SLICES = [
-  { image: "/images/hero-couture.jpg", pos: "object-[30%_20%]", alt: "Couture Slice I" },
-  { image: "/images/bridal-editorial.jpg", pos: "object-[50%_15%]", alt: "Couture Slice II" },
-  { image: "/images/pageant-crown.jpg", pos: "object-[50%_15%]", alt: "Couture Slice III" },
+  { image: "/images/hero-couture.jpg", pos: "object-[42%_15%]", alt: "Couture Slice I" },
+  { image: "/images/bridal-editorial.jpg", pos: "object-top", alt: "Couture Slice II" },
+  { image: "/images/pageant-crown.jpg", pos: "object-top", alt: "Couture Slice III" },
   { image: "/images/hero-couture.jpg", pos: "object-[45%_35%]", alt: "Couture Slice IV" },
-  { image: "/images/bridal-editorial.jpg", pos: "object-[50%_45%]", alt: "Couture Slice V" },
-  { image: "/images/pageant-crown.jpg", pos: "object-[50%_45%]", alt: "Couture Slice VI" },
+  { image: "/images/bridal-editorial.jpg", pos: "object-[50%_40%]", alt: "Couture Slice V" },
+  { image: "/images/pageant-crown.jpg", pos: "object-[50%_40%]", alt: "Couture Slice VI" },
 ];
 
 export default function LandingPage() {
@@ -173,18 +173,18 @@ export default function LandingPage() {
           alt="Rian Fernandez Atelier 2026–2027 Haute Couture"
           className="absolute inset-0 h-full w-full object-cover object-center"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#161412]/65 via-[#161412]/10 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#161412]/85 via-[#161412]/35 to-transparent" />
 
         <div className="relative z-10 pb-14 text-center px-6">
-          <p className="text-[10px] uppercase tracking-[0.36em] text-[#EDE6DC]">
+          <p className="text-[11px] font-medium uppercase tracking-[0.34em] text-[#FAF8F5]">
             {landingConfig.heroEyebrow}
           </p>
-          <h1 className="mt-2 font-editorial text-5xl italic font-normal text-[#FAF8F5] sm:text-6xl">
+          <h1 className="mt-2 font-editorial text-5xl italic font-normal text-[#FAF8F5] drop-shadow-sm sm:text-6xl">
             {landingConfig.heroTitle}
           </h1>
           <Link
             to="/haute-couture"
-            className="mt-5 inline-block border-b border-[#FAF8F5] pb-1 text-[11px] uppercase tracking-[0.28em] text-[#FAF8F5] transition-colors hover:border-[#A6895B] hover:text-[#EDE6DC]"
+            className="mt-5 inline-block border-b border-[#FAF8F5] pb-1 text-xs uppercase tracking-[0.26em] text-[#FAF8F5] transition-colors hover:border-[#EDE6DC] hover:text-[#EDE6DC]"
           >
             {landingConfig.heroCta}
           </Link>
@@ -208,8 +208,8 @@ export default function LandingPage() {
               onClick={() => setActiveTab(tab.id)}
               className={`font-editorial text-xl transition-colors sm:text-3xl ${
                 activeTab === tab.id
-                  ? "italic text-[#161412] underline decoration-[#A6895B] underline-offset-8"
-                  : "text-[#6E675F]/70 hover:text-[#161412]"
+                  ? "italic text-[#161412] underline decoration-[#7D633A] underline-offset-8"
+                  : "text-[#4A443E] hover:text-[#161412]"
               }`}
             >
               {tab.label}
@@ -231,12 +231,12 @@ export default function LandingPage() {
                   card.pos || "object-center"
                 }`}
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#161412]/65 via-transparent to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#161412]/88 via-[#161412]/35 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 p-6 text-center">
-                <h3 className="font-editorial text-2xl text-[#FAF8F5]">
+                <h3 className="font-editorial text-2xl text-[#FAF8F5] drop-shadow-xs">
                   {card.title}
                 </h3>
-                <p className="mt-1 text-[10px] uppercase tracking-[0.22em] text-[#EDE6DC]">
+                <p className="mt-1 text-[11px] uppercase tracking-[0.2em] text-[#FAF8F5]/95">
                   {card.subtitle}
                 </p>
               </div>
@@ -260,22 +260,22 @@ export default function LandingPage() {
           <div className="md:col-span-6">
             <h2 className="font-editorial text-4xl font-normal leading-tight text-[#161412] sm:text-5xl">
               {landingConfig.consultationsTitle}{" "}
-              <span className="italic text-[#6E675F]">
+              <span className="italic text-[#4A443E]">
                 {landingConfig.consultationsHighlight}
               </span>
             </h2>
           </div>
 
           <div className="border-t border-[#161412]/15 pt-6 md:col-span-6 md:border-l md:border-t-0 md:pl-12 md:pt-0">
-            <p className="text-[10px] uppercase tracking-[0.28em] text-[#A6895B]">
+            <p className="text-[11px] font-medium uppercase tracking-[0.26em] text-[#7D633A]">
               Private Consultations
             </p>
-            <p className="mt-3 text-sm leading-relaxed text-[#6E675F]">
+            <p className="mt-3 text-sm leading-relaxed text-[#4A443E]">
               {landingConfig.consultationsBody}
             </p>
             <Link
               to="/book-an-appointment"
-              className="mt-6 inline-block border-b border-[#161412] pb-1 text-[11px] uppercase tracking-[0.26em] text-[#161412] transition-colors hover:border-[#A6895B] hover:text-[#A6895B]"
+              className="mt-6 inline-block border-b border-[#161412] pb-1 text-xs uppercase tracking-[0.24em] text-[#161412] transition-colors hover:border-[#7D633A] hover:text-[#7D633A]"
             >
               Request an Appointment
             </Link>
@@ -311,7 +311,7 @@ export default function LandingPage() {
           >
             {landingConfig.coutureStripCta}
           </Link>
-          <div className="mt-4 flex items-center justify-center gap-4 text-[10px] uppercase tracking-[0.22em] text-[#6E675F]">
+          <div className="mt-4 flex items-center justify-center gap-4 text-[11px] uppercase tracking-[0.2em] text-[#4A443E]">
             <Link to="/couture-archive" className="hover:text-[#161412]">
               2024 – 2025 Archive
             </Link>

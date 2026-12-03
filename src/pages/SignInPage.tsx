@@ -99,7 +99,7 @@ export default function SignInPage() {
   };
 
   return (
-    <main className="mx-auto max-w-6xl px-6 py-12 lg:px-12 lg:py-20">
+    <main className="mx-auto max-w-6xl px-6 py-8 lg:px-12 lg:py-12">
       <div className="grid grid-cols-1 items-stretch border border-[#161412]/12 bg-[#FAF8F5] lg:grid-cols-12">
         {/* Left Editorial Image */}
         <div className="relative hidden overflow-hidden bg-[#F3EFEA] lg:col-span-5 lg:block">
@@ -108,15 +108,15 @@ export default function SignInPage() {
             alt="Rian Fernandez Atelier Private Client"
             className="h-full w-full object-cover object-top"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#161412]/75 via-[#161412]/20 to-transparent" />
-          <div className="absolute inset-x-0 bottom-0 p-10 text-[#FAF8F5]">
-            <p className="text-[10px] uppercase tracking-[0.32em] text-[#EDE6DC]">
+          <div className="absolute inset-0 bg-gradient-to-t from-[#161412]/90 via-[#161412]/45 to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 p-9 text-[#FAF8F5]">
+            <p className="text-[11px] font-medium uppercase tracking-[0.3em] text-[#EDE6DC]">
               The Inner Circle
             </p>
             <h2 className="mt-2 font-editorial text-4xl font-normal leading-tight">
               Your Private Atelier Dossier
             </h2>
-            <p className="mt-3 text-xs leading-relaxed text-[#FAF8F5]/85">
+            <p className="mt-3 text-xs leading-relaxed text-[#FAF8F5]">
               Access your saved Bridal and Couture fitting selections, private
               salon appointments, and Ready-to-Wear acquisitions.
             </p>
@@ -124,21 +124,21 @@ export default function SignInPage() {
         </div>
 
         {/* Right Bespoke Editorial Sign-In Form */}
-        <div className="flex flex-col justify-center bg-[#FAF8F5] px-5 py-10 sm:px-16 lg:col-span-7 lg:py-20">
+        <div className="flex flex-col justify-center bg-[#FAF8F5] px-5 py-10 sm:px-14 lg:col-span-7 lg:py-12">
           <div className="mx-auto w-full max-w-md">
             <div className="flex flex-col items-center text-center">
               <img
                 src="/images/rf-logo.png"
                 alt="Rian Fernandez Monogram"
-                className="h-10 w-auto object-contain"
+                className="h-9 w-auto object-contain"
               />
-              <p className="mt-4 text-[10px] uppercase tracking-[0.32em] text-[#A6895B]">
+              <p className="mt-3 text-[11px] font-medium uppercase tracking-[0.28em] text-[#7D633A]">
                 Client Salon Access
               </p>
               <h1 className="mt-2 font-editorial text-4xl font-normal text-[#161412]">
                 {pendingCode ? "Verify Your Email" : "Welcome Back"}
               </h1>
-              <p className="mt-2 text-xs text-[#6E675F]">
+              <p className="mt-2 text-xs text-[#4A443E]">
                 {pendingCode
                   ? `Enter the verification code sent to ${email}.`
                   : "Sign in to your Rian Fernandez Atelier account."}
@@ -177,7 +177,7 @@ export default function SignInPage() {
 
                 <form onSubmit={handleEmailSignIn} className="space-y-5">
                   <div>
-                    <label className="block text-[10px] uppercase tracking-[0.22em] text-[#6E675F]">
+                    <label className="block text-[11px] font-medium uppercase tracking-[0.2em] text-[#4A443E]">
                       Email Address
                     </label>
                     <input
@@ -186,20 +186,23 @@ export default function SignInPage() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="client@domain.com"
-                      className="mt-2 w-full border-b border-[#161412]/25 bg-transparent py-2.5 text-sm text-[#161412] outline-none transition-colors focus:border-[#A6895B]"
+                      className="mt-2 w-full border-b border-[#161412]/35 bg-transparent py-2.5 text-sm text-[#161412] outline-none transition-colors placeholder:text-[#4A443E]/60 focus:border-[#7D633A]"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-[10px] uppercase tracking-[0.22em] text-[#6E675F]">
-                      Password <span className="text-[#6E675F]/60">(optional if using email code)</span>
+                    <label className="block text-[11px] font-medium uppercase tracking-[0.2em] text-[#4A443E]">
+                      Password{" "}
+                      <span className="font-normal text-[#4A443E]/80">
+                        (optional if using email code)
+                      </span>
                     </label>
                     <input
                       type="password"
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       placeholder="••••••••"
-                      className="mt-2 w-full border-b border-[#161412]/25 bg-transparent py-2.5 text-sm text-[#161412] outline-none transition-colors focus:border-[#A6895B]"
+                      className="mt-2 w-full border-b border-[#161412]/35 bg-transparent py-2.5 text-sm text-[#161412] outline-none transition-colors placeholder:text-[#4A443E]/60 focus:border-[#7D633A]"
                     />
                   </div>
 
@@ -239,11 +242,11 @@ export default function SignInPage() {
               </form>
             )}
 
-            <p className="mt-8 text-center text-xs text-[#6E675F]">
+            <p className="mt-8 text-center text-xs text-[#4A443E]">
               New to Rian Fernandez Atelier?{" "}
               <Link
                 to="/sign-up"
-                className="text-[#161412] underline underline-offset-4 hover:text-[#A6895B]"
+                className="ml-1 font-medium text-[#161412] underline underline-offset-4 hover:text-[#7D633A]"
               >
                 Create Private Account
               </Link>

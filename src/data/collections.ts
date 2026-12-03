@@ -30,6 +30,38 @@ export interface AtelierFilm {
   location: string;
   synopsis: string;
   posterImage: string;
+  videoUrl?: string;
+}
+
+export function getEmbedVideoUrl(
+  url?: string
+): { type: "iframe" | "video"; src: string } | null {
+  if (!url) return null;
+  const trimmed = url.trim();
+  if (!trimmed) return null;
+
+  // YouTube (watch?v=, youtu.be/, or /embed/)
+  const ytMatch = trimmed.match(
+    /(?:youtube\.com\/(?:watch\?v=|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/
+  );
+  if (ytMatch) {
+    return {
+      type: "iframe",
+      src: `https://www.youtube.com/embed/${ytMatch[1]}?autoplay=1&rel=0`,
+    };
+  }
+
+  // Vimeo (vimeo.com/123456 or player.vimeo.com/video/123456)
+  const vimeoMatch = trimmed.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+  if (vimeoMatch) {
+    return {
+      type: "iframe",
+      src: `https://player.vimeo.com/video/${vimeoMatch[1]}?autoplay=1`,
+    };
+  }
+
+  // Direct MP4 / WebM
+  return { type: "video", src: trimmed };
 }
 
 export interface Milestone {
@@ -50,6 +82,16 @@ export function formatPrice(priceUSD: number, currency: CurrencyCode): string {
   const { symbol, rate } = CURRENCY_RATES[currency];
   const converted = Math.round(priceUSD * rate);
   return `${symbol}${converted.toLocaleString("en-US")}`;
+}
+
+export function getCreationSlug(creation: Pick<Creation, "id" | "title">): string {
+  const base = creation.title
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+  return base || creation.id;
 }
 
 export const CREATIONS: Creation[] = [
