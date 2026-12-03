@@ -1,10 +1,10 @@
 import React from "react";
-import { MILESTONES, CREATIONS } from "@/data/collections";
+import { MILESTONES } from "@/data/collections";
 import { useAtelier } from "@/context/AtelierContext";
 
 export default function ArchivePage() {
-  const { setActiveCreation } = useAtelier();
-  const archivalPieces = CREATIONS.filter((c) => c.seasonYear !== "2026–2027");
+  const { creations, setActiveCreation } = useAtelier();
+  const archivalPieces = creations.filter((c) => c.seasonYear !== "2026–2027");
 
   return (
     <main className="mx-auto max-w-7xl px-6 py-16 lg:px-12 lg:py-24">

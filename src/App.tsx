@@ -6,7 +6,7 @@ import {
   useLocation,
   useNavigate,
 } from "react-router-dom";
-import { AuthenticateWithRedirectCallback } from "@clerk/clerk-react";
+import { AuthenticateWithRedirectCallback } from "@clerk/react";
 import { AtelierProvider, useAtelier } from "@/context/AtelierContext";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -20,6 +20,8 @@ import FilmsPage from "@/pages/FilmsPage";
 import AppointmentPage from "@/pages/AppointmentPage";
 import SignInPage from "@/pages/SignInPage";
 import SignUpPage from "@/pages/SignUpPage";
+import ProfilePage from "@/pages/ProfilePage";
+import AdminPage from "@/pages/AdminPage";
 import { Creation } from "@/data/collections";
 
 function ScrollToTop() {
@@ -104,6 +106,8 @@ function AppShell() {
           <Route path="/book-an-appointment" element={<AppointmentPage />} />
           <Route path="/sign-in/*" element={<SignInPage />} />
           <Route path="/sign-up/*" element={<SignUpPage />} />
+          <Route path="/profile" element={<ProfilePage />} />
+          <Route path="/admin" element={<AdminPage />} />
           <Route
             path="/sso-callback"
             element={<AuthenticateWithRedirectCallback />}

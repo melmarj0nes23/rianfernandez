@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
+import { useAtelier } from "@/context/AtelierContext";
 
 type ShowcaseTab = "rtw" | "archive" | "bridal" | "films";
 
@@ -160,6 +161,7 @@ const COUTURE_STRIP_SLICES = [
 
 export default function LandingPage() {
   const [activeTab, setActiveTab] = useState<ShowcaseTab>("rtw");
+  const { landingConfig } = useAtelier();
   const current = SHOWCASE_DATA[activeTab];
 
   return (
@@ -167,7 +169,7 @@ export default function LandingPage() {
       {/* 1. FULL-BLEED CAMPAIGN HERO (Michael Cinco + Paolo Sebastian Restraint) */}
       <section className="relative flex min-h-[74vh] items-end justify-center overflow-hidden bg-[#F3EFEA] sm:min-h-[82vh]">
         <img
-          src="/images/hero-couture.jpg"
+          src={landingConfig.heroImage}
           alt="Rian Fernandez Atelier 2026–2027 Haute Couture"
           className="absolute inset-0 h-full w-full object-cover object-center"
         />
@@ -175,16 +177,16 @@ export default function LandingPage() {
 
         <div className="relative z-10 pb-14 text-center px-6">
           <p className="text-[10px] uppercase tracking-[0.36em] text-[#EDE6DC]">
-            2026 – 2027 Collection
+            {landingConfig.heroEyebrow}
           </p>
           <h1 className="mt-2 font-editorial text-5xl italic font-normal text-[#FAF8F5] sm:text-6xl">
-            New In
+            {landingConfig.heroTitle}
           </h1>
           <Link
             to="/haute-couture"
             className="mt-5 inline-block border-b border-[#FAF8F5] pb-1 text-[11px] uppercase tracking-[0.28em] text-[#FAF8F5] transition-colors hover:border-[#A6895B] hover:text-[#EDE6DC]"
           >
-            Discover the Collection
+            {landingConfig.heroCta}
           </Link>
         </div>
       </section>
@@ -216,14 +218,14 @@ export default function LandingPage() {
         </div>
 
         <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {current.cards.map((card) => (
+          {current.cards.map((card, idx) => (
             <Link
               key={card.title}
               to={card.to}
               className="group relative aspect-[2/3] overflow-hidden bg-[#F3EFEA]"
             >
               <img
-                src={card.image}
+                src={landingConfig.showcaseImages?.[activeTab]?.[idx] || card.image}
                 alt={card.title}
                 className={`h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 ${
                   card.pos || "object-center"
@@ -257,8 +259,10 @@ export default function LandingPage() {
         <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-6 md:grid-cols-12 lg:px-12">
           <div className="md:col-span-6">
             <h2 className="font-editorial text-4xl font-normal leading-tight text-[#161412] sm:text-5xl">
-              Every piece begins with{" "}
-              <span className="italic text-[#6E675F]">a conversation.</span>
+              {landingConfig.consultationsTitle}{" "}
+              <span className="italic text-[#6E675F]">
+                {landingConfig.consultationsHighlight}
+              </span>
             </h2>
           </div>
 
@@ -267,8 +271,7 @@ export default function LandingPage() {
               Private Consultations
             </p>
             <p className="mt-3 text-sm leading-relaxed text-[#6E675F]">
-              Meet the atelier in Makati, Alcala Pangasinan, or virtually for
-              Ready-To-Wear, Bridal Couture, or Haute Couture commissions.
+              {landingConfig.consultationsBody}
             </p>
             <Link
               to="/book-an-appointment"
@@ -290,7 +293,7 @@ export default function LandingPage() {
               className="group relative aspect-[2/3] overflow-hidden bg-[#F3EFEA] lg:aspect-[1/2]"
             >
               <img
-                src={slice.image}
+                src={landingConfig.coutureStripImages?.[idx] || slice.image}
                 alt={slice.alt}
                 className={`h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 ${slice.pos}`}
               />
@@ -300,13 +303,13 @@ export default function LandingPage() {
 
         <div className="py-16 text-center px-6">
           <h2 className="font-editorial text-4xl font-normal text-[#161412] sm:text-5xl">
-            Haute Couture
+            {landingConfig.coutureStripTitle}
           </h2>
           <Link
             to="/haute-couture"
             className="mt-5 inline-block border-b border-[#161412] pb-1 text-[11px] uppercase tracking-[0.28em] text-[#161412] transition-colors hover:border-[#A6895B] hover:text-[#A6895B]"
           >
-            Discover the Collection
+            {landingConfig.coutureStripCta}
           </Link>
           <div className="mt-4 flex items-center justify-center gap-4 text-[10px] uppercase tracking-[0.22em] text-[#6E675F]">
             <Link to="/couture-archive" className="hover:text-[#161412]">

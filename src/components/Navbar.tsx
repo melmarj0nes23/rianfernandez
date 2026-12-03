@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { SignedIn, SignedOut, UserButton } from "@clerk/clerk-react";
+import { Show } from "@clerk/react";
 import { CurrencyCode } from "@/data/collections";
 import { useAtelier } from "@/context/AtelierContext";
 
@@ -158,7 +158,7 @@ export default function Navbar() {
                 )}
               </button>
 
-              <SignedOut>
+              <Show when="signed-out">
                 <Link
                   to="/sign-in"
                   aria-label="Client Sign In"
@@ -179,10 +179,30 @@ export default function Navbar() {
                     <path d="M5 20a7 7 0 0 1 14 0" />
                   </svg>
                 </Link>
-              </SignedOut>
-              <SignedIn>
-                <UserButton />
-              </SignedIn>
+              </Show>
+              <Show when="signed-in">
+                <Link
+                  to="/profile"
+                  aria-label="Private Client Dossier"
+                  className="relative flex items-center justify-center p-1.5 text-[#161412] transition-colors hover:text-[#A6895B]"
+                >
+                  <svg
+                    width="21"
+                    height="21"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.25"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <circle cx="12" cy="8" r="4" />
+                    <path d="M5 20a7 7 0 0 1 14 0" />
+                  </svg>
+                  <span className="absolute right-1 top-1 h-1.5 w-1.5 rounded-full bg-[#A6895B]" />
+                </Link>
+              </Show>
             </div>
           </div>
         </div>

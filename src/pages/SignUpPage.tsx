@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { useSignUp } from "@clerk/clerk-react";
+import { useSignUp } from "@clerk/react/legacy";
 
 export default function SignUpPage() {
   const { isLoaded, signUp, setActive } = useSignUp();
@@ -224,6 +224,8 @@ export default function SignUpPage() {
                       className="mt-2 w-full border-b border-[#161412]/25 bg-transparent py-2.5 text-sm text-[#161412] outline-none focus:border-[#A6895B]"
                     />
                   </div>
+
+                  <div id="clerk-captcha" />
 
                   <button
                     type="submit"

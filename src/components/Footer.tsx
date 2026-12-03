@@ -1,13 +1,16 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
+import { useAtelier } from "@/context/AtelierContext";
 
 export default function Footer() {
+  const { addSubscriber } = useAtelier();
   const [email, setEmail] = useState("");
   const [joined, setJoined] = useState(false);
 
   const handleJoin = (e: React.FormEvent) => {
     e.preventDefault();
     if (email) {
+      addSubscriber(email);
       setJoined(true);
       setEmail("");
     }

@@ -1,0 +1,850 @@
+import React, { useState, useEffect, useCallback } from "react";
+import { Link, Navigate } from "react-router-dom";
+import { useUser, useAuth } from "@clerk/react";
+import { useAtelier, ShowcaseImages } from "@/context/AtelierContext";
+import CdnImageUploader from "@/components/CdnImageUploader";
+import {
+  Creation,
+  LineCategory,
+  SilhouetteMood,
+  BridalCut,
+} from "@/data/collections";
+
+type AdminTab = "catalog" | "landing" | "users" | "newsletter";
+
+interface ClerkAdminUser {
+  id: string;
+  firstName: string | null;
+  lastName: string | null;
+  email: string;
+  role: string;
+  createdAt: number;
+}
+
+export default function AdminPage() {
+  const { isLoaded, isSignedIn, user } = useUser();
+  const { getToken } = useAuth();
+  const {
+    creations,
+    addCreation,
+    deleteCreation,
+    landingConfig,
+    updateLandingConfig,
+    subscribers,
+  } = useAtelier();
+
+  const [activeTab, setActiveTab] = useState<AdminTab>("catalog");
+
+  // Catalog Form State
+  const [title, setTitle] = useState("");
+  const [collection, setCollection] = useState("Atelier Haute Couture — 2026–2027");
+  const [seasonYear, setSeasonYear] = useState("2026–2027");
+  const [line, setLine] = useState<LineCategory>("couture");
+  const [mood, setMood] = useState<SilhouetteMood>("Architectural");
+  const [bridalCut, setBridalCut] = useState<BridalCut>("Ballgown");
+  const [image, setImage] = useState("/images/hero-couture.jpg");
+  const [subtitle, setSubtitle] = useState("");
+  const [craftsmanship, setCraftsmanship] = useState("");
+  const [fabrication, setFabrication] = useState("Silk gazar, Swarovski crystal lattice");
+  const [atelierHours, setAtelierHours] = useState("380 Atelier Hours");
+  const [priceUSD, setPriceUSD] = useState("");
+  const [catalogNotice, setCatalogNotice] = useState("");
+
+  // Landing Config Draft
+  const [draftLanding, setDraftLanding] = useState(landingConfig);
+  const [landingNotice, setLandingNotice] = useState("");
+
+  // Users & Roles State
+  const [usersList, setUsersList] = useState<ClerkAdminUser[]>([]);
+  const [usersLoading, setUsersLoading] = useState(false);
+  const [usersNotice, setUsersNotice] = useState("");
+
+  // Newsletter State
+  const [nlSubject, setNlSubject] = useState("Private Preview: 2026–2027 Haute Couture");
+  const [nlHeadline, setNlHeadline] = useState("Sculpted in Light");
+  const [nlBody, setNlBody] = useState(
+    "You are cordially invited to preview the latest architectural bridal and couture creations from Rian Fernandez Atelier."
+  );
+  const [nlSending, setNlSending] = useState(false);
+  const [nlNotice, setNlNotice] = useState("");
+
+  const isAdmin =
+    (user?.publicMetadata as { role?: string } | undefined)?.role === "admin";
+
+  const fetchUsers = useCallback(async () => {
+    setUsersLoading(true);
+    setUsersNotice("");
+    try {
+      const token = await getToken();
+      const res = await fetch("/api/admin/users", {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      if (!res.ok) {
+        const text = await res.text();
+        throw new Error(text || "Cloudflare Pages Function unavailable locally.");
+      }
+      const data = await res.json();
+      setUsersList(data.users || []);
+    } catch {
+      setUsersNotice(
+        "User role management requires the Cloudflare Pages Function (/api/admin/users) with CLERK_SECRET_KEY configured in Cloudflare Pages."
+      );
+      if (user) {
+        setUsersList([
+          {
+            id: user.id,
+            firstName: user.firstName,
+            lastName: user.lastName,
+            email: user.primaryEmailAddress?.emailAddress || "",
+            role: "admin",
+            createdAt: Date.now(),
+          },
+        ]);
+      }
+    } finally {
+      setUsersLoading(false);
+    }
+  }, [getToken, user]);
+
+  useEffect(() => {
+    if (activeTab === "users" && isAdmin) {
+      fetchUsers();
+    }
+  }, [activeTab, isAdmin, fetchUsers]);
+
+  if (!isLoaded) {
+    return (
+      <main className="mx-auto max-w-6xl px-6 py-24 text-center">
+        <p className="text-[10px] uppercase tracking-[0.3em] text-[#A6895B]">
+          Verifying Atelier Credentials...
+        </p>
+      </main>
+    );
+  }
+
+  if (!isSignedIn || !user) {
+    return <Navigate to="/sign-in" replace />;
+  }
+
+  if (!isAdmin) {
+    return (
+      <main className="mx-auto max-w-3xl px-6 py-24 text-center">
+        <p className="text-[10px] uppercase tracking-[0.32em] text-[#A6895B]">
+          Restricted Area
+        </p>
+        <h1 className="mt-3 font-editorial text-4xl text-[#161412]">
+          Atelier Administration Only
+        </h1>
+        <p className="mt-4 text-xs leading-relaxed text-[#6E675F]">
+          This portal is reserved exclusively for Rian Fernandez Atelier
+          administrators.
+        </p>
+        <Link
+          to="/profile"
+          className="mt-8 inline-block border-b border-[#161412] pb-1 text-[11px] uppercase tracking-[0.24em] text-[#161412] hover:text-[#A6895B]"
+        >
+          Return to Client Dossier
+        </Link>
+      </main>
+    );
+  }
+
+  const handleAddCreation = (e: React.FormEvent) => {
+    e.preventDefault();
+    const newItem: Creation = {
+      id: `rf-${Date.now()}`,
+      title: title.trim(),
+      collection: collection.trim(),
+      seasonYear,
+      line,
+      mood,
+      ...(line === "bridal" ? { bridalCut } : {}),
+      image,
+      imagePosition: "object-top",
+      subtitle: subtitle.trim(),
+      craftsmanship: craftsmanship.trim(),
+      fabrication: fabrication.trim(),
+      atelierHours: atelierHours.trim(),
+      ...(line === "rtw" && priceUSD
+        ? {
+            priceUSD: Number(priceUSD),
+            sizes: ["XS", "S", "M", "L", "Made-to-Measure"],
+          }
+        : {}),
+      featuredBadge:
+        line === "couture"
+          ? "Haute Couture"
+          : line === "bridal"
+          ? `Bridal ${bridalCut}`
+          : "Ready-to-Wear",
+    };
+    addCreation(newItem);
+    setTitle("");
+    setSubtitle("");
+    setCraftsmanship("");
+    setPriceUSD("");
+    setCatalogNotice(`"${newItem.title}" added to live catalog.`);
+  };
+
+  const handleSaveLanding = (e: React.FormEvent) => {
+    e.preventDefault();
+    updateLandingConfig(draftLanding);
+    setLandingNotice("Landing page copy updated live.");
+  };
+
+  const handleToggleRole = async (targetUser: ClerkAdminUser) => {
+    const nextRole = targetUser.role === "admin" ? "client" : "admin";
+    try {
+      const token = await getToken();
+      const res = await fetch("/api/admin/users", {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ userId: targetUser.id, role: nextRole }),
+      });
+      if (!res.ok) throw new Error("Failed");
+      setUsersList((prev) =>
+        prev.map((u) => (u.id === targetUser.id ? { ...u, role: nextRole } : u))
+      );
+      setUsersNotice(`Updated ${targetUser.email} to ${nextRole}.`);
+    } catch {
+      setUsersNotice(
+        "Role updates require deploying to Cloudflare Pages with CLERK_SECRET_KEY set."
+      );
+    }
+  };
+
+  const handleSendNewsletter = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setNlSending(true);
+    setNlNotice("");
+    try {
+      const token = await getToken();
+      const res = await fetch("/api/admin/newsletter", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({
+          subject: nlSubject,
+          headline: nlHeadline,
+          body: nlBody,
+          recipients: subscribers,
+        }),
+      });
+      if (!res.ok) throw new Error("Not deployed");
+      setNlNotice(
+        `Editorial dispatch sent to ${subscribers.length} Inner Circle subscriber(s).`
+      );
+    } catch {
+      setNlNotice(
+        `Dispatch staged for ${subscribers.length} subscriber(s). Configure RESEND_API_KEY in Cloudflare Pages to deliver live emails.`
+      );
+    } finally {
+      setNlSending(false);
+    }
+  };
+
+  return (
+    <main className="mx-auto max-w-7xl px-6 py-12 lg:px-12 lg:py-20">
+      {/* Admin Header */}
+      <div className="flex flex-col justify-between gap-6 border-b border-[#161412]/10 pb-8 sm:flex-row sm:items-end">
+        <div>
+          <div className="flex items-center gap-3">
+            <img
+              src="/images/rf-logo.png"
+              alt="RF Monogram"
+              className="h-7 w-auto object-contain"
+            />
+            <p className="text-[10px] uppercase tracking-[0.32em] text-[#A6895B]">
+              Atelier Administration
+            </p>
+          </div>
+          <h1 className="mt-3 font-editorial text-4xl font-normal text-[#161412] sm:text-5xl">
+            House Management Portal
+          </h1>
+        </div>
+
+        <Link
+          to="/profile"
+          className="border border-[#161412]/20 px-5 py-2.5 text-[10px] uppercase tracking-[0.22em] text-[#161412] hover:border-[#A6895B]"
+        >
+          ← Client Dossier
+        </Link>
+      </div>
+
+      {/* Editorial Tabs */}
+      <div className="mt-8 flex flex-wrap gap-3 border-b border-[#161412]/10 pb-5">
+        {(
+          [
+            { id: "catalog", label: `Catalog (${creations.length})` },
+            { id: "landing", label: "Landing Page Content" },
+            { id: "users", label: "Users & Roles" },
+            { id: "newsletter", label: `Newsletter (${subscribers.length})` },
+          ] as const
+        ).map((tab) => (
+          <button
+            key={tab.id}
+            type="button"
+            onClick={() => setActiveTab(tab.id)}
+            className={`px-5 py-2.5 text-[10px] uppercase tracking-[0.22em] transition-colors ${
+              activeTab === tab.id
+                ? "bg-[#161412] text-[#FAF8F5]"
+                : "border border-[#161412]/15 text-[#6E675F] hover:border-[#161412] hover:text-[#161412]"
+            }`}
+          >
+            {tab.label}
+          </button>
+        ))}
+      </div>
+
+      {/* TAB 1: CATALOG MANAGER */}
+      {activeTab === "catalog" && (
+        <div className="mt-10 grid grid-cols-1 gap-12 lg:grid-cols-12">
+          <form
+            onSubmit={handleAddCreation}
+            className="border border-[#161412]/12 bg-[#F3EFEA] p-7 sm:p-9 lg:col-span-5 space-y-5"
+          >
+            <h2 className="font-editorial text-2xl text-[#161412]">
+              Add New Creation
+            </h2>
+            <div>
+              <label className="block text-[10px] uppercase tracking-[0.22em] text-[#6E675F]">
+                Creation Title
+              </label>
+              <input
+                type="text"
+                required
+                value={title}
+                onChange={(e) => setTitle(e.target.value)}
+                placeholder="e.g. Celeste Crystal Column"
+                className="mt-1.5 w-full border-b border-[#161412]/25 bg-transparent py-2 text-sm outline-none focus:border-[#A6895B]"
+              />
+            </div>
+
+            <div className="grid grid-cols-2 gap-4">
+              <div>
+                <label className="block text-[10px] uppercase tracking-[0.22em] text-[#6E675F]">
+                  Line
+                </label>
+                <select
+                  value={line}
+                  onChange={(e) => setLine(e.target.value as LineCategory)}
+                  className="mt-1.5 w-full border-b border-[#161412]/25 bg-transparent py-2 text-xs outline-none"
+                >
+                  <option value="couture">Haute Couture</option>
+                  <option value="bridal">Bridal Couture</option>
+                  <option value="rtw">Ready-to-Wear</option>
+                </select>
+              </div>
+              <div>
+                <label className="block text-[10px] uppercase tracking-[0.22em] text-[#6E675F]">
+                  Silhouette Mood
+                </label>
+                <select
+                  value={mood}
+                  onChange={(e) => setMood(e.target.value as SilhouetteMood)}
+                  className="mt-1.5 w-full border-b border-[#161412]/25 bg-transparent py-2 text-xs outline-none"
+                >
+                  <option value="Architectural">Architectural</option>
+                  <option value="Romantic">Romantic</option>
+                  <option value="Beaded">Beaded</option>
+                  <option value="Minimalist">Minimalist</option>
+                </select>
+              </div>
+            </div>
+
+            {line === "bridal" && (
+              <div>
+                <label className="block text-[10px] uppercase tracking-[0.22em] text-[#6E675F]">
+                  Bridal Cut
+                </label>
+                <select
+                  value={bridalCut}
+                  onChange={(e) => setBridalCut(e.target.value as BridalCut)}
+                  className="mt-1.5 w-full border-b border-[#161412]/25 bg-transparent py-2 text-xs outline-none"
+                >
+                  <option value="Ballgown">Ballgown</option>
+                  <option value="Trumpet">Trumpet</option>
+                  <option value="A-Line">A-Line</option>
+                  <option value="Column">Column</option>
+                </select>
+              </div>
+            )}
+
+            {line === "rtw" && (
+              <div>
+                <label className="block text-[10px] uppercase tracking-[0.22em] text-[#6E675F]">
+                  Price (USD)
+                </label>
+                <input
+                  type="number"
+                  required
+                  value={priceUSD}
+                  onChange={(e) => setPriceUSD(e.target.value)}
+                  placeholder="1650"
+                  className="mt-1.5 w-full border-b border-[#161412]/25 bg-transparent py-2 text-sm outline-none focus:border-[#A6895B]"
+                />
+              </div>
+            )}
+
+            <div className="grid grid-cols-2 gap-4">
+              <div>
+                <label className="block text-[10px] uppercase tracking-[0.22em] text-[#6E675F]">
+                  Season
+                </label>
+                <input
+                  type="text"
+                  value={seasonYear}
+                  onChange={(e) => setSeasonYear(e.target.value)}
+                  className="mt-1.5 w-full border-b border-[#161412]/25 bg-transparent py-2 text-xs outline-none"
+                />
+              </div>
+              <div className="col-span-2">
+                <CdnImageUploader
+                  label="Creation Editorial Photo"
+                  value={image}
+                  onChange={setImage}
+                  slugHint={title || line}
+                />
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-[10px] uppercase tracking-[0.22em] text-[#6E675F]">
+                Subtitle
+              </label>
+              <input
+                type="text"
+                required
+                value={subtitle}
+                onChange={(e) => setSubtitle(e.target.value)}
+                placeholder="Hand-beaded silk tulle silhouette"
+                className="mt-1.5 w-full border-b border-[#161412]/25 bg-transparent py-2 text-xs outline-none"
+              />
+            </div>
+
+            <div>
+              <label className="block text-[10px] uppercase tracking-[0.22em] text-[#6E675F]">
+                Craftsmanship Notes
+              </label>
+              <textarea
+                rows={2}
+                required
+                value={craftsmanship}
+                onChange={(e) => setCraftsmanship(e.target.value)}
+                placeholder="Describe embroidery, draping, and Swarovski lattice..."
+                className="mt-1.5 w-full border border-[#161412]/20 bg-transparent p-2.5 text-xs outline-none focus:border-[#A6895B]"
+              />
+            </div>
+
+            {catalogNotice && (
+              <p className="text-xs text-[#A6895B]">{catalogNotice}</p>
+            )}
+
+            <button
+              type="submit"
+              className="w-full bg-[#161412] py-3.5 text-[11px] uppercase tracking-[0.24em] text-[#FAF8F5] hover:bg-[#A6895B]"
+            >
+              Publish to Catalog
+            </button>
+          </form>
+
+          <div className="lg:col-span-7 space-y-4">
+            <h2 className="font-editorial text-2xl text-[#161412]">
+              Active Catalog ({creations.length})
+            </h2>
+
+            <div className="divide-y divide-[#161412]/10 border-y border-[#161412]/10">
+              {creations.map((item) => (
+                <div
+                  key={item.id}
+                  className="flex items-center justify-between gap-4 py-4"
+                >
+                  <div className="flex items-center gap-4">
+                    <img
+                      src={item.image}
+                      alt={item.title}
+                      className="h-16 w-12 object-cover bg-[#F3EFEA]"
+                    />
+                    <div>
+                      <p className="text-[9px] uppercase tracking-[0.22em] text-[#A6895B]">
+                        {item.line.toUpperCase()} · {item.seasonYear}
+                      </p>
+                      <h3 className="font-editorial text-xl text-[#161412]">
+                        {item.title}
+                      </h3>
+                      <p className="text-xs text-[#6E675F]">{item.subtitle}</p>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => deleteCreation(item.id)}
+                    className="text-[10px] uppercase tracking-[0.2em] text-[#9E3B33] hover:underline"
+                  >
+                    Remove
+                  </button>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* TAB 2: LANDING PAGE EDITOR (COPY + EVERY LANDING IMAGE) */}
+      {activeTab === "landing" && (
+        <form
+          onSubmit={handleSaveLanding}
+          className="mt-10 space-y-10"
+        >
+          {/* Editorial Copy + Hero Cover */}
+          <div className="grid grid-cols-1 gap-8 border border-[#161412]/12 bg-[#F3EFEA] p-7 sm:p-9 lg:grid-cols-12">
+            <div className="space-y-6 lg:col-span-7">
+              <div className="border-b border-[#161412]/10 pb-4">
+                <h2 className="font-editorial text-3xl text-[#161412]">
+                  Hero &amp; Editorial Copy
+                </h2>
+              </div>
+
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                <div>
+                  <label className="block text-[10px] uppercase tracking-[0.22em] text-[#6E675F]">
+                    Hero Eyebrow
+                  </label>
+                  <input
+                    type="text"
+                    value={draftLanding.heroEyebrow}
+                    onChange={(e) =>
+                      setDraftLanding({ ...draftLanding, heroEyebrow: e.target.value })
+                    }
+                    className="mt-1.5 w-full border-b border-[#161412]/25 bg-transparent py-2 text-sm outline-none"
+                  />
+                </div>
+                <div>
+                  <label className="block text-[10px] uppercase tracking-[0.22em] text-[#6E675F]">
+                    Hero Title
+                  </label>
+                  <input
+                    type="text"
+                    value={draftLanding.heroTitle}
+                    onChange={(e) =>
+                      setDraftLanding({ ...draftLanding, heroTitle: e.target.value })
+                    }
+                    className="mt-1.5 w-full border-b border-[#161412]/25 bg-transparent py-2 text-sm outline-none"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-[10px] uppercase tracking-[0.22em] text-[#6E675F]">
+                  Private Consultations Statement
+                </label>
+                <div className="mt-1.5 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <input
+                    type="text"
+                    value={draftLanding.consultationsTitle}
+                    onChange={(e) =>
+                      setDraftLanding({
+                        ...draftLanding,
+                        consultationsTitle: e.target.value,
+                      })
+                    }
+                    className="border-b border-[#161412]/25 bg-transparent py-2 text-sm outline-none"
+                  />
+                  <input
+                    type="text"
+                    value={draftLanding.consultationsHighlight}
+                    onChange={(e) =>
+                      setDraftLanding({
+                        ...draftLanding,
+                        consultationsHighlight: e.target.value,
+                      })
+                    }
+                    className="border-b border-[#161412]/25 bg-transparent py-2 text-sm italic outline-none"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-[10px] uppercase tracking-[0.22em] text-[#6E675F]">
+                  Consultations Copy
+                </label>
+                <textarea
+                  rows={2}
+                  value={draftLanding.consultationsBody}
+                  onChange={(e) =>
+                    setDraftLanding({
+                      ...draftLanding,
+                      consultationsBody: e.target.value,
+                    })
+                  }
+                  className="mt-1.5 w-full border border-[#161412]/20 bg-transparent p-3 text-xs outline-none"
+                />
+              </div>
+            </div>
+
+            <div className="space-y-4 lg:col-span-5">
+              <p className="text-[10px] uppercase tracking-[0.24em] text-[#A6895B]">
+                Hero Section Cover
+              </p>
+              <CdnImageUploader
+                label="Main Hero Banner"
+                value={draftLanding.heroImage}
+                onChange={(url) =>
+                  setDraftLanding({ ...draftLanding, heroImage: url })
+                }
+                slugHint="hero-cover"
+              />
+            </div>
+          </div>
+
+          {/* Showcase Category Cover Images (4 Tabs x 4 Cards) */}
+          <div className="border border-[#161412]/12 bg-[#F3EFEA] p-7 sm:p-9 space-y-6">
+            <div className="border-b border-[#161412]/10 pb-4">
+              <p className="text-[10px] uppercase tracking-[0.26em] text-[#A6895B]">
+                Tabbed Showcase Covers
+              </p>
+              <h3 className="mt-1 font-editorial text-2xl text-[#161412]">
+                Category Preview Cards
+              </h3>
+            </div>
+
+            {(
+              [
+                {
+                  key: "rtw",
+                  heading: "Ready-To-Wear",
+                  labels: ["Evening", "Tailoring", "Civil & Reception", "Made-to-Measure"],
+                },
+                {
+                  key: "archive",
+                  heading: "Couture Archive",
+                  labels: ["Miss Universe 2022", "Thep Kinnaree 2024", "75th Diamond Edition", "NYFW & Arab FW"],
+                },
+                {
+                  key: "bridal",
+                  heading: "Bridal",
+                  labels: ["Ballgown", "Trumpet", "A-Line", "Column"],
+                },
+                {
+                  key: "films",
+                  heading: "Atelier Films",
+                  labels: ["L’Aurore Sculptée", "Seraphina Bridal", "The Crown Archive", "The House · Est. 2012"],
+                },
+              ] as const
+            ).map((group) => (
+              <div key={group.key} className="space-y-3">
+                <h4 className="text-xs uppercase tracking-[0.22em] text-[#161412]">
+                  {group.heading}
+                </h4>
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                  {group.labels.map((cardLabel, idx) => (
+                    <CdnImageUploader
+                      key={cardLabel}
+                      label={cardLabel}
+                      value={draftLanding.showcaseImages?.[group.key]?.[idx] || ""}
+                      slugHint={`${group.key}-${cardLabel}`}
+                      onChange={(url) => {
+                        const nextGroup = [
+                          ...(draftLanding.showcaseImages?.[group.key] || []),
+                        ];
+                        nextGroup[idx] = url;
+                        setDraftLanding({
+                          ...draftLanding,
+                          showcaseImages: {
+                            ...draftLanding.showcaseImages,
+                            [group.key]: nextGroup,
+                          } as ShowcaseImages,
+                        });
+                      }}
+                    />
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Haute Couture Portrait Strip (6 Slices) */}
+          <div className="border border-[#161412]/12 bg-[#F3EFEA] p-7 sm:p-9 space-y-5">
+            <div className="border-b border-[#161412]/10 pb-4">
+              <p className="text-[10px] uppercase tracking-[0.26em] text-[#A6895B]">
+                Bottom Gallery Strip
+              </p>
+              <h3 className="mt-1 font-editorial text-2xl text-[#161412]">
+                Haute Couture Portrait Slices (6)
+              </h3>
+            </div>
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+              {(draftLanding.coutureStripImages || []).map((imgUrl, idx) => (
+                <CdnImageUploader
+                  key={idx}
+                  label={`Strip Slice ${idx + 1}`}
+                  value={imgUrl}
+                  slugHint={`couture-strip-${idx + 1}`}
+                  onChange={(url) => {
+                    const next = [...(draftLanding.coutureStripImages || [])];
+                    next[idx] = url;
+                    setDraftLanding({
+                      ...draftLanding,
+                      coutureStripImages: next,
+                    });
+                  }}
+                />
+              ))}
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            {landingNotice ? (
+              <p className="text-xs text-[#A6895B]">{landingNotice}</p>
+            ) : (
+              <span />
+            )}
+            <button
+              type="submit"
+              className="bg-[#161412] px-10 py-4 text-[11px] uppercase tracking-[0.24em] text-[#FAF8F5] hover:bg-[#A6895B]"
+            >
+              Publish Landing Changes
+            </button>
+          </div>
+        </form>
+      )}
+
+      {/* TAB 3: USERS & ROLES */}
+      {activeTab === "users" && (
+        <div className="mt-10 border border-[#161412]/12 bg-[#FAF8F5] p-8">
+          <div className="flex items-center justify-between border-b border-[#161412]/10 pb-4">
+            <h2 className="font-editorial text-3xl text-[#161412]">
+              Client &amp; Administrator Roles
+            </h2>
+            <button
+              type="button"
+              onClick={fetchUsers}
+              className="text-[10px] uppercase tracking-[0.22em] text-[#A6895B] hover:underline"
+            >
+              {usersLoading ? "Refreshing..." : "Refresh Users"}
+            </button>
+          </div>
+
+          {usersNotice && (
+            <p className="mt-4 border border-[#A6895B]/30 bg-[#F3EFEA] p-3 text-xs text-[#6E675F]">
+              {usersNotice}
+            </p>
+          )}
+
+          <div className="mt-6 divide-y divide-[#161412]/10">
+            {usersList.map((u) => (
+              <div
+                key={u.id}
+                className="flex flex-col justify-between gap-4 py-4 sm:flex-row sm:items-center"
+              >
+                <div>
+                  <p className="font-editorial text-xl text-[#161412]">
+                    {u.firstName || ""} {u.lastName || ""}{" "}
+                    <span className="ml-2 border border-[#161412]/20 px-2 py-0.5 text-[9px] uppercase tracking-[0.2em] text-[#A6895B]">
+                      {u.role || "client"}
+                    </span>
+                  </p>
+                  <p className="text-xs text-[#6E675F]">{u.email}</p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => handleToggleRole(u)}
+                  disabled={u.id === user.id}
+                  className="border border-[#161412]/25 px-4 py-2 text-[10px] uppercase tracking-[0.2em] text-[#161412] hover:border-[#A6895B] disabled:opacity-40"
+                >
+                  {u.id === user.id
+                    ? "Current Admin"
+                    : u.role === "admin"
+                    ? "Demote to Client"
+                    : "Promote to Admin"}
+                </button>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* TAB 4: INNER CIRCLE NEWSLETTER */}
+      {activeTab === "newsletter" && (
+        <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-12">
+          <form
+            onSubmit={handleSendNewsletter}
+            className="border border-[#161412]/12 bg-[#F3EFEA] p-8 space-y-5 lg:col-span-7"
+          >
+            <h2 className="font-editorial text-3xl text-[#161412]">
+              Compose Inner Circle Dispatch
+            </h2>
+            <div>
+              <label className="block text-[10px] uppercase tracking-[0.22em] text-[#6E675F]">
+                Email Subject
+              </label>
+              <input
+                type="text"
+                required
+                value={nlSubject}
+                onChange={(e) => setNlSubject(e.target.value)}
+                className="mt-1.5 w-full border-b border-[#161412]/25 bg-transparent py-2 text-sm outline-none"
+              />
+            </div>
+            <div>
+              <label className="block text-[10px] uppercase tracking-[0.22em] text-[#6E675F]">
+                Editorial Headline
+              </label>
+              <input
+                type="text"
+                required
+                value={nlHeadline}
+                onChange={(e) => setNlHeadline(e.target.value)}
+                className="mt-1.5 w-full border-b border-[#161412]/25 bg-transparent py-2 text-sm outline-none"
+              />
+            </div>
+            <div>
+              <label className="block text-[10px] uppercase tracking-[0.22em] text-[#6E675F]">
+                Message Body
+              </label>
+              <textarea
+                rows={5}
+                required
+                value={nlBody}
+                onChange={(e) => setNlBody(e.target.value)}
+                className="mt-1.5 w-full border border-[#161412]/20 bg-transparent p-3 text-xs leading-relaxed outline-none"
+              />
+            </div>
+
+            {nlNotice && <p className="text-xs text-[#A6895B]">{nlNotice}</p>}
+
+            <button
+              type="submit"
+              disabled={nlSending}
+              className="bg-[#161412] px-8 py-4 text-[11px] uppercase tracking-[0.24em] text-[#FAF8F5] hover:bg-[#A6895B] disabled:opacity-50"
+            >
+              {nlSending
+                ? "Dispatching..."
+                : `Send to ${subscribers.length} Subscriber(s)`}
+            </button>
+          </form>
+
+          <div className="border border-[#161412]/12 bg-[#FAF8F5] p-8 lg:col-span-5">
+            <p className="text-[10px] uppercase tracking-[0.26em] text-[#A6895B]">
+              Audience
+            </p>
+            <h3 className="mt-1 font-editorial text-2xl text-[#161412]">
+              Inner Circle Subscribers ({subscribers.length})
+            </h3>
+            <ul className="mt-6 divide-y divide-[#161412]/10 text-xs text-[#6E675F]">
+              {subscribers.map((email) => (
+                <li key={email} className="py-2.5 text-[#161412]">
+                  {email}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      )}
+    </main>
+  );
+}

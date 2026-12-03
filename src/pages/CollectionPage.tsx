@@ -1,7 +1,6 @@
 import React, { useMemo, useState, useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
 import {
-  CREATIONS,
   LineCategory,
   SilhouetteMood,
   BridalCut,
@@ -25,7 +24,7 @@ export default function CollectionPage({
   const [searchParams] = useSearchParams();
   const initialCut = searchParams.get("cut") as BridalCut | null;
 
-  const { currency, setActiveCreation } = useAtelier();
+  const { currency, creations, setActiveCreation } = useAtelier();
   const [moodFilter, setMoodFilter] = useState<"all" | SilhouetteMood>("all");
   const [bridalCut, setBridalCut] = useState<"all" | BridalCut>(
     initialCut || "all"
@@ -37,14 +36,14 @@ export default function CollectionPage({
   }, [line, initialCut]);
 
   const items = useMemo(() => {
-    return CREATIONS.filter((c) => {
+    return creations.filter((c) => {
       if (c.line !== line) return false;
       if (moodFilter !== "all" && c.mood !== moodFilter) return false;
       if (line === "bridal" && bridalCut !== "all" && c.bridalCut !== bridalCut)
         return false;
       return true;
     });
-  }, [line, moodFilter, bridalCut]);
+  }, [creations, line, moodFilter, bridalCut]);
 
   return (
     <main className="mx-auto max-w-7xl px-6 py-16 lg:px-12 lg:py-24">
