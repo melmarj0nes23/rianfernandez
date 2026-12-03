@@ -52,12 +52,12 @@ export default function SalonBooking({ fittingItems }: SalonBookingProps) {
   return (
     <section
       id="private-salon"
-      className="border-t border-[#161412]/10 bg-[#F3EFEA] py-24 lg:py-32"
+      className="border-t border-[#161412]/10 bg-[#F3EFEA] pt-8 pb-16 lg:pt-12 lg:pb-24"
     >
       <div className="mx-auto max-w-7xl px-6 lg:px-12">
-        <div className="grid grid-cols-1 gap-16 lg:grid-cols-12">
-          {/* Left Column: Salon Coordinates */}
-          <div className="lg:col-span-5">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-x-16 lg:gap-y-10">
+          {/* Heading */}
+          <div className="order-1 lg:order-none lg:col-span-5 lg:col-start-1 lg:row-start-1">
             <p className="text-[11px] font-medium uppercase tracking-[0.3em] text-[#7D633A]">
               Private Appointments
             </p>
@@ -69,8 +69,11 @@ export default function SalonBooking({ fittingItems }: SalonBookingProps) {
               intimate dialogue—discussing silhouette, heritage motifs, fabric
               swatches, and bespoke measurements.
             </p>
+          </div>
 
-            <div className="mt-10 space-y-6 border-t border-[#161412]/10 pt-8">
+          {/* Salon Coordinates & Direct Concierge (below form on mobile, left column on desktop) */}
+          <div className="order-3 lg:order-none lg:col-span-5 lg:col-start-1 lg:row-start-2">
+            <div className="space-y-6 border-t border-[#161412]/10 pt-8">
               {SALON_LOCATIONS.map((loc) => (
                 <div
                   key={loc.id}
@@ -142,8 +145,8 @@ export default function SalonBooking({ fittingItems }: SalonBookingProps) {
             </div>
           </div>
 
-          {/* Right Column: Interactive Consultation Form */}
-          <div className="bg-[#FAF8F5] p-8 shadow-sm border border-[#161412]/10 sm:p-12 lg:col-span-7">
+          {/* Right Column: Interactive Consultation Form (above locations on mobile) */}
+          <div className="order-2 bg-[#FAF8F5] p-8 shadow-sm border border-[#161412]/10 sm:p-12 lg:order-none lg:col-span-7 lg:col-start-6 lg:row-start-1 lg:row-span-2 lg:self-start">
             {submitted ? (
               <div className="flex h-full min-h-[420px] flex-col items-center justify-center text-center">
                 <span className="text-[10px] uppercase tracking-[0.3em] text-[#A6895B]">

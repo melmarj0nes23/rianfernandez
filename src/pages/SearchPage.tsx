@@ -45,7 +45,7 @@ export default function SearchPage() {
       : "/ready-to-wear";
 
   return (
-    <main className="mx-auto max-w-7xl px-6 py-14 lg:px-12 lg:py-20">
+    <main className="mx-auto max-w-7xl px-6 pt-8 pb-16 lg:px-12 lg:pt-12 lg:pb-20">
       <div className="border-b border-[#161412]/12 pb-8">
         <p className="text-[11px] font-medium uppercase tracking-[0.3em] text-[#7D633A]">
           Search the Atelier

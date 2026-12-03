@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 
 export default function PoliciesPage() {
   return (
-    <main className="mx-auto max-w-4xl px-6 py-16 lg:px-12 lg:py-24">
+    <main className="mx-auto max-w-4xl px-6 pt-8 pb-16 lg:px-12 lg:pt-12 lg:pb-20">
       <div className="border-b border-[#161412]/10 pb-10">
         <p className="text-[11px] font-medium uppercase tracking-[0.3em] text-[#7D633A]">
           Client Care &amp; Legal

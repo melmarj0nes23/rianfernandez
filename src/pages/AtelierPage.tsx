@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 
 export default function AtelierPage() {
   return (
-    <main className="mx-auto max-w-7xl px-6 py-16 lg:px-12 lg:py-24">
+    <main className="mx-auto max-w-7xl px-6 pt-8 pb-16 lg:px-12 lg:pt-12 lg:pb-20">
       <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-12">
         <div className="lg:col-span-6">
           <div className="aspect-[3/4] overflow-hidden bg-[#F3EFEA]">

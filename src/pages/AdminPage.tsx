@@ -424,7 +424,7 @@ export default function AdminPage() {
   };
 
   return (
-    <main className="mx-auto max-w-7xl px-6 py-12 lg:px-12 lg:py-20">
+    <main className="mx-auto max-w-7xl px-6 pt-8 pb-16 lg:px-12 lg:pt-12 lg:pb-20">
       {/* Admin Header */}
       <div className="flex flex-col justify-between gap-6 border-b border-[#161412]/10 pb-8 sm:flex-row sm:items-end">
         <div>

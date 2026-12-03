@@ -51,7 +51,7 @@ export default function CollectionPage({
   }, [creations, line, moodFilter, silhouetteCut]);
 
   return (
-    <main className="w-full px-5 py-14 sm:px-8 lg:px-12 lg:py-20">
+    <main className="w-full px-5 pt-8 pb-16 sm:px-8 lg:px-12 lg:pt-12 lg:pb-20">
       <div className="border-b border-[#161412]/10 pb-10">
         <p className="text-[11px] font-medium uppercase tracking-[0.3em] text-[#7D633A]">
           {eyebrow}
@@ -64,50 +64,100 @@ export default function CollectionPage({
         </p>
       </div>
 
-      {/* Filters */}
-      <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
-        <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-          <span className="mr-1 text-[11px] uppercase tracking-[0.2em] text-[#4A443E]">
-            Silhouette:
-          </span>
-          {(["all", "Architectural", "Romantic", "Beaded", "Minimalist"] as const).map(
-            (m) => (
-              <button
-                key={m}
-                type="button"
-                onClick={() => setMoodFilter(m)}
-                className={`min-h-[40px] px-2.5 py-2 text-xs tracking-[0.14em] transition-colors ${
-                  moodFilter === m
-                    ? "font-medium text-[#161412] underline decoration-[#7D633A] underline-offset-8"
-                    : "text-[#4A443E] hover:text-[#161412]"
-                }`}
-              >
-                {m === "all" ? "All" : m}
-              </button>
-            )
-          )}
+      {/* Filters: compact 2-column dropdowns on mobile, editorial pills on sm:+ */}
+      <div className="mt-6 sm:mt-8">
+        <div className="grid grid-cols-2 gap-3 sm:hidden">
+          <div>
+            <label
+              htmlFor="collection-mood-select"
+              className="block text-[9px] uppercase tracking-[0.22em] text-[#7D633A]"
+            >
+              Silhouette
+            </label>
+            <select
+              id="collection-mood-select"
+              value={moodFilter}
+              onChange={(e) =>
+                setMoodFilter(e.target.value as "all" | SilhouetteMood)
+              }
+              className="mt-1.5 w-full border border-[#161412]/25 bg-[#F3EFEA] px-3 py-2.5 text-[11px] uppercase tracking-[0.16em] text-[#161412] outline-none focus:border-[#7D633A]"
+            >
+              <option value="all">All Moods</option>
+              <option value="Architectural">Architectural</option>
+              <option value="Romantic">Romantic</option>
+              <option value="Beaded">Beaded</option>
+              <option value="Minimalist">Minimalist</option>
+            </select>
+          </div>
+
+          <div>
+            <label
+              htmlFor="collection-cut-select"
+              className="block text-[9px] uppercase tracking-[0.22em] text-[#7D633A]"
+            >
+              Silhouette Cut
+            </label>
+            <select
+              id="collection-cut-select"
+              value={silhouetteCut}
+              onChange={(e) =>
+                setSilhouetteCut(e.target.value as "all" | SilhouetteCut)
+              }
+              className="mt-1.5 w-full border border-[#161412]/25 bg-[#F3EFEA] px-3 py-2.5 text-[11px] uppercase tracking-[0.16em] text-[#161412] outline-none focus:border-[#7D633A]"
+            >
+              <option value="all">All Cuts</option>
+              <option value="Ballgown">Ballgown</option>
+              <option value="Trumpet">Trumpet</option>
+              <option value="A-Line">A-Line</option>
+              <option value="Column">Column</option>
+            </select>
+          </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="mr-1 text-[11px] uppercase tracking-[0.2em] text-[#4A443E]">
-            Silhouette Cut:
-          </span>
-          {(["all", "Ballgown", "Trumpet", "A-Line", "Column"] as const).map(
-            (cut) => (
-              <button
-                key={cut}
-                type="button"
-                onClick={() => setSilhouetteCut(cut)}
-                className={`min-h-[40px] border px-3.5 py-2 text-[10px] uppercase tracking-[0.2em] transition-colors ${
-                  silhouetteCut === cut
-                    ? "border-[#161412] bg-[#161412] text-[#FAF8F5]"
-                    : "border-[#161412]/25 text-[#4A443E] hover:border-[#161412]"
-                }`}
-              >
-                {cut === "all" ? "All Cuts" : cut}
-              </button>
-            )
-          )}
+        <div className="hidden flex-wrap items-center justify-between gap-4 sm:flex">
+          <div className="flex flex-wrap items-center gap-3">
+            <span className="mr-1 text-[11px] uppercase tracking-[0.2em] text-[#4A443E]">
+              Silhouette:
+            </span>
+            {(["all", "Architectural", "Romantic", "Beaded", "Minimalist"] as const).map(
+              (m) => (
+                <button
+                  key={m}
+                  type="button"
+                  onClick={() => setMoodFilter(m)}
+                  className={`min-h-[40px] px-2.5 py-2 text-xs tracking-[0.14em] transition-colors ${
+                    moodFilter === m
+                      ? "font-medium text-[#161412] underline decoration-[#7D633A] underline-offset-8"
+                      : "text-[#4A443E] hover:text-[#161412]"
+                  }`}
+                >
+                  {m === "all" ? "All" : m}
+                </button>
+              )
+            )}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="mr-1 text-[11px] uppercase tracking-[0.2em] text-[#4A443E]">
+              Silhouette Cut:
+            </span>
+            {(["all", "Ballgown", "Trumpet", "A-Line", "Column"] as const).map(
+              (cut) => (
+                <button
+                  key={cut}
+                  type="button"
+                  onClick={() => setSilhouetteCut(cut)}
+                  className={`min-h-[40px] border px-3.5 py-2 text-[10px] uppercase tracking-[0.2em] transition-colors ${
+                    silhouetteCut === cut
+                      ? "border-[#161412] bg-[#161412] text-[#FAF8F5]"
+                      : "border-[#161412]/25 text-[#4A443E] hover:border-[#161412]"
+                  }`}
+                >
+                  {cut === "all" ? "All Cuts" : cut}
+                </button>
+              )
+            )}
+          </div>
         </div>
       </div>
 

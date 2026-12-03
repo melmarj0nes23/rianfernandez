@@ -16,7 +16,7 @@ export default function ArchivePage() {
   }, [slug, creations, setActiveCreation]);
 
   return (
-    <main className="mx-auto max-w-7xl px-6 py-16 lg:px-12 lg:py-24">
+    <main className="mx-auto max-w-7xl px-6 pt-8 pb-16 lg:px-12 lg:pt-12 lg:pb-20">
       <div className="grid grid-cols-1 items-center gap-14 border-b border-[#161412]/10 pb-16 lg:grid-cols-12">
         <div className="lg:col-span-7">
           <p className="text-[10px] uppercase tracking-[0.32em] text-[#A6895B]">
