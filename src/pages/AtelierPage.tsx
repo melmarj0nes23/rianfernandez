@@ -53,17 +53,28 @@ export default function AtelierPage() {
       </div>
 
       {/* Press & Global Runway Recognition */}
-      <section className="mt-24 border-t border-[#161412]/10 pt-16">
-        <p className="text-center text-[11px] font-medium uppercase tracking-[0.3em] text-[#7D633A]">
-          Global Runways &amp; Editorial Recognition
-        </p>
-        <div className="mt-8 grid grid-cols-2 gap-6 text-center sm:grid-cols-3 lg:grid-cols-6">
+      <section className="mx-auto mt-20 max-w-5xl pt-6">
+        <div className="text-center">
+          <p className="text-[10px] font-medium uppercase tracking-[0.32em] text-[#7D633A]">
+            Global Runways &amp; Editorial Recognition
+          </p>
+          <h2 className="mt-2 font-editorial text-3xl font-normal italic text-[#161412] sm:text-4xl">
+            Presented &amp; Celebrated Worldwide
+          </h2>
+        </div>
+
+        <div className="mt-10 grid grid-cols-2 gap-x-8 gap-y-10 border-y border-[#161412]/12 py-12 text-center sm:grid-cols-3">
           {atelierConfig.pressOutlets.map((outlet, idx) => (
             <div
               key={`${outlet}-${idx}`}
-              className="border border-[#161412]/10 bg-[#F6F5F3] px-4 py-6 font-editorial text-xl text-[#161412]"
+              className="flex flex-col items-center justify-center px-2"
             >
-              {outlet}
+              <span className="text-[9px] uppercase tracking-[0.28em] text-[#7D633A]">
+                {String(idx + 1).padStart(2, "0")}
+              </span>
+              <p className="mt-2 font-editorial text-2xl font-light tracking-wide text-[#161412] sm:text-3xl">
+                {outlet}
+              </p>
             </div>
           ))}
         </div>
