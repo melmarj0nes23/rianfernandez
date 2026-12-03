@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useAtelier } from "@/context/AtelierContext";
 
@@ -167,8 +167,16 @@ const COUTURE_STRIP_SLICES = [
 
 export default function LandingPage() {
   const [activeTab, setActiveTab] = useState<ShowcaseTab>("rtw");
+  const showcaseScrollRef = useRef<HTMLDivElement>(null);
   const { landingConfig } = useAtelier();
   const current = SHOWCASE_DATA[activeTab];
+
+  const handleSelectTab = (tab: ShowcaseTab) => {
+    setActiveTab(tab);
+    if (showcaseScrollRef.current) {
+      showcaseScrollRef.current.scrollTo({ left: 0, behavior: "smooth" });
+    }
+  };
 
   const getTabCoverFallback = (tab: ShowcaseTab, idx: number, defaultImg: string) => {
     if (idx !== 0) return defaultImg;
@@ -213,7 +221,7 @@ export default function LandingPage() {
 
       {/* 2. TABBED CATEGORY SHOWCASE (Edge-to-Edge 4-Card Editorial Preview) */}
       <section className="w-full px-3 py-14 sm:px-6 lg:px-8 lg:py-24">
-        <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2.5 border-b border-[#161412]/10 pb-6 sm:gap-12">
+        <div className="no-scrollbar flex flex-nowrap items-center justify-start gap-6 overflow-x-auto border-b border-[#161412]/10 px-1 pb-5 sm:justify-center sm:gap-12 sm:overflow-visible sm:px-0 sm:pb-6">
           {(
             [
               { id: "rtw", label: "Ready-to-Wear" },
@@ -225,8 +233,8 @@ export default function LandingPage() {
             <button
               key={tab.id}
               type="button"
-              onClick={() => setActiveTab(tab.id)}
-              className={`font-editorial text-xl transition-colors sm:text-3xl ${
+              onClick={() => handleSelectTab(tab.id)}
+              className={`shrink-0 whitespace-nowrap font-editorial text-xl transition-colors sm:text-3xl ${
                 activeTab === tab.id
                   ? "italic text-[#161412] underline decoration-[#7D633A] underline-offset-8"
                   : "text-[#4A443E] hover:text-[#161412]"
@@ -237,12 +245,15 @@ export default function LandingPage() {
           ))}
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div
+          ref={showcaseScrollRef}
+          className="no-scrollbar mt-8 flex snap-x snap-mandatory gap-3 overflow-x-auto sm:mt-10 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible lg:grid-cols-4"
+        >
           {current.cards.map((card, idx) => (
             <Link
               key={card.title}
               to={card.to}
-              className="group relative aspect-[2/3] overflow-hidden bg-[#F6F5F3]"
+              className="group relative aspect-[2/3] w-[76vw] shrink-0 snap-center overflow-hidden bg-[#F6F5F3] sm:w-auto"
             >
               <img
                 src={
