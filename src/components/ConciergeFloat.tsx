@@ -5,9 +5,34 @@ export default function ConciergeFloat() {
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
   const [hiddenOnMobileScroll, setHiddenOnMobileScroll] = useState(false);
+  const [inHeroSection, setInHeroSection] = useState(pathname === "/");
 
   useEffect(() => {
     setOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (pathname !== "/") {
+      setInHeroSection(false);
+      return;
+    }
+
+    setInHeroSection(window.scrollY < window.innerHeight * 0.75);
+
+    const heroEl = document.getElementById("landing-hero");
+    if (!heroEl) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        const isHeroVisible = entry.isIntersecting;
+        setInHeroSection(isHeroVisible);
+        if (isHeroVisible) setOpen(false);
+      },
+      { threshold: 0.2 }
+    );
+
+    observer.observe(heroEl);
+    return () => observer.disconnect();
   }, [pathname]);
 
   useEffect(() => {
@@ -41,10 +66,13 @@ export default function ConciergeFloat() {
 
   return (
     <div
+      aria-hidden={inHeroSection}
       className={`fixed bottom-5 right-5 z-30 flex flex-col items-end gap-2.5 transition-all duration-300 ${
-        hiddenOnMobileScroll && !open
-          ? "pointer-events-none translate-y-3 opacity-0 md:pointer-events-auto md:translate-y-0 md:opacity-100"
-          : "translate-y-0 opacity-100"
+        inHeroSection
+          ? "pointer-events-none translate-y-3 opacity-0"
+          : hiddenOnMobileScroll && !open
+            ? "pointer-events-none translate-y-3 opacity-0 md:pointer-events-auto md:translate-y-0 md:opacity-100"
+            : "translate-y-0 opacity-100"
       }`}
     >
       {open && (

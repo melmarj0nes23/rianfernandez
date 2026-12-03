@@ -8,7 +8,10 @@ export default function LandingPage() {
   return (
     <main className="bg-[#FAF8F5] text-[#161412]">
       {/* 1. LEFT-ANCHORED FULL-SCREEN EDITORIAL HERO */}
-      <section className="relative flex h-[calc(100svh-4rem)] min-h-[520px] items-end overflow-hidden bg-[#F3EFEA] sm:h-[calc(100svh-5rem)]">
+      <section
+        id="landing-hero"
+        className="relative flex h-[calc(100svh-4rem)] min-h-[520px] items-end overflow-hidden bg-[#F3EFEA] sm:h-[calc(100svh-5rem)]"
+      >
         <img
           src={landingConfig.heroImage}
           alt="Rian Fernandez Atelier Haute Couture"
