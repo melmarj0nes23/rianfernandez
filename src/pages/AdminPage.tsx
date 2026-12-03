@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback } from "react";
-import { Link, Navigate, useLocation } from "react-router-dom";
+import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
 import { useUser, useAuth } from "@clerk/react";
 import { useAtelier } from "@/context/AtelierContext";
 import CdnImageUploader from "@/components/CdnImageUploader";
@@ -11,7 +11,14 @@ import {
   SilhouetteCut,
 } from "@/data/collections";
 
-type AdminTab = "catalog" | "landing" | "films" | "inquiries" | "roles" | "newsletter";
+type AdminTab =
+  | "catalog"
+  | "add-catalog"
+  | "landing"
+  | "films"
+  | "inquiries"
+  | "roles"
+  | "newsletter";
 
 interface AdminInquiry {
   id: string;
@@ -63,9 +70,11 @@ export default function AdminPage() {
   } = useAtelier();
 
   const { pathname } = useLocation();
+  const navigate = useNavigate();
   const segment = pathname.replace(/^\/admin\/?/, "").split("/")[0];
   const validTabs: AdminTab[] = [
     "catalog",
+    "add-catalog",
     "landing",
     "films",
     "inquiries",
@@ -286,6 +295,7 @@ export default function AdminPage() {
     setAtelierHours(item.atelierHours);
     setPriceUSD(item.priceUSD ? String(item.priceUSD) : "");
     setCatalogNotice("");
+    navigate("/admin/add-catalog");
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
@@ -343,6 +353,7 @@ export default function AdminPage() {
         }
         resetCreationForm();
         setConfirmDialog(null);
+        navigate("/admin/catalog");
       },
     });
   };
@@ -437,46 +448,92 @@ export default function AdminPage() {
         </Link>
       </div>
 
-      {/* Editorial Clean-URL Tabs */}
-      <nav
-        aria-label="Admin sections"
-        className="mt-8 flex flex-wrap gap-2 border-b border-[#161412]/10 pb-5 sm:gap-3"
-      >
-        {(
-          [
-            { id: "catalog", to: "/admin/catalog", label: `Catalog (${creations.length})` },
-            { id: "landing", to: "/admin/landing", label: "Landing Page Content" },
-            { id: "films", to: "/admin/films", label: `Films (${films.length})` },
-            { id: "inquiries", to: "/admin/inquiries", label: `Inquiries (${inquiriesList.length})` },
-            { id: "roles", to: "/admin/roles", label: "Users & Roles" },
-            { id: "newsletter", to: "/admin/newsletter", label: `Newsletter (${subscribers.length})` },
-          ] as const
-        ).map((tab) => (
-          <Link
-            key={tab.id}
-            to={tab.to}
-            className={`px-3.5 py-2 text-[10px] uppercase tracking-[0.18em] transition-colors sm:px-5 sm:py-2.5 sm:text-[11px] sm:tracking-[0.2em] ${
-              activeTab === tab.id
-                ? "bg-[#161412] text-[#FAF8F5]"
-                : "border border-[#161412]/20 text-[#4A443E] hover:border-[#161412] hover:text-[#161412]"
-            }`}
-          >
-            {tab.label}
-          </Link>
-        ))}
-      </nav>
+      {/* Editorial Clean-URL Tabs (Dropdown on mobile, horizontal tabs on desktop) */}
+      {(() => {
+        const adminTabs = [
+          { id: "catalog", to: "/admin/catalog", label: `Catalog (${creations.length})` },
+          {
+            id: "add-catalog",
+            to: "/admin/add-catalog",
+            label: editingCreationId ? "Edit Creation" : "Add Catalog",
+          },
+          { id: "landing", to: "/admin/landing", label: "Landing Page Content" },
+          { id: "films", to: "/admin/films", label: `Films (${films.length})` },
+          { id: "inquiries", to: "/admin/inquiries", label: `Inquiries (${inquiriesList.length})` },
+          { id: "roles", to: "/admin/roles", label: "Users & Roles" },
+          { id: "newsletter", to: "/admin/newsletter", label: `Newsletter (${subscribers.length})` },
+        ] as const;
 
-      {/* TAB 1: CATALOG MANAGER */}
-      {activeTab === "catalog" && (
-        <div className="mt-10 grid grid-cols-1 gap-12 lg:grid-cols-12">
+        return (
+          <div className="mt-8 border-b border-[#161412]/10 pb-5">
+            <div className="md:hidden">
+              <label
+                htmlFor="admin-section-select"
+                className="block text-[9px] uppercase tracking-[0.24em] text-[#7D633A]"
+              >
+                Atelier Section
+              </label>
+              <select
+                id="admin-section-select"
+                aria-label="Select admin section"
+                value={`/admin/${activeTab}`}
+                onChange={(e) => navigate(e.target.value)}
+                className="mt-2 w-full border border-[#161412]/25 bg-[#F3EFEA] px-3.5 py-2.5 text-xs uppercase tracking-[0.18em] text-[#161412] outline-none focus:border-[#7D633A]"
+              >
+                {adminTabs.map((tab) => (
+                  <option key={tab.id} value={tab.to}>
+                    {tab.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <nav
+              aria-label="Admin sections"
+              className="hidden flex-wrap gap-2 md:flex md:gap-3"
+            >
+              {adminTabs.map((tab) => (
+                <Link
+                  key={tab.id}
+                  to={tab.to}
+                  className={`px-4 py-2.5 text-[11px] uppercase tracking-[0.2em] transition-colors ${
+                    activeTab === tab.id
+                      ? "bg-[#161412] text-[#FAF8F5]"
+                      : "border border-[#161412]/20 text-[#4A443E] hover:border-[#161412] hover:text-[#161412]"
+                  }`}
+                >
+                  {tab.label}
+                </Link>
+              ))}
+            </nav>
+          </div>
+        );
+      })()}
+
+      {/* TAB 1B: ADD / EDIT CATALOG CREATION */}
+      {activeTab === "add-catalog" && (
+        <div className="mt-10">
+          <div className="mb-5 flex items-center justify-between">
+            <Link
+              to="/admin/catalog"
+              className="text-[10px] uppercase tracking-[0.22em] text-[#4A443E] underline underline-offset-4 hover:text-[#161412]"
+            >
+              ← Back to Active Catalog
+            </Link>
+          </div>
           <form
             onSubmit={handleAddCreation}
-            className="border border-[#161412]/12 bg-[#F3EFEA] p-7 sm:p-9 lg:col-span-5 space-y-5"
+            className="border border-[#161412]/12 bg-[#F3EFEA] p-7 sm:p-10 space-y-8"
           >
-            <div className="flex items-center justify-between">
-              <h2 className="font-editorial text-2xl text-[#161412]">
-                {editingCreationId ? "Edit Creation" : "Add New Creation"}
-              </h2>
+            <div className="flex items-center justify-between border-b border-[#161412]/10 pb-4">
+              <div>
+                <p className="text-[10px] uppercase tracking-[0.26em] text-[#7D633A]">
+                  Collection Studio
+                </p>
+                <h2 className="mt-1 font-editorial text-3xl text-[#161412]">
+                  {editingCreationId ? "Edit Creation" : "Add New Creation"}
+                </h2>
+              </div>
               {editingCreationId && (
                 <button
                   type="button"
@@ -487,174 +544,212 @@ export default function AdminPage() {
                 </button>
               )}
             </div>
-            <div>
-              <label className="block text-[10px] uppercase tracking-[0.22em] text-[#6E675F]">
-                Creation Title
-              </label>
-              <input
-                type="text"
-                required
-                value={title}
-                onChange={(e) => setTitle(e.target.value)}
-                placeholder="e.g. Celeste Crystal Column"
-                className="mt-1.5 w-full border-b border-[#161412]/25 bg-transparent py-2 text-sm outline-none focus:border-[#A6895B]"
-              />
-            </div>
 
-            <div className="grid grid-cols-2 gap-4">
-              <div>
-                <label className="block text-[10px] uppercase tracking-[0.22em] text-[#6E675F]">
-                  Line
-                </label>
-                <select
-                  value={line}
-                  onChange={(e) => setLine(e.target.value as LineCategory)}
-                  className="mt-1.5 w-full border-b border-[#161412]/25 bg-transparent py-2 text-xs outline-none"
-                >
-                  <option value="couture">Haute Couture</option>
-                  <option value="bridal">Bridal Couture</option>
-                  <option value="rtw">Ready-to-Wear</option>
-                </select>
+            <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+              <div className="space-y-5 lg:col-span-6">
+                <div>
+                  <label className="block text-[10px] uppercase tracking-[0.22em] text-[#6E675F]">
+                    Creation Title
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={title}
+                    onChange={(e) => setTitle(e.target.value)}
+                    placeholder="e.g. Celeste Crystal Column"
+                    className="mt-1.5 w-full border-b border-[#161412]/25 bg-transparent py-2 text-sm outline-none focus:border-[#A6895B]"
+                  />
+                </div>
+
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                  <div>
+                    <label className="block text-[10px] uppercase tracking-[0.22em] text-[#6E675F]">
+                      Line
+                    </label>
+                    <select
+                      value={line}
+                      onChange={(e) => setLine(e.target.value as LineCategory)}
+                      className="mt-1.5 w-full border-b border-[#161412]/25 bg-transparent py-2 text-xs outline-none"
+                    >
+                      <option value="couture">Haute Couture</option>
+                      <option value="bridal">Bridal Couture</option>
+                      <option value="rtw">Ready-to-Wear</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label className="block text-[10px] uppercase tracking-[0.22em] text-[#6E675F]">
+                      Silhouette Mood
+                    </label>
+                    <select
+                      value={mood}
+                      onChange={(e) => setMood(e.target.value as SilhouetteMood)}
+                      className="mt-1.5 w-full border-b border-[#161412]/25 bg-transparent py-2 text-xs outline-none"
+                    >
+                      <option value="Architectural">Architectural</option>
+                      <option value="Romantic">Romantic</option>
+                      <option value="Beaded">Beaded</option>
+                      <option value="Minimalist">Minimalist</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label className="block text-[10px] uppercase tracking-[0.22em] text-[#6E675F]">
+                      Silhouette Cut
+                    </label>
+                    <select
+                      value={silhouetteCut}
+                      onChange={(e) =>
+                        setSilhouetteCut(e.target.value as SilhouetteCut | "")
+                      }
+                      className="mt-1.5 w-full border-b border-[#161412]/25 bg-transparent py-2 text-xs outline-none"
+                    >
+                      <option value="">Unspecified</option>
+                      <option value="Ballgown">Ballgown</option>
+                      <option value="Trumpet">Trumpet</option>
+                      <option value="A-Line">A-Line</option>
+                      <option value="Column">Column</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <div>
+                    <label className="block text-[10px] uppercase tracking-[0.22em] text-[#6E675F]">
+                      Season
+                    </label>
+                    <input
+                      type="text"
+                      value={seasonYear}
+                      onChange={(e) => setSeasonYear(e.target.value)}
+                      className="mt-1.5 w-full border-b border-[#161412]/25 bg-transparent py-2 text-xs outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[10px] uppercase tracking-[0.22em] text-[#4A443E]">
+                      Price (USD){" "}
+                      <span className="font-normal text-[#4A443E]/75">
+                        (Optional — blank = Inquiry)
+                      </span>
+                    </label>
+                    <input
+                      type="number"
+                      min="0"
+                      value={priceUSD}
+                      onChange={(e) => setPriceUSD(e.target.value)}
+                      placeholder="e.g. 1650"
+                      className="mt-1.5 w-full border-b border-[#161412]/25 bg-transparent py-2 text-sm outline-none focus:border-[#7D633A]"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-[10px] uppercase tracking-[0.22em] text-[#6E675F]">
+                    Subtitle
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={subtitle}
+                    onChange={(e) => setSubtitle(e.target.value)}
+                    placeholder="Hand-beaded silk tulle silhouette"
+                    className="mt-1.5 w-full border-b border-[#161412]/25 bg-transparent py-2 text-xs outline-none"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-[10px] uppercase tracking-[0.22em] text-[#6E675F]">
+                    Craftsmanship Notes
+                  </label>
+                  <textarea
+                    rows={4}
+                    required
+                    value={craftsmanship}
+                    onChange={(e) => setCraftsmanship(e.target.value)}
+                    placeholder="Describe embroidery, draping, and Swarovski lattice..."
+                    className="mt-1.5 w-full border border-[#161412]/20 bg-transparent p-3 text-xs leading-relaxed outline-none focus:border-[#A6895B]"
+                  />
+                </div>
               </div>
-              <div>
-                <label className="block text-[10px] uppercase tracking-[0.22em] text-[#6E675F]">
-                  Silhouette Mood
-                </label>
-                <select
-                  value={mood}
-                  onChange={(e) => setMood(e.target.value as SilhouetteMood)}
-                  className="mt-1.5 w-full border-b border-[#161412]/25 bg-transparent py-2 text-xs outline-none"
-                >
-                  <option value="Architectural">Architectural</option>
-                  <option value="Romantic">Romantic</option>
-                  <option value="Beaded">Beaded</option>
-                  <option value="Minimalist">Minimalist</option>
-                </select>
+
+              <div className="space-y-3 lg:col-span-6">
+                <p className="text-[10px] uppercase tracking-[0.22em] text-[#6E675F]">
+                  Creation Photography (GitHub CDN)
+                </p>
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+                  <CdnImageUploader
+                    label="Front View (Primary Cover)"
+                    value={image}
+                    onChange={setImage}
+                    slugHint={`${title || line}-front`}
+                  />
+                  <CdnImageUploader
+                    label="Side View (Optional)"
+                    value={sideImage}
+                    onChange={setSideImage}
+                    slugHint={`${title || line}-side`}
+                  />
+                  <CdnImageUploader
+                    label="Back View (Optional)"
+                    value={backImage}
+                    onChange={setBackImage}
+                    slugHint={`${title || line}-back`}
+                  />
+                  <CdnImageUploader
+                    label="Beadwork Detail (Optional)"
+                    value={detailImage}
+                    onChange={setDetailImage}
+                    slugHint={`${title || line}-detail`}
+                  />
+                </div>
               </div>
-            </div>
-
-            <div>
-              <label className="block text-[10px] uppercase tracking-[0.22em] text-[#6E675F]">
-                Silhouette Cut
-              </label>
-              <select
-                value={silhouetteCut}
-                onChange={(e) =>
-                  setSilhouetteCut(e.target.value as SilhouetteCut | "")
-                }
-                className="mt-1.5 w-full border-b border-[#161412]/25 bg-transparent py-2 text-xs outline-none"
-              >
-                <option value="">Unspecified</option>
-                <option value="Ballgown">Ballgown</option>
-                <option value="Trumpet">Trumpet</option>
-                <option value="A-Line">A-Line</option>
-                <option value="Column">Column</option>
-              </select>
-            </div>
-
-            <div>
-              <label className="block text-[10px] uppercase tracking-[0.22em] text-[#4A443E]">
-                Price (USD){" "}
-                <span className="font-normal text-[#4A443E]/75">
-                  (Optional — leave blank for &ldquo;By Inquiry&rdquo;)
-                </span>
-              </label>
-              <input
-                type="number"
-                min="0"
-                value={priceUSD}
-                onChange={(e) => setPriceUSD(e.target.value)}
-                placeholder="e.g. 1650"
-                className="mt-1.5 w-full border-b border-[#161412]/25 bg-transparent py-2 text-sm outline-none focus:border-[#7D633A]"
-              />
-            </div>
-
-            <div className="grid grid-cols-2 gap-4">
-              <div>
-                <label className="block text-[10px] uppercase tracking-[0.22em] text-[#6E675F]">
-                  Season
-                </label>
-                <input
-                  type="text"
-                  value={seasonYear}
-                  onChange={(e) => setSeasonYear(e.target.value)}
-                  className="mt-1.5 w-full border-b border-[#161412]/25 bg-transparent py-2 text-xs outline-none"
-                />
-              </div>
-              <div className="col-span-2 space-y-3">
-                <CdnImageUploader
-                  label="Front View (Primary Cover)"
-                  value={image}
-                  onChange={setImage}
-                  slugHint={`${title || line}-front`}
-                />
-                <CdnImageUploader
-                  label="Side View (Optional)"
-                  value={sideImage}
-                  onChange={setSideImage}
-                  slugHint={`${title || line}-side`}
-                />
-                <CdnImageUploader
-                  label="Back View (Optional)"
-                  value={backImage}
-                  onChange={setBackImage}
-                  slugHint={`${title || line}-back`}
-                />
-                <CdnImageUploader
-                  label="Beadwork Detail (Optional)"
-                  value={detailImage}
-                  onChange={setDetailImage}
-                  slugHint={`${title || line}-detail`}
-                />
-              </div>
-            </div>
-
-            <div>
-              <label className="block text-[10px] uppercase tracking-[0.22em] text-[#6E675F]">
-                Subtitle
-              </label>
-              <input
-                type="text"
-                required
-                value={subtitle}
-                onChange={(e) => setSubtitle(e.target.value)}
-                placeholder="Hand-beaded silk tulle silhouette"
-                className="mt-1.5 w-full border-b border-[#161412]/25 bg-transparent py-2 text-xs outline-none"
-              />
-            </div>
-
-            <div>
-              <label className="block text-[10px] uppercase tracking-[0.22em] text-[#6E675F]">
-                Craftsmanship Notes
-              </label>
-              <textarea
-                rows={2}
-                required
-                value={craftsmanship}
-                onChange={(e) => setCraftsmanship(e.target.value)}
-                placeholder="Describe embroidery, draping, and Swarovski lattice..."
-                className="mt-1.5 w-full border border-[#161412]/20 bg-transparent p-2.5 text-xs outline-none focus:border-[#A6895B]"
-              />
             </div>
 
             {catalogNotice && (
               <p className="text-xs text-[#A6895B]">{catalogNotice}</p>
             )}
 
-            <button
-              type="submit"
-              className="w-full bg-[#161412] py-3.5 text-[11px] uppercase tracking-[0.24em] text-[#FAF8F5] hover:bg-[#A6895B]"
-            >
-              {editingCreationId ? "Update Creation" : "Publish to Catalog"}
-            </button>
+            <div className="flex justify-end border-t border-[#161412]/10 pt-5">
+              <button
+                type="submit"
+                className="w-full bg-[#161412] px-10 py-3.5 text-[11px] uppercase tracking-[0.24em] text-[#FAF8F5] hover:bg-[#A6895B] sm:w-auto"
+              >
+                {editingCreationId ? "Update Creation" : "Publish to Catalog"}
+              </button>
+            </div>
           </form>
+        </div>
+      )}
 
-          <div className="lg:col-span-7 space-y-4">
-            <h2 className="font-editorial text-2xl text-[#161412]">
-              Active Catalog ({creations.length})
-            </h2>
+      {/* TAB 1: ACTIVE CATALOG LIST */}
+      {activeTab === "catalog" && (
+        <div className="mt-10 space-y-6">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#161412]/10 pb-5">
+            <div>
+              <p className="text-[10px] uppercase tracking-[0.26em] text-[#7D633A]">
+                Published Collection Pieces
+              </p>
+              <h2 className="mt-1 font-editorial text-3xl text-[#161412]">
+                Active Catalog ({creations.length})
+              </h2>
+            </div>
 
-            <div className="divide-y divide-[#161412]/10 border-y border-[#161412]/10">
+            <Link
+              to="/admin/add-catalog"
+              onClick={() => {
+                if (editingCreationId) resetCreationForm();
+              }}
+              className="bg-[#161412] px-6 py-3 text-[10px] uppercase tracking-[0.22em] text-[#FAF8F5] transition-colors hover:bg-[#7D633A]"
+            >
+              + Add Catalog
+            </Link>
+          </div>
+
+          {catalogNotice && (
+            <p className="border border-[#7D633A]/30 bg-[#F3EFEA] px-4 py-3 text-xs text-[#4A443E]">
+              {catalogNotice}
+            </p>
+          )}
+
+          <div className="divide-y divide-[#161412]/10 border-y border-[#161412]/10">
               {creations.map((item) => (
                 <div
                   key={item.id}
@@ -711,7 +806,6 @@ export default function AdminPage() {
                   </div>
                 </div>
               ))}
-            </div>
           </div>
         </div>
       )}
