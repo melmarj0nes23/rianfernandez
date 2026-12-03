@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState, useEffect } from "react";
+import { useAuth } from "@clerk/react";
 import { ATELIER_FILMS, AtelierFilm, CREATIONS, Creation, CurrencyCode } from "@/data/collections";
 import { BagItem } from "@/components/SelectionDrawer";
 
@@ -28,8 +29,8 @@ export const DEFAULT_LANDING_CONFIG: LandingConfig = {
   heroEyebrow: "2026 – 2027 Collection",
   heroTitle: "New In",
   heroCta: "Discover the Collection",
-  consultationsTitle: "Every piece begins with",
-  consultationsHighlight: "a conversation.",
+  consultationsTitle: "Every creation begins with",
+  consultationsHighlight: "a bespoke vision.",
   consultationsBody:
     "Meet the atelier in Makati, Alcala Pangasinan, or virtually for Ready-To-Wear, Bridal Couture, or Haute Couture commissions.",
   coutureStripTitle: "Haute Couture",
@@ -104,11 +105,12 @@ const AtelierContext = createContext<AtelierContextValue | null>(null);
 const STORAGE_KEYS = {
   creations: "rf_atelier_creations_v1",
   films: "rf_atelier_films_v1",
-  landing: "rf_atelier_landing_v1",
+  landing: "rf_atelier_landing_v2",
   subscribers: "rf_atelier_subscribers_v1",
 };
 
 export function AtelierProvider({ children }: { children: React.ReactNode }) {
+  const { getToken } = useAuth();
   const [currency, setCurrency] = useState<CurrencyCode>("USD");
   const [creations, setCreations] = useState<Creation[]>(() => {
     try {
@@ -151,6 +153,27 @@ export function AtelierProvider({ children }: { children: React.ReactNode }) {
   const [drawerTab, setDrawerTab] = useState<"fitting" | "bag">("fitting");
   const [activeCreation, setActiveCreation] = useState<Creation | null>(null);
 
+  // Hydrate live state from Cloudflare D1 when deployed
+  useEffect(() => {
+    let active = true;
+    fetch("/api/public/state")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!active || !data || !data.connected) return;
+        if (Array.isArray(data.creations)) setCreations(data.creations);
+        if (Array.isArray(data.films)) setFilms(data.films);
+        if (data.landingConfig) {
+          setLandingConfig({ ...DEFAULT_LANDING_CONFIG, ...data.landingConfig });
+        }
+      })
+      .catch(() => {
+        // Local dev without D1 binding continues using localStorage seamlessly
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
   useEffect(() => {
     try {
       localStorage.setItem(STORAGE_KEYS.creations, JSON.stringify(creations));
@@ -183,17 +206,51 @@ export function AtelierProvider({ children }: { children: React.ReactNode }) {
     }
   }, [subscribers]);
 
-  const addCreation = (c: Creation) => setCreations((prev) => [c, ...prev]);
-  const updateCreation = (c: Creation) =>
+  const syncToD1 = async (
+    method: "POST" | "DELETE",
+    payload: Record<string, unknown>
+  ) => {
+    try {
+      const token = await getToken();
+      await fetch("/api/admin/sync", {
+        method,
+        headers: {
+          "Content-Type": "application/json",
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        },
+        body: JSON.stringify(payload),
+      });
+    } catch {
+      // Offline / local dev fallback already persisted in localStorage
+    }
+  };
+
+  const addCreation = (c: Creation) => {
+    setCreations((prev) => [c, ...prev]);
+    void syncToD1("POST", { type: "creation", item: c });
+  };
+  const updateCreation = (c: Creation) => {
     setCreations((prev) => prev.map((item) => (item.id === c.id ? c : item)));
-  const deleteCreation = (id: string) =>
+    void syncToD1("POST", { type: "creation", item: c });
+  };
+  const deleteCreation = (id: string) => {
     setCreations((prev) => prev.filter((item) => item.id !== id));
+    void syncToD1("DELETE", { type: "creation", id });
+  };
 
-  const addFilm = (f: AtelierFilm) => setFilms((prev) => [f, ...prev]);
-  const deleteFilm = (id: string) =>
+  const addFilm = (f: AtelierFilm) => {
+    setFilms((prev) => [f, ...prev]);
+    void syncToD1("POST", { type: "film", item: f });
+  };
+  const deleteFilm = (id: string) => {
     setFilms((prev) => prev.filter((item) => item.id !== id));
+    void syncToD1("DELETE", { type: "film", id });
+  };
 
-  const updateLandingConfig = (cfg: LandingConfig) => setLandingConfig(cfg);
+  const updateLandingConfig = (cfg: LandingConfig) => {
+    setLandingConfig(cfg);
+    void syncToD1("POST", { type: "landing", landingConfig: cfg });
+  };
 
   const addSubscriber = (email: string) => {
     const normalized = email.trim().toLowerCase();
@@ -201,6 +258,11 @@ export function AtelierProvider({ children }: { children: React.ReactNode }) {
     setSubscribers((prev) =>
       prev.includes(normalized) ? prev : [normalized, ...prev]
     );
+    fetch("/api/public/subscribe", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email: normalized }),
+    }).catch(() => {});
   };
 
   const toggleFitting = (creation: Creation) => {

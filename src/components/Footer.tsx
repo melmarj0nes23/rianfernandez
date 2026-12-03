@@ -19,13 +19,13 @@ export default function Footer() {
   return (
     <footer className="border-t border-[#161412]/10 bg-[#FAF8F5] py-16">
       <div className="mx-auto max-w-7xl px-6 lg:px-12">
-        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
-          {/* Column 1: The House */}
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4 lg:gap-10">
+          {/* Column 1: The House (side-by-side with Collections on mobile) */}
           <div>
-            <h4 className="text-[10px] uppercase tracking-[0.26em] text-[#161412]">
+            <h4 className="text-[11px] font-medium uppercase tracking-[0.24em] text-[#161412]">
               The House
             </h4>
-            <ul className="mt-4 space-y-2.5 text-xs text-[#6E675F]">
+            <ul className="mt-4 space-y-2.5 text-xs text-[#4A443E]">
               <li>
                 <Link to="/atelier" className="hover:text-[#161412]">
                   The Atelier &amp; Heritage
@@ -52,12 +52,12 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Column 2: Collections */}
-          <div>
-            <h4 className="text-[10px] uppercase tracking-[0.26em] text-[#161412]">
+          {/* Column 2: Collections (side-by-side with The House on mobile) */}
+          <div className="pl-8 lg:pl-0">
+            <h4 className="text-[11px] font-medium uppercase tracking-[0.24em] text-[#161412]">
               Collections
             </h4>
-            <ul className="mt-4 space-y-2.5 text-xs text-[#6E675F]">
+            <ul className="mt-4 space-y-2.5 text-xs text-[#4A443E]">
               <li>
                 <Link to="/haute-couture" className="hover:text-[#161412]">
                   Haute Couture
@@ -76,12 +76,12 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Column 3: Salons */}
-          <div>
+          {/* Column 3: Salons (centered on mobile) */}
+          <div className="col-span-2 text-center lg:col-span-1 lg:text-left">
             <h4 className="text-[11px] font-medium uppercase tracking-[0.24em] text-[#161412]">
               Client Care &amp; Salons
             </h4>
-            <p className="mt-4 text-xs leading-relaxed text-[#4A443E]">
+            <p className="mx-auto mt-4 max-w-xs text-xs leading-relaxed text-[#4A443E] lg:mx-0">
               20 Namtan Bldg., National Road, Alcala, 2425 Pangasinan, Philippines
             </p>
             <div className="mt-3 space-y-1.5 text-xs">
@@ -102,12 +102,12 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Column 4: The Inner Circle */}
-          <div>
+          {/* Column 4: The Inner Circle (centered on mobile) */}
+          <div className="col-span-2 text-center lg:col-span-1 lg:text-left">
             <h4 className="text-[11px] font-medium uppercase tracking-[0.24em] text-[#161412]">
               The Inner Circle
             </h4>
-            <p className="mt-4 text-xs leading-relaxed text-[#4A443E]">
+            <p className="mx-auto mt-4 max-w-xs text-xs leading-relaxed text-[#4A443E] lg:mx-0">
               Receive private dispatches on seasonal couture presentations and
               trunk shows.
             </p>
@@ -118,7 +118,7 @@ export default function Footer() {
             ) : (
               <form
                 onSubmit={handleJoin}
-                className="mt-4 flex items-center gap-2 border-b border-[#161412]/40 pb-1.5"
+                className="mx-auto mt-4 flex max-w-xs items-center gap-2 border-b border-[#161412]/40 pb-1.5 lg:mx-0"
               >
                 <input
                   type="email"
@@ -139,7 +139,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-[#161412]/12 pt-8 text-[11px] uppercase tracking-[0.2em] text-[#4A443E] sm:flex-row">
+        <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-[#161412]/12 pt-8 text-center text-[11px] uppercase tracking-[0.2em] text-[#4A443E] sm:flex-row sm:text-left">
           <div className="flex items-center gap-3">
             <img
               src="/images/rf-logo.png"

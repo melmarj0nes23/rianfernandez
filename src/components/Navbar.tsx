@@ -27,9 +27,9 @@ export default function Navbar() {
   return (
     <>
       <header className="sticky top-0 z-40 border-b border-[#161412]/10 bg-[#FAF8F5]/95 backdrop-blur-md">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:h-20 sm:px-6 lg:px-12">
+        <div className="mx-auto grid h-16 max-w-7xl grid-cols-[1fr_auto_1fr] items-center px-4 sm:h-20 sm:px-6 lg:px-12">
           {/* Left: Slide-out Menu Drawer Trigger + Subtle Quick Links */}
-          <div className="flex items-center gap-5 lg:gap-7">
+          <div className="flex items-center justify-self-start gap-5 lg:gap-7">
             <button
               type="button"
               onClick={() => setDrawerMenuOpen(true)}
@@ -95,7 +95,7 @@ export default function Navbar() {
           </Link>
 
           {/* Right Utilities */}
-          <div className="flex items-center gap-5 lg:gap-7">
+          <div className="flex items-center justify-self-end gap-4 lg:gap-7">
             <Link
               to="/films"
               className={`hidden text-xs uppercase tracking-[0.18em] transition-colors hover:text-[#A6895B] lg:inline-block ${
