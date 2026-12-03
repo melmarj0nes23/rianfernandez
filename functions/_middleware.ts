@@ -17,8 +17,6 @@ interface CreationMeta {
   image: string;
 }
 
-const SITE_ORIGIN = "https://rianfernandez.pages.dev";
-
 const FALLBACK_CREATIONS: CreationMeta[] = [
   {
     id: "rf-couture-lumiere",
@@ -64,6 +62,60 @@ const FALLBACK_CREATIONS: CreationMeta[] = [
   },
 ];
 
+const STATIC_ROUTE_META: Record<
+  string,
+  { title: string; description: string; image?: string }
+> = {
+  "/haute-couture": {
+    title: "Haute Couture | Rian Fernandez Atelier",
+    description:
+      "One-of-one architectural eveningwear handcrafted with Swarovski crystal lattice, silk gazar, and Filipino heritage beadwork.",
+  },
+  "/bridal": {
+    title: "Bridal Couture | Rian Fernandez Atelier",
+    description:
+      "Bespoke bridal ballgowns, trumpet silhouettes, A-line lace creations, and minimalist columns tailored to measure.",
+    image: "/images/bridal-editorial.jpg",
+  },
+  "/ready-to-wear": {
+    title: "Ready-to-Wear | Rian Fernandez Atelier",
+    description:
+      "Fluid mulberry silk-crepe columns and crystal-lapel evening tailoring crafted in our Philippine ateliers.",
+  },
+  "/atelier-archive": {
+    title: "Atelier Archive | Rian Fernandez Atelier",
+    description:
+      "Past-season couture, bespoke bridal studies, and rare atelier creations preserved from earlier presentations.",
+  },
+  "/crowned-couture": {
+    title: "Crowned Couture | Rian Fernandez Atelier",
+    description:
+      "Championship eveningwear created for the Miss Universe stage, international fashion weeks, and historic commissions.",
+    image: "/images/pageant-crown.jpg",
+  },
+  "/atelier": {
+    title: "The Atelier & Heritage | Rian Fernandez Atelier",
+    description:
+      "Founded in 2012 in Alcala, Pangasinan—bringing Filipino hand-embroidery and architectural couture to New York, Dubai, and Manila.",
+    image: "/images/bridal-editorial.jpg",
+  },
+  "/films": {
+    title: "Atelier Films | Rian Fernandez Atelier",
+    description:
+      "Runway presentations, behind-the-scenes craftsmanship monographs, and editorial films from Rian Fernandez Atelier.",
+  },
+  "/book-an-appointment": {
+    title: "Private Appointments | Rian Fernandez Atelier",
+    description:
+      "Request a private bridal or couture consultation in Makati, Alcala Pangasinan, or virtually worldwide.",
+  },
+  "/policies": {
+    title: "Client Care & Policies | Rian Fernandez Atelier",
+    description:
+      "Bespoke commissioning timelines, private fittings, and international courier care from Rian Fernandez Atelier.",
+  },
+};
+
 function slugify(item: Pick<CreationMeta, "id" | "title">): string {
   const base = item.title
     .normalize("NFD")
@@ -74,9 +126,9 @@ function slugify(item: Pick<CreationMeta, "id" | "title">): string {
   return base || item.id;
 }
 
-function toAbsoluteUrl(img: string): string {
+function toAbsoluteUrl(origin: string, img: string): string {
   if (img.startsWith("http://") || img.startsWith("https://")) return img;
-  return `${SITE_ORIGIN}${img.startsWith("/") ? "" : "/"}${img}`;
+  return `${origin}${img.startsWith("/") ? "" : "/"}${img}`;
 }
 
 export const onRequest = async ({
@@ -89,6 +141,7 @@ export const onRequest = async ({
   next: () => Promise<Response>;
 }) => {
   const url = new URL(request.url);
+  const origin = url.origin;
   const path = url.pathname;
 
   // Skip APIs and static assets
@@ -108,6 +161,18 @@ export const onRequest = async ({
     return response;
   }
 
+  const Rewriter = (globalThis as unknown as { HTMLRewriter?: new () => any })
+    .HTMLRewriter;
+  if (!Rewriter) {
+    return response;
+  }
+
+  const isNoIndex =
+    path.startsWith("/admin") ||
+    path.startsWith("/profile") ||
+    path.startsWith("/sign-in") ||
+    path.startsWith("/sign-up");
+
   const segments = path.split("/").filter(Boolean);
   const catalogSections = [
     "haute-couture",
@@ -117,87 +182,118 @@ export const onRequest = async ({
     "atelier-archive",
   ];
 
-  // If not a /<catalog>/<slug> URL, keep default index.html OG tags (og-cover.jpg)
-  if (segments.length !== 2 || !catalogSections.includes(segments[0])) {
-    return response;
-  }
+  let pageTitle =
+    "Rian Fernandez Atelier | Haute Couture, Bridal & Ready-to-Wear";
+  let pageDescription =
+    "The official digital flagship of Rian Fernandez Atelier. Architectural haute couture, ethereal bridal creations, and ready-to-wear crafted in the Philippines.";
+  let pageImage = `${origin}/images/og-cover.jpg`;
+  let pageImageAlt = "Rian Fernandez Atelier";
+  const canonicalUrl = `${origin}${path === "/" ? "/" : path}`;
 
-  const slug = segments[1];
-  let matched: CreationMeta | undefined;
+  if (segments.length === 2 && catalogSections.includes(segments[0])) {
+    const slug = segments[1];
+    let matched: CreationMeta | undefined;
 
-  if (env.DB) {
-    try {
-      const res = await env.DB.prepare("SELECT data FROM creations").all<{
-        data: string;
-      }>();
-      const dbCreations = res.results.map(
-        (r) => JSON.parse(r.data) as CreationMeta
-      );
-      matched = dbCreations.find((c) => slugify(c) === slug);
-    } catch {
-      // Fallback to built-in catalog metadata
+    if (env.DB) {
+      try {
+        const res = await env.DB.prepare("SELECT data FROM creations").all<{
+          data: string;
+        }>();
+        const dbCreations = res.results.map(
+          (r) => JSON.parse(r.data) as CreationMeta
+        );
+        matched = dbCreations.find((c) => slugify(c) === slug);
+      } catch {
+        // Fallback to built-in catalog metadata
+      }
     }
-  }
 
-  if (!matched) {
-    matched = FALLBACK_CREATIONS.find((c) => slugify(c) === slug);
-  }
+    if (!matched) {
+      matched = FALLBACK_CREATIONS.find((c) => slugify(c) === slug);
+    }
 
-  if (!matched) {
-    return response;
-  }
-
-  const ogTitle = `${matched.title} | Rian Fernandez Atelier`;
-  const ogDescription = matched.subtitle;
-  const ogImage = toAbsoluteUrl(matched.image);
-  const ogUrl = `${SITE_ORIGIN}${path}`;
-
-  // HTMLRewriter is available globally in Cloudflare Workers / Pages
-  const Rewriter = (globalThis as unknown as { HTMLRewriter?: new () => any })
-    .HTMLRewriter;
-  if (!Rewriter) {
-    return response;
+    if (matched) {
+      pageTitle = `${matched.title} | Rian Fernandez Atelier`;
+      pageDescription = matched.subtitle || pageDescription;
+      pageImage = toAbsoluteUrl(origin, matched.image);
+      pageImageAlt = matched.title;
+    }
+  } else if (STATIC_ROUTE_META[path]) {
+    const meta = STATIC_ROUTE_META[path];
+    pageTitle = meta.title;
+    pageDescription = meta.description;
+    if (meta.image) {
+      pageImage = toAbsoluteUrl(origin, meta.image);
+    }
   }
 
   return new Rewriter()
     .on("title", {
       element(el: { setInnerContent: (t: string) => void }) {
-        el.setInnerContent(ogTitle);
+        el.setInnerContent(pageTitle);
+      },
+    })
+    .on('meta[name="description"]', {
+      element(el: { setAttribute: (k: string, v: string) => void }) {
+        el.setAttribute("content", pageDescription);
+      },
+    })
+    .on('meta[name="robots"]', {
+      element(el: { setAttribute: (k: string, v: string) => void }) {
+        el.setAttribute(
+          "content",
+          isNoIndex ? "noindex, nofollow" : "index, follow"
+        );
+      },
+    })
+    .on('link[rel="canonical"]', {
+      element(el: { setAttribute: (k: string, v: string) => void }) {
+        el.setAttribute("href", canonicalUrl);
       },
     })
     .on('meta[property="og:title"]', {
       element(el: { setAttribute: (k: string, v: string) => void }) {
-        el.setAttribute("content", ogTitle);
+        el.setAttribute("content", pageTitle);
       },
     })
     .on('meta[property="og:description"]', {
       element(el: { setAttribute: (k: string, v: string) => void }) {
-        el.setAttribute("content", ogDescription);
+        el.setAttribute("content", pageDescription);
       },
     })
     .on('meta[property="og:image"]', {
       element(el: { setAttribute: (k: string, v: string) => void }) {
-        el.setAttribute("content", ogImage);
+        el.setAttribute("content", pageImage);
+      },
+    })
+    .on('meta[property="og:image:alt"]', {
+      element(el: { setAttribute: (k: string, v: string) => void }) {
+        el.setAttribute("content", pageImageAlt);
       },
     })
     .on('meta[property="og:url"]', {
       element(el: { setAttribute: (k: string, v: string) => void }) {
-        el.setAttribute("content", ogUrl);
+        el.setAttribute("content", canonicalUrl);
       },
     })
     .on('meta[name="twitter:title"]', {
       element(el: { setAttribute: (k: string, v: string) => void }) {
-        el.setAttribute("content", ogTitle);
+        el.setAttribute("content", pageTitle);
       },
     })
     .on('meta[name="twitter:description"]', {
       element(el: { setAttribute: (k: string, v: string) => void }) {
-        el.setAttribute("content", ogDescription);
+        el.setAttribute("content", pageDescription);
       },
     })
     .on('meta[name="twitter:image"]', {
       element(el: { setAttribute: (k: string, v: string) => void }) {
-        el.setAttribute("content", ogImage);
+        el.setAttribute("content", pageImage);
+      },
+    })
+    .on('meta[name="twitter:image:alt"]', {
+      element(el: { setAttribute: (k: string, v: string) => void }) {
+        el.setAttribute("content", pageImageAlt);
       },
     })
     .transform(response);
