@@ -62,9 +62,13 @@ function AppShell() {
     const segments = pathname.split("/").filter(Boolean);
     if (
       segments.length === 2 &&
-      ["haute-couture", "bridal", "ready-to-wear", "couture-archive"].includes(
-        segments[0]
-      )
+      [
+        "haute-couture",
+        "bridal",
+        "ready-to-wear",
+        "crowned-couture",
+        "atelier-archive",
+      ].includes(segments[0])
     ) {
       navigate(`/${segments[0]}`, { replace: true });
     }
@@ -152,14 +156,36 @@ function AppShell() {
               />
             }
           />
-          <Route path="/couture-archive" element={<ArchivePage />} />
           <Route
-            path="/couture-archive/:slug"
+            path="/atelier-archive"
+            element={
+              <CollectionPage
+                line="archive"
+                basePath="/atelier-archive"
+                eyebrow="Past Collections & Archival Studies"
+                title="Atelier Archive"
+                description="Past-season couture, bespoke bridal studies, and rare atelier pieces preserved from earlier presentations."
+              />
+            }
+          />
+          <Route
+            path="/atelier-archive/:slug"
             element={
               <ProductDetailPage
                 line="archive"
-                basePath="/couture-archive"
-                sectionLabel="Couture Archive"
+                basePath="/atelier-archive"
+                sectionLabel="Atelier Archive"
+              />
+            }
+          />
+          <Route path="/crowned-couture" element={<ArchivePage />} />
+          <Route
+            path="/crowned-couture/:slug"
+            element={
+              <ProductDetailPage
+                line="all"
+                basePath="/crowned-couture"
+                sectionLabel="Crowned Couture"
               />
             }
           />

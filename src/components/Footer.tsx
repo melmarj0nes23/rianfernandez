@@ -32,8 +32,8 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link to="/couture-archive" className="hover:text-[#161412]">
-                  The Crown Archive
+                <Link to="/crowned-couture" className="hover:text-[#161412]">
+                  Crowned Couture
                 </Link>
               </li>
               <li>
@@ -76,6 +76,11 @@ export default function Footer() {
               <li>
                 <Link to="/ready-to-wear" className="hover:text-[#161412]">
                   Ready-to-Wear
+                </Link>
+              </li>
+              <li>
+                <Link to="/atelier-archive" className="hover:text-[#161412]">
+                  Atelier Archive
                 </Link>
               </li>
             </ul>

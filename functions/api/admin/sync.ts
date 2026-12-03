@@ -75,9 +75,11 @@ export const onRequestPost = async ({
   }
 
   const body = (await request.json()) as {
-    type: "creation" | "film" | "landing";
+    type: "creation" | "film" | "landing" | "atelier" | "archive";
     item?: { id: string };
     landingConfig?: unknown;
+    atelierConfig?: unknown;
+    archiveConfig?: unknown;
   };
 
   const now = Date.now();
@@ -105,6 +107,24 @@ export const onRequestPost = async ({
       "INSERT OR REPLACE INTO site_config (key, value, updated_at) VALUES ('landing_config', ?, ?)"
     )
       .bind(JSON.stringify(body.landingConfig), now)
+      .run();
+    return Response.json({ ok: true });
+  }
+
+  if (body.type === "atelier" && body.atelierConfig) {
+    await env.DB.prepare(
+      "INSERT OR REPLACE INTO site_config (key, value, updated_at) VALUES ('atelier_config', ?, ?)"
+    )
+      .bind(JSON.stringify(body.atelierConfig), now)
+      .run();
+    return Response.json({ ok: true });
+  }
+
+  if (body.type === "archive" && body.archiveConfig) {
+    await env.DB.prepare(
+      "INSERT OR REPLACE INTO site_config (key, value, updated_at) VALUES ('archive_config', ?, ?)"
+    )
+      .bind(JSON.stringify(body.archiveConfig), now)
       .run();
     return Response.json({ ok: true });
   }

@@ -15,6 +15,7 @@ type AdminTab =
   | "catalog"
   | "add-catalog"
   | "landing"
+  | "house"
   | "films"
   | "inquiries"
   | "roles"
@@ -66,6 +67,10 @@ export default function AdminPage() {
     deleteFilm,
     landingConfig,
     updateLandingConfig,
+    atelierConfig,
+    updateAtelierConfig,
+    archiveConfig,
+    updateArchiveConfig,
     subscribers,
   } = useAtelier();
 
@@ -76,6 +81,7 @@ export default function AdminPage() {
     "catalog",
     "add-catalog",
     "landing",
+    "house",
     "films",
     "inquiries",
     "roles",
@@ -108,8 +114,13 @@ export default function AdminPage() {
   const [draftLanding, setDraftLanding] = useState(landingConfig);
   const [landingNotice, setLandingNotice] = useState("");
   const [landingShowcaseTab, setLandingShowcaseTab] = useState<
-    "rtw" | "archive" | "bridal" | "films"
+    "rtw" | "couture" | "bridal" | "archive"
   >("rtw");
+
+  // Atelier & Archive Draft
+  const [draftAtelier, setDraftAtelier] = useState(atelierConfig);
+  const [draftArchive, setDraftArchive] = useState(archiveConfig);
+  const [houseNotice, setHouseNotice] = useState("");
 
   // Films Form State
   const [editingFilmId, setEditingFilmId] = useState<string | null>(null);
@@ -336,6 +347,8 @@ export default function AdminPage() {
           ? silhouetteCut
             ? `Bridal ${silhouetteCut}`
             : "Bridal Couture"
+          : line === "archive"
+          ? "Atelier Archive"
           : "Ready-to-Wear",
     };
 
@@ -365,6 +378,13 @@ export default function AdminPage() {
     e.preventDefault();
     updateLandingConfig(draftLanding);
     setLandingNotice("Landing page copy updated live.");
+  };
+
+  const handleSaveHouse = (e: React.FormEvent) => {
+    e.preventDefault();
+    updateAtelierConfig(draftAtelier);
+    updateArchiveConfig(draftArchive);
+    setHouseNotice("Atelier & Couture Archive pages updated live.");
   };
 
   const handleToggleRole = async (targetUser: ClerkAdminUser) => {
@@ -424,7 +444,7 @@ export default function AdminPage() {
   };
 
   return (
-    <main className="mx-auto max-w-7xl px-6 pt-8 pb-16 lg:px-12 lg:pt-12 lg:pb-20">
+    <main className="mx-auto max-w-[1480px] px-6 pt-8 pb-16 lg:px-12 lg:pt-12 lg:pb-20">
       {/* Admin Header */}
       <div className="flex flex-col justify-between gap-6 border-b border-[#161412]/10 pb-8 sm:flex-row sm:items-end">
         <div>
@@ -461,6 +481,7 @@ export default function AdminPage() {
             label: editingCreationId ? "Edit Creation" : "Add Catalog",
           },
           { id: "landing", to: "/admin/landing", label: "Landing Page Content" },
+          { id: "house", to: "/admin/house", label: "Atelier & Archive" },
           { id: "films", to: "/admin/films", label: `Films (${films.length})` },
           { id: "inquiries", to: "/admin/inquiries", label: `Inquiries (${inquiriesList.length})` },
           { id: "roles", to: "/admin/roles", label: "Users & Roles" },
@@ -577,6 +598,7 @@ export default function AdminPage() {
                       <option value="couture">Haute Couture</option>
                       <option value="bridal">Bridal Couture</option>
                       <option value="rtw">Ready-to-Wear</option>
+                      <option value="archive">Atelier Archive</option>
                     </select>
                   </div>
                   <div>
@@ -960,12 +982,12 @@ export default function AdminPage() {
                   "/images/hero-couture.jpg",
                 ],
               },
-              archive: {
-                name: "The Crown Archive",
-                cards: ["Miss Universe 2022", "Thep Kinnaree 2024", "75th Diamond Edition", "New York & Dubai"],
+              couture: {
+                name: "Haute Couture",
+                cards: ["Architectural", "Crystal Lattice", "Cathedral Draping", "Private Commission"],
                 defaults: [
-                  draftLanding.crownCoverImage || "/images/pageant-crown.jpg",
-                  "/images/hero-couture.jpg",
+                  draftLanding.coutureCoverImage || "/images/hero-couture.jpg",
+                  "/images/pageant-crown.jpg",
                   "/images/bridal-editorial.jpg",
                   "/images/hero-couture.jpg",
                 ],
@@ -980,11 +1002,11 @@ export default function AdminPage() {
                   "/images/hero-couture.jpg",
                 ],
               },
-              films: {
-                name: "Atelier Films",
-                cards: ["L’Aurore Sculptée", "Seraphina Bridal", "The Crown Archive", "The House · Est. 2012"],
+              archive: {
+                name: "Atelier Archive",
+                cards: ["Past Couture", "Archival Bridal", "Capsule Editions", "The House · Est. 2012"],
                 defaults: [
-                  draftLanding.filmsCoverImage || "/images/hero-couture.jpg",
+                  draftLanding.crownCoverImage || "/images/hero-couture.jpg",
                   "/images/bridal-editorial.jpg",
                   "/images/pageant-crown.jpg",
                   "/images/hero-couture.jpg",
@@ -1004,14 +1026,14 @@ export default function AdminPage() {
               setDraftLanding({
                 ...draftLanding,
                 ...(idx === 0 && landingShowcaseTab === "rtw" ? { rtwCoverImage: url } : {}),
-                ...(idx === 0 && landingShowcaseTab === "archive" ? { crownCoverImage: url } : {}),
+                ...(idx === 0 && landingShowcaseTab === "couture" ? { coutureCoverImage: url } : {}),
                 ...(idx === 0 && landingShowcaseTab === "bridal" ? { bridalCoverImage: url } : {}),
-                ...(idx === 0 && landingShowcaseTab === "films" ? { filmsCoverImage: url } : {}),
+                ...(idx === 0 && landingShowcaseTab === "archive" ? { crownCoverImage: url } : {}),
                 showcaseImages: {
                   rtw: draftLanding.showcaseImages?.rtw || [...tabLabels.rtw.defaults],
-                  archive: draftLanding.showcaseImages?.archive || [...tabLabels.archive.defaults],
+                  couture: draftLanding.showcaseImages?.couture || [...tabLabels.couture.defaults],
                   bridal: draftLanding.showcaseImages?.bridal || [...tabLabels.bridal.defaults],
-                  films: draftLanding.showcaseImages?.films || [...tabLabels.films.defaults],
+                  archive: draftLanding.showcaseImages?.archive || [...tabLabels.archive.defaults],
                   [landingShowcaseTab]: nextArr,
                 },
               });
@@ -1051,7 +1073,7 @@ export default function AdminPage() {
                     </div>
 
                     <div className="flex flex-wrap gap-2">
-                      {(["rtw", "archive", "bridal", "films"] as const).map((t) => (
+                      {(["rtw", "couture", "bridal", "archive"] as const).map((t) => (
                         <button
                           key={t}
                           type="button"
@@ -1118,6 +1140,368 @@ export default function AdminPage() {
               className="bg-[#161412] px-10 py-4 text-[11px] uppercase tracking-[0.24em] text-[#FAF8F5] hover:bg-[#7D633A]"
             >
               Publish Landing Changes
+            </button>
+          </div>
+        </form>
+      )}
+
+      {/* TAB 2B: ATELIER & COUTURE ARCHIVE EDITOR */}
+      {activeTab === "house" && (
+        <form onSubmit={handleSaveHouse} className="mt-10 space-y-10">
+          {/* Section A: The Atelier & Heritage (/atelier) */}
+          <div className="border border-[#161412]/12 bg-[#F3EFEA] p-7 sm:p-9 space-y-6">
+            <div className="border-b border-[#161412]/10 pb-4">
+              <p className="text-[10px] uppercase tracking-[0.26em] text-[#7D633A]">
+                /atelier
+              </p>
+              <h2 className="mt-1 font-editorial text-3xl text-[#161412]">
+                The Atelier &amp; Heritage
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+              <div className="space-y-5 lg:col-span-7">
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <div>
+                    <label className="block text-[10px] uppercase tracking-[0.22em] text-[#4A443E]">
+                      Eyebrow
+                    </label>
+                    <input
+                      type="text"
+                      value={draftAtelier.eyebrow}
+                      onChange={(e) =>
+                        setDraftAtelier({ ...draftAtelier, eyebrow: e.target.value })
+                      }
+                      className="mt-1.5 w-full border-b border-[#161412]/25 bg-transparent py-2 text-sm outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[10px] uppercase tracking-[0.22em] text-[#4A443E]">
+                      Headline
+                    </label>
+                    <input
+                      type="text"
+                      value={draftAtelier.headline}
+                      onChange={(e) =>
+                        setDraftAtelier({ ...draftAtelier, headline: e.target.value })
+                      }
+                      className="mt-1.5 w-full border-b border-[#161412]/25 bg-transparent py-2 text-sm outline-none"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-[10px] uppercase tracking-[0.22em] text-[#4A443E]">
+                    Heritage Paragraph 1
+                  </label>
+                  <textarea
+                    rows={3}
+                    value={draftAtelier.paragraph1}
+                    onChange={(e) =>
+                      setDraftAtelier({ ...draftAtelier, paragraph1: e.target.value })
+                    }
+                    className="mt-1.5 w-full border border-[#161412]/20 bg-transparent p-3 text-xs leading-relaxed outline-none"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-[10px] uppercase tracking-[0.22em] text-[#4A443E]">
+                    Heritage Paragraph 2
+                  </label>
+                  <textarea
+                    rows={2}
+                    value={draftAtelier.paragraph2}
+                    onChange={(e) =>
+                      setDraftAtelier({ ...draftAtelier, paragraph2: e.target.value })
+                    }
+                    className="mt-1.5 w-full border border-[#161412]/20 bg-transparent p-3 text-xs leading-relaxed outline-none"
+                  />
+                </div>
+
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                  {draftAtelier.stats.map((st, idx) => (
+                    <div key={idx} className="space-y-2 border border-[#161412]/10 bg-[#FAF8F5] p-3">
+                      <input
+                        type="text"
+                        value={st.value}
+                        onChange={(e) => {
+                          const nextStats = [...draftAtelier.stats];
+                          nextStats[idx] = { ...nextStats[idx], value: e.target.value };
+                          setDraftAtelier({ ...draftAtelier, stats: nextStats });
+                        }}
+                        placeholder="Value"
+                        className="w-full border-b border-[#161412]/20 bg-transparent py-1 font-editorial text-xl outline-none"
+                      />
+                      <input
+                        type="text"
+                        value={st.label}
+                        onChange={(e) => {
+                          const nextStats = [...draftAtelier.stats];
+                          nextStats[idx] = { ...nextStats[idx], label: e.target.value };
+                          setDraftAtelier({ ...draftAtelier, stats: nextStats });
+                        }}
+                        placeholder="Label"
+                        className="w-full bg-transparent text-[10px] uppercase tracking-[0.18em] text-[#4A443E] outline-none"
+                      />
+                    </div>
+                  ))}
+                </div>
+
+                <div>
+                  <label className="block text-[10px] uppercase tracking-[0.22em] text-[#4A443E]">
+                    Press &amp; Runway Outlets (comma-separated)
+                  </label>
+                  <input
+                    type="text"
+                    value={draftAtelier.pressOutlets.join(", ")}
+                    onChange={(e) =>
+                      setDraftAtelier({
+                        ...draftAtelier,
+                        pressOutlets: e.target.value
+                          .split(",")
+                          .map((s) => s.trim())
+                          .filter(Boolean),
+                      })
+                    }
+                    className="mt-1.5 w-full border-b border-[#161412]/25 bg-transparent py-2 text-xs outline-none"
+                  />
+                </div>
+              </div>
+
+              <div className="space-y-4 lg:col-span-5">
+                <p className="text-[10px] uppercase tracking-[0.24em] text-[#7D633A]">
+                  Heritage Portrait
+                </p>
+                <CdnImageUploader
+                  label="Atelier Heritage Photo"
+                  value={draftAtelier.image}
+                  slugHint="atelier-heritage"
+                  onChange={(url) =>
+                    setDraftAtelier({ ...draftAtelier, image: url })
+                  }
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Section B: Crowned Couture (/crowned-couture) */}
+          <div className="border border-[#161412]/12 bg-[#F3EFEA] p-7 sm:p-9 space-y-6">
+            <div className="border-b border-[#161412]/10 pb-4">
+              <p className="text-[10px] uppercase tracking-[0.26em] text-[#7D633A]">
+                /crowned-couture · Note: Archival Creations grid pulls from Catalog where Season ≠ 2026–2027
+              </p>
+              <h2 className="mt-1 font-editorial text-3xl text-[#161412]">
+                Crowned Couture
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+              <div className="space-y-5 lg:col-span-7">
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <div>
+                    <label className="block text-[10px] uppercase tracking-[0.22em] text-[#4A443E]">
+                      Eyebrow
+                    </label>
+                    <input
+                      type="text"
+                      value={draftArchive.eyebrow}
+                      onChange={(e) =>
+                        setDraftArchive({ ...draftArchive, eyebrow: e.target.value })
+                      }
+                      className="mt-1.5 w-full border-b border-[#161412]/25 bg-transparent py-2 text-sm outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[10px] uppercase tracking-[0.22em] text-[#4A443E]">
+                      Archive Title
+                    </label>
+                    <input
+                      type="text"
+                      value={draftArchive.title}
+                      onChange={(e) =>
+                        setDraftArchive({ ...draftArchive, title: e.target.value })
+                      }
+                      className="mt-1.5 w-full border-b border-[#161412]/25 bg-transparent py-2 text-sm outline-none"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-[10px] uppercase tracking-[0.22em] text-[#4A443E]">
+                    Archive Intro Description
+                  </label>
+                  <textarea
+                    rows={2}
+                    value={draftArchive.description}
+                    onChange={(e) =>
+                      setDraftArchive({
+                        ...draftArchive,
+                        description: e.target.value,
+                      })
+                    }
+                    className="mt-1.5 w-full border border-[#161412]/20 bg-transparent p-3 text-xs leading-relaxed outline-none"
+                  />
+                </div>
+              </div>
+
+              <div className="space-y-4 lg:col-span-5">
+                <p className="text-[10px] uppercase tracking-[0.24em] text-[#7D633A]">
+                  Archive Feature Portrait
+                </p>
+                <CdnImageUploader
+                  label="Archive Cover Photo"
+                  value={draftArchive.coverImage}
+                  slugHint="archive-cover"
+                  onChange={(url) =>
+                    setDraftArchive({ ...draftArchive, coverImage: url })
+                  }
+                />
+              </div>
+            </div>
+
+            {/* Milestones Editor */}
+            <div className="border-t border-[#161412]/10 pt-6 space-y-4">
+              <div className="flex items-center justify-between">
+                <h3 className="font-editorial text-2xl text-[#161412]">
+                  Archive Milestones ({draftArchive.milestones.length})
+                </h3>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setDraftArchive({
+                      ...draftArchive,
+                      milestones: [
+                        ...draftArchive.milestones,
+                        {
+                          year: "2026",
+                          title: "New Milestone",
+                          subtitle: "Runway or Pageant Distinction",
+                          description: "Describe the archival highlight...",
+                          location: "Manila",
+                        },
+                      ],
+                    })
+                  }
+                  className="border border-[#161412]/25 px-4 py-2 text-[10px] uppercase tracking-[0.2em] text-[#161412] hover:border-[#7D633A]"
+                >
+                  + Add Milestone
+                </button>
+              </div>
+
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                {draftArchive.milestones.map((m, idx) => (
+                  <div
+                    key={idx}
+                    className="space-y-3 border border-[#161412]/12 bg-[#FAF8F5] p-4"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[10px] uppercase tracking-[0.22em] text-[#7D633A]">
+                        Milestone #{idx + 1}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setDraftArchive({
+                            ...draftArchive,
+                            milestones: draftArchive.milestones.filter(
+                              (_, i) => i !== idx
+                            ),
+                          })
+                        }
+                        className="text-[10px] uppercase tracking-[0.18em] text-[#9E3B33] hover:underline"
+                      >
+                        Remove
+                      </button>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-3">
+                      <input
+                        type="text"
+                        value={m.year}
+                        onChange={(e) => {
+                          const next = [...draftArchive.milestones];
+                          next[idx] = { ...next[idx], year: e.target.value };
+                          setDraftArchive({ ...draftArchive, milestones: next });
+                        }}
+                        placeholder="Year (e.g. 2024)"
+                        className="border-b border-[#161412]/20 bg-transparent py-1 text-xs outline-none"
+                      />
+                      <input
+                        type="text"
+                        value={m.location}
+                        onChange={(e) => {
+                          const next = [...draftArchive.milestones];
+                          next[idx] = { ...next[idx], location: e.target.value };
+                          setDraftArchive({ ...draftArchive, milestones: next });
+                        }}
+                        placeholder="Location"
+                        className="border-b border-[#161412]/20 bg-transparent py-1 text-xs outline-none"
+                      />
+                    </div>
+
+                    <input
+                      type="text"
+                      value={m.title}
+                      onChange={(e) => {
+                        const next = [...draftArchive.milestones];
+                        next[idx] = { ...next[idx], title: e.target.value };
+                        setDraftArchive({ ...draftArchive, milestones: next });
+                      }}
+                      placeholder="Milestone Title"
+                      className="w-full border-b border-[#161412]/20 bg-transparent py-1 font-editorial text-lg outline-none"
+                    />
+
+                    <input
+                      type="text"
+                      value={m.subtitle}
+                      onChange={(e) => {
+                        const next = [...draftArchive.milestones];
+                        next[idx] = { ...next[idx], subtitle: e.target.value };
+                        setDraftArchive({ ...draftArchive, milestones: next });
+                      }}
+                      placeholder="Subtitle"
+                      className="w-full border-b border-[#161412]/20 bg-transparent py-1 text-xs outline-none"
+                    />
+
+                    <textarea
+                      rows={2}
+                      value={m.description}
+                      onChange={(e) => {
+                        const next = [...draftArchive.milestones];
+                        next[idx] = { ...next[idx], description: e.target.value };
+                        setDraftArchive({ ...draftArchive, milestones: next });
+                      }}
+                      placeholder="Description"
+                      className="w-full border border-[#161412]/15 bg-transparent p-2 text-xs outline-none"
+                    />
+
+                    <CdnImageUploader
+                      label="Milestone Photo (Optional)"
+                      value={m.image || ""}
+                      slugHint={`milestone-${idx + 1}`}
+                      onChange={(url) => {
+                        const next = [...draftArchive.milestones];
+                        next[idx] = { ...next[idx], image: url };
+                        setDraftArchive({ ...draftArchive, milestones: next });
+                      }}
+                    />
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            {houseNotice ? (
+              <p className="text-xs text-[#7D633A]">{houseNotice}</p>
+            ) : (
+              <span />
+            )}
+            <button
+              type="submit"
+              className="bg-[#161412] px-10 py-4 text-[11px] uppercase tracking-[0.24em] text-[#FAF8F5] hover:bg-[#7D633A]"
+            >
+              Publish Atelier &amp; Archive Changes
             </button>
           </div>
         </form>

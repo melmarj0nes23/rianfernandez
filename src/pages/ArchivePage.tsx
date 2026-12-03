@@ -1,12 +1,12 @@
 import React, { useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import { MILESTONES, getCreationSlug } from "@/data/collections";
+import { getCreationSlug } from "@/data/collections";
 import { useAtelier } from "@/context/AtelierContext";
 
 export default function ArchivePage() {
   const { slug } = useParams<{ slug?: string }>();
   const navigate = useNavigate();
-  const { creations, setActiveCreation } = useAtelier();
+  const { creations, setActiveCreation, archiveConfig } = useAtelier();
   const archivalPieces = creations.filter((c) => c.seasonYear !== "2026–2027");
 
   useEffect(() => {
@@ -20,21 +20,19 @@ export default function ArchivePage() {
       <div className="grid grid-cols-1 items-center gap-14 border-b border-[#161412]/10 pb-16 lg:grid-cols-12">
         <div className="lg:col-span-7">
           <p className="text-[10px] uppercase tracking-[0.32em] text-[#A6895B]">
-            Global Milestones &amp; One-of-One Pieces
+            {archiveConfig.eyebrow}
           </p>
           <h1 className="mt-3 font-editorial text-5xl font-normal text-[#161412] sm:text-6xl">
-            The Crown &amp; Couture Archive
+            {archiveConfig.title}
           </h1>
           <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#6E675F]">
-            Documenting championship eveningwear created for the Miss Universe
-            stage, international fashion weeks, and historic private
-            commissions.
+            {archiveConfig.description}
           </p>
 
           <div className="mt-10 divide-y divide-[#161412]/10 border-y border-[#161412]/10">
-            {MILESTONES.map((m) => (
+            {archiveConfig.milestones.map((m, idx) => (
               <div
-                key={m.title}
+                key={`${m.title}-${idx}`}
                 className="grid grid-cols-1 gap-3 py-6 sm:grid-cols-12"
               >
                 <div className="sm:col-span-3">
@@ -45,16 +43,25 @@ export default function ArchivePage() {
                     {m.location}
                   </p>
                 </div>
-                <div className="sm:col-span-9">
-                  <h2 className="font-editorial text-xl text-[#161412]">
-                    {m.title}
-                  </h2>
-                  <p className="text-[11px] uppercase tracking-[0.16em] text-[#6E675F]">
-                    {m.subtitle}
-                  </p>
-                  <p className="mt-2 text-xs leading-relaxed text-[#161412]/80">
-                    {m.description}
-                  </p>
+                <div className="sm:col-span-9 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+                  <div>
+                    <h2 className="font-editorial text-xl text-[#161412]">
+                      {m.title}
+                    </h2>
+                    <p className="text-[11px] uppercase tracking-[0.16em] text-[#6E675F]">
+                      {m.subtitle}
+                    </p>
+                    <p className="mt-2 text-xs leading-relaxed text-[#161412]/80">
+                      {m.description}
+                    </p>
+                  </div>
+                  {m.image && (
+                    <img
+                      src={m.image}
+                      alt={m.title}
+                      className="h-24 w-18 shrink-0 object-cover object-top bg-[#F3EFEA]"
+                    />
+                  )}
                 </div>
               </div>
             ))}
@@ -64,7 +71,7 @@ export default function ArchivePage() {
         <div className="lg:col-span-5">
           <div className="aspect-[3/4] overflow-hidden bg-[#161412]">
             <img
-              src="/images/pageant-crown.jpg"
+              src={archiveConfig.coverImage}
               alt="Midnight Sovereign Crown Archive"
               className="h-full w-full object-cover object-top"
             />
@@ -81,7 +88,7 @@ export default function ArchivePage() {
           {archivalPieces.map((item) => (
             <article
               key={item.id}
-              onClick={() => navigate(`/couture-archive/${getCreationSlug(item)}`)}
+              onClick={() => navigate(`/crowned-couture/${getCreationSlug(item)}`)}
               className="group cursor-pointer"
             >
               <div className="aspect-[3/4] overflow-hidden bg-[#F3EFEA]">

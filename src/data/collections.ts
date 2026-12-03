@@ -1,4 +1,4 @@
-export type LineCategory = "couture" | "bridal" | "rtw";
+export type LineCategory = "couture" | "bridal" | "rtw" | "archive";
 export type SilhouetteMood = "Architectural" | "Romantic" | "Beaded" | "Minimalist";
 export type SilhouetteCut = "A-Line" | "Ballgown" | "Trumpet" | "Column";
 export type BridalCut = SilhouetteCut;

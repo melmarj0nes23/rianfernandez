@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { useAtelier } from "@/context/AtelierContext";
 
-type ShowcaseTab = "rtw" | "archive" | "bridal" | "films";
+type ShowcaseTab = "rtw" | "couture" | "bridal" | "archive";
 
 const SHOWCASE_DATA: Record<
   ShowcaseTab,
@@ -52,37 +52,37 @@ const SHOWCASE_DATA: Record<
       },
     ],
   },
-  archive: {
-    ctaLabel: "Enter The Crown Archive",
-    ctaTo: "/couture-archive",
+  couture: {
+    ctaLabel: "All Haute Couture",
+    ctaTo: "/haute-couture",
     cards: [
       {
-        title: "Miss Universe 2022",
-        subtitle: "R’Bonney Gabriel · USA",
+        title: "Architectural",
+        subtitle: "Sculpted Silk Gazar",
+        image: "/images/hero-couture.jpg",
+        pos: "object-top",
+        to: "/haute-couture",
+      },
+      {
+        title: "Crystal Lattice",
+        subtitle: "Hand-Encrusted Filigree",
         image: "/images/pageant-crown.jpg",
         pos: "object-top",
-        to: "/couture-archive",
+        to: "/haute-couture",
       },
       {
-        title: "Thep Kinnaree 2024",
-        subtitle: "Opal Suchata · Thailand",
-        image: "/images/hero-couture.jpg",
-        pos: "object-top",
-        to: "/couture-archive",
-      },
-      {
-        title: "75th Diamond Edition",
-        subtitle: "Official Swimsuit Partner",
+        title: "Cathedral Draping",
+        subtitle: "One-of-One Eveningwear",
         image: "/images/bridal-editorial.jpg",
         pos: "object-center",
-        to: "/couture-archive",
+        to: "/haute-couture",
       },
       {
-        title: "New York & Dubai",
-        subtitle: "International Runways",
+        title: "Private Commission",
+        subtitle: "Bespoke Atelier Study",
         image: "/images/hero-couture.jpg",
         pos: "object-center",
-        to: "/atelier",
+        to: "/book-an-appointment",
       },
     ],
   },
@@ -120,30 +120,30 @@ const SHOWCASE_DATA: Record<
       },
     ],
   },
-  films: {
-    ctaLabel: "Explore Atelier Films",
-    ctaTo: "/films",
+  archive: {
+    ctaLabel: "Explore Atelier Archive",
+    ctaTo: "/atelier-archive",
     cards: [
       {
-        title: "L’Aurore Sculptée",
-        subtitle: "Chapter I · 420 Hours",
+        title: "Past Couture",
+        subtitle: "Preserved Runway Studies",
         image: "/images/hero-couture.jpg",
         pos: "object-center",
-        to: "/films",
+        to: "/atelier-archive",
       },
       {
-        title: "Seraphina Bridal",
-        subtitle: "Chapter II · Makati Atelier",
+        title: "Archival Bridal",
+        subtitle: "Heritage Silk & Lace",
         image: "/images/bridal-editorial.jpg",
         pos: "object-top",
-        to: "/films",
+        to: "/atelier-archive",
       },
       {
-        title: "The Crown Archive",
-        subtitle: "Chapter III · Global Stage",
+        title: "Capsule Editions",
+        subtitle: "Limited Seasonal Pieces",
         image: "/images/pageant-crown.jpg",
         pos: "object-top",
-        to: "/films",
+        to: "/atelier-archive",
       },
       {
         title: "The House · Est. 2012",
@@ -173,9 +173,9 @@ export default function LandingPage() {
   const getTabCoverFallback = (tab: ShowcaseTab, idx: number, defaultImg: string) => {
     if (idx !== 0) return defaultImg;
     if (tab === "rtw") return landingConfig.rtwCoverImage || defaultImg;
-    if (tab === "archive") return landingConfig.crownCoverImage || defaultImg;
+    if (tab === "couture") return landingConfig.coutureCoverImage || defaultImg;
     if (tab === "bridal") return landingConfig.bridalCoverImage || defaultImg;
-    return landingConfig.filmsCoverImage || defaultImg;
+    return landingConfig.crownCoverImage || defaultImg;
   };
 
   return (
@@ -217,9 +217,9 @@ export default function LandingPage() {
           {(
             [
               { id: "rtw", label: "Ready-to-Wear" },
-              { id: "archive", label: "The Crown Archive" },
+              { id: "couture", label: "Haute Couture" },
               { id: "bridal", label: "Bridal Couture" },
-              { id: "films", label: "Atelier Films" },
+              { id: "archive", label: "Atelier Archive" },
             ] as const
           ).map((tab) => (
             <button
@@ -347,8 +347,8 @@ export default function LandingPage() {
             View the Collection
           </Link>
           <div className="mt-4 flex items-center justify-center gap-4 text-[11px] uppercase tracking-[0.2em] text-[#4A443E]">
-            <Link to="/couture-archive" className="hover:text-[#161412]">
-              The Crown Archive
+            <Link to="/crowned-couture" className="hover:text-[#161412]">
+              Crowned Couture
             </Link>
             <span>•</span>
             <Link to="/atelier" className="hover:text-[#161412]">

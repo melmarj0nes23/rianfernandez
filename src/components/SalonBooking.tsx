@@ -146,7 +146,7 @@ export default function SalonBooking({ fittingItems }: SalonBookingProps) {
           </div>
 
           {/* Right Column: Interactive Consultation Form (above locations on mobile) */}
-          <div className="order-2 bg-[#FAF8F5] p-8 shadow-sm border border-[#161412]/10 sm:p-12 lg:order-none lg:col-span-7 lg:col-start-6 lg:row-start-1 lg:row-span-2 lg:self-start">
+          <div className="order-2 bg-[#FAF8F5] p-8 shadow-sm border border-[#161412]/10 sm:p-12 lg:order-none lg:col-span-7 lg:col-start-6 lg:row-start-1 lg:row-span-2 lg:flex lg:flex-col">
             {submitted ? (
               <div className="flex h-full min-h-[420px] flex-col items-center justify-center text-center">
                 <span className="text-[10px] uppercase tracking-[0.3em] text-[#A6895B]">
@@ -175,8 +175,12 @@ export default function SalonBooking({ fittingItems }: SalonBookingProps) {
                 </button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-6">
-                <div className="flex items-baseline justify-between border-b border-[#161412]/10 pb-4">
+              <form
+                onSubmit={handleSubmit}
+                className="flex h-full flex-col justify-between gap-6"
+              >
+                <div className="space-y-6">
+                  <div className="flex items-baseline justify-between border-b border-[#161412]/10 pb-4">
                   <h3 className="font-editorial text-2xl text-[#161412]">
                     Request a Private Consultation
                   </h3>
@@ -300,23 +304,29 @@ export default function SalonBooking({ fittingItems }: SalonBookingProps) {
                     Silhouette &amp; Vision Notes
                   </label>
                   <textarea
-                    rows={3}
+                    rows={5}
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
                     placeholder="Share your ceremony venue, preferred silhouettes, or custom embroidery inspirations..."
                     className="mt-2 w-full border border-[#161412]/20 bg-transparent px-3.5 py-3 text-xs outline-none focus:border-[#A6895B]"
                   />
                 </div>
+                </div>
 
-                <button
-                  type="submit"
-                  disabled={submitting}
-                  className="w-full bg-[#161412] py-4 text-[11px] uppercase tracking-[0.26em] text-[#FAF8F5] transition-colors hover:bg-[#A6895B] disabled:opacity-50"
-                >
-                  {submitting
-                    ? "Submitting Request..."
-                    : "Confirm Private Consultation Request"}
-                </button>
+                <div className="space-y-3 pt-2">
+                  <button
+                    type="submit"
+                    disabled={submitting}
+                    className="w-full bg-[#161412] py-4 text-[11px] uppercase tracking-[0.26em] text-[#FAF8F5] transition-colors hover:bg-[#A6895B] disabled:opacity-50"
+                  >
+                    {submitting
+                      ? "Submitting Request..."
+                      : "Confirm Private Consultation Request"}
+                  </button>
+                  <p className="text-center text-[10px] uppercase tracking-[0.2em] text-[#6E675F]">
+                    Strictly private · Confirmed by our Atelier Director within 24 hours
+                  </p>
+                </div>
               </form>
             )}
           </div>

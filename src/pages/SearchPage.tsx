@@ -42,6 +42,8 @@ export default function SearchPage() {
       ? "/haute-couture"
       : line === "bridal"
       ? "/bridal"
+      : line === "archive"
+      ? "/atelier-archive"
       : "/ready-to-wear";
 
   return (

@@ -16,22 +16,35 @@ export const onRequestGet = async ({ env }: { env: Env }) => {
   }
 
   try {
-    const [creationsRes, filmsRes, configRes] = await Promise.all([
-      env.DB.prepare(
-        "SELECT data FROM creations ORDER BY updated_at DESC"
-      ).all<{ data: string }>(),
-      env.DB.prepare("SELECT data FROM films ORDER BY updated_at DESC").all<{
-        data: string;
-      }>(),
-      env.DB.prepare(
-        "SELECT value FROM site_config WHERE key = 'landing_config'"
-      ).all<{ value: string }>(),
-    ]);
+    const [creationsRes, filmsRes, landingRes, atelierRes, archiveRes] =
+      await Promise.all([
+        env.DB.prepare(
+          "SELECT data FROM creations ORDER BY updated_at DESC"
+        ).all<{ data: string }>(),
+        env.DB.prepare("SELECT data FROM films ORDER BY updated_at DESC").all<{
+          data: string;
+        }>(),
+        env.DB.prepare(
+          "SELECT value FROM site_config WHERE key = 'landing_config'"
+        ).all<{ value: string }>(),
+        env.DB.prepare(
+          "SELECT value FROM site_config WHERE key = 'atelier_config'"
+        ).all<{ value: string }>(),
+        env.DB.prepare(
+          "SELECT value FROM site_config WHERE key = 'archive_config'"
+        ).all<{ value: string }>(),
+      ]);
 
     const creations = creationsRes.results.map((r) => JSON.parse(r.data));
     const films = filmsRes.results.map((r) => JSON.parse(r.data));
-    const landingConfig = configRes.results[0]
-      ? JSON.parse(configRes.results[0].value)
+    const landingConfig = landingRes.results[0]
+      ? JSON.parse(landingRes.results[0].value)
+      : null;
+    const atelierConfig = atelierRes.results[0]
+      ? JSON.parse(atelierRes.results[0].value)
+      : null;
+    const archiveConfig = archiveRes.results[0]
+      ? JSON.parse(archiveRes.results[0].value)
       : null;
 
     return Response.json({
@@ -39,6 +52,8 @@ export const onRequestGet = async ({ env }: { env: Env }) => {
       creations: creations.length > 0 ? creations : null,
       films: films.length > 0 ? films : null,
       landingConfig,
+      atelierConfig,
+      archiveConfig,
     });
   } catch (err) {
     return Response.json(

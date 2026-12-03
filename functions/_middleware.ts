@@ -113,7 +113,8 @@ export const onRequest = async ({
     "haute-couture",
     "bridal",
     "ready-to-wear",
-    "couture-archive",
+    "crowned-couture",
+    "atelier-archive",
   ];
 
   // If not a /<catalog>/<slug> URL, keep default index.html OG tags (og-cover.jpg)

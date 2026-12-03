@@ -1,6 +1,13 @@
 import React, { createContext, useContext, useState, useEffect, useRef } from "react";
 import { useAuth, useUser } from "@clerk/react";
-import { ATELIER_FILMS, AtelierFilm, CREATIONS, Creation, CurrencyCode } from "@/data/collections";
+import {
+  ATELIER_FILMS,
+  AtelierFilm,
+  CREATIONS,
+  Creation,
+  CurrencyCode,
+  MILESTONES,
+} from "@/data/collections";
 import { BagItem } from "@/components/SelectionDrawer";
 
 export interface LandingConfig {
@@ -17,7 +24,9 @@ export interface LandingConfig {
   consultationsTitle: string;
   consultationsHighlight: string;
   consultationsBody: string;
-  showcaseImages?: Record<"rtw" | "archive" | "bridal" | "films", string[]>;
+  showcaseImages?: Partial<
+    Record<"rtw" | "couture" | "bridal" | "archive" | "films", string[]>
+  >;
   coutureStripImages?: string[];
 }
 
@@ -43,9 +52,9 @@ export const DEFAULT_LANDING_CONFIG: LandingConfig = {
       "/images/bridal-editorial.jpg",
       "/images/hero-couture.jpg",
     ],
-    archive: [
-      "/images/pageant-crown.jpg",
+    couture: [
       "/images/hero-couture.jpg",
+      "/images/pageant-crown.jpg",
       "/images/bridal-editorial.jpg",
       "/images/hero-couture.jpg",
     ],
@@ -55,7 +64,7 @@ export const DEFAULT_LANDING_CONFIG: LandingConfig = {
       "/images/bridal-editorial.jpg",
       "/images/hero-couture.jpg",
     ],
-    films: [
+    archive: [
       "/images/hero-couture.jpg",
       "/images/bridal-editorial.jpg",
       "/images/pageant-crown.jpg",
@@ -72,6 +81,70 @@ export const DEFAULT_LANDING_CONFIG: LandingConfig = {
   ],
 };
 
+export interface AtelierStat {
+  value: string;
+  label: string;
+}
+
+export interface AtelierPageConfig {
+  image: string;
+  eyebrow: string;
+  headline: string;
+  paragraph1: string;
+  paragraph2: string;
+  stats: AtelierStat[];
+  pressOutlets: string[];
+}
+
+export const DEFAULT_ATELIER_CONFIG: AtelierPageConfig = {
+  image: "/images/bridal-editorial.jpg",
+  eyebrow: "The House · Est. 2012",
+  headline: "From Alcala, Pangasinan to the Global Runway",
+  paragraph1:
+    "Born in Alcala, Pangasinan and trained in theatrical costume design at Saint Louis University before completing advanced fashion studies at LaSalle College of the Arts in Singapore, Rian Fernandez founded his atelier in 2012 to bring Filipino hand-embroidery and architectural couture to the world stage.",
+  paragraph2:
+    "A recognized member of the ASEAN Fashion Designers Council, his house has presented collections at New York Fashion Week and Arab Fashion Week.",
+  stats: [
+    { value: "2012", label: "Atelier Founded" },
+    { value: "500+", label: "Hours Per Gown" },
+    { value: "Global", label: "Manila · NYFW · Dubai" },
+  ],
+  pressOutlets: [
+    "Miss Universe",
+    "New York Fashion Week",
+    "Arab Fashion Week",
+    "ASEAN Fashion Council",
+    "Tatler Asia",
+    "Mega & Metro",
+  ],
+};
+
+export interface ArchiveMilestone {
+  year: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  location: string;
+  image?: string;
+}
+
+export interface ArchivePageConfig {
+  eyebrow: string;
+  title: string;
+  description: string;
+  coverImage: string;
+  milestones: ArchiveMilestone[];
+}
+
+export const DEFAULT_ARCHIVE_CONFIG: ArchivePageConfig = {
+  eyebrow: "Global Milestones & One-of-One Pieces",
+  title: "Crowned Couture",
+  description:
+    "Documenting championship eveningwear created for the Miss Universe stage, international fashion weeks, and historic private commissions.",
+  coverImage: "/images/pageant-crown.jpg",
+  milestones: MILESTONES,
+};
+
 interface AtelierContextValue {
   currency: CurrencyCode;
   setCurrency: (c: CurrencyCode) => void;
@@ -85,6 +158,10 @@ interface AtelierContextValue {
   deleteFilm: (id: string) => void;
   landingConfig: LandingConfig;
   updateLandingConfig: (cfg: LandingConfig) => void;
+  atelierConfig: AtelierPageConfig;
+  updateAtelierConfig: (cfg: AtelierPageConfig) => void;
+  archiveConfig: ArchivePageConfig;
+  updateArchiveConfig: (cfg: ArchivePageConfig) => void;
   subscribers: string[];
   addSubscriber: (email: string) => void;
   fittingItems: Creation[];
@@ -108,6 +185,8 @@ const STORAGE_KEYS = {
   creations: "rf_atelier_creations_v1",
   films: "rf_atelier_films_v1",
   landing: "rf_atelier_landing_v4",
+  atelier: "rf_atelier_house_v1",
+  archive: "rf_atelier_archive_v1",
   subscribers: "rf_atelier_subscribers_v1",
   bag: "rf_atelier_bag_v1",
   fitting: "rf_atelier_fitting_v1",
@@ -148,6 +227,26 @@ export function AtelierProvider({ children }: { children: React.ReactNode }) {
         : DEFAULT_LANDING_CONFIG;
     } catch {
       return DEFAULT_LANDING_CONFIG;
+    }
+  });
+  const [atelierConfig, setAtelierConfig] = useState<AtelierPageConfig>(() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEYS.atelier);
+      return saved !== null
+        ? { ...DEFAULT_ATELIER_CONFIG, ...JSON.parse(saved) }
+        : DEFAULT_ATELIER_CONFIG;
+    } catch {
+      return DEFAULT_ATELIER_CONFIG;
+    }
+  });
+  const [archiveConfig, setArchiveConfig] = useState<ArchivePageConfig>(() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEYS.archive);
+      return saved !== null
+        ? { ...DEFAULT_ARCHIVE_CONFIG, ...JSON.parse(saved) }
+        : DEFAULT_ARCHIVE_CONFIG;
+    } catch {
+      return DEFAULT_ARCHIVE_CONFIG;
     }
   });
   const [subscribers, setSubscribers] = useState<string[]>(() => {
@@ -191,6 +290,12 @@ export function AtelierProvider({ children }: { children: React.ReactNode }) {
         if (data.landingConfig) {
           setLandingConfig({ ...DEFAULT_LANDING_CONFIG, ...data.landingConfig });
         }
+        if (data.atelierConfig) {
+          setAtelierConfig({ ...DEFAULT_ATELIER_CONFIG, ...data.atelierConfig });
+        }
+        if (data.archiveConfig) {
+          setArchiveConfig({ ...DEFAULT_ARCHIVE_CONFIG, ...data.archiveConfig });
+        }
       })
       .catch(() => {
         // Local dev without D1 binding continues using localStorage seamlessly
@@ -207,6 +312,22 @@ export function AtelierProvider({ children }: { children: React.ReactNode }) {
       // ignore storage quota errors
     }
   }, [creations]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEYS.atelier, JSON.stringify(atelierConfig));
+    } catch {
+      // ignore storage quota errors
+    }
+  }, [atelierConfig]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEYS.archive, JSON.stringify(archiveConfig));
+    } catch {
+      // ignore storage quota errors
+    }
+  }, [archiveConfig]);
 
   useEffect(() => {
     try {
@@ -379,6 +500,16 @@ export function AtelierProvider({ children }: { children: React.ReactNode }) {
     void syncToD1("POST", { type: "landing", landingConfig: cfg });
   };
 
+  const updateAtelierConfig = (cfg: AtelierPageConfig) => {
+    setAtelierConfig(cfg);
+    void syncToD1("POST", { type: "atelier", atelierConfig: cfg });
+  };
+
+  const updateArchiveConfig = (cfg: ArchivePageConfig) => {
+    setArchiveConfig(cfg);
+    void syncToD1("POST", { type: "archive", archiveConfig: cfg });
+  };
+
   const addSubscriber = (email: string) => {
     const normalized = email.trim().toLowerCase();
     if (!normalized) return;
@@ -471,6 +602,10 @@ export function AtelierProvider({ children }: { children: React.ReactNode }) {
         deleteFilm,
         landingConfig,
         updateLandingConfig,
+        atelierConfig,
+        updateAtelierConfig,
+        archiveConfig,
+        updateArchiveConfig,
         subscribers,
         addSubscriber,
         fittingItems,

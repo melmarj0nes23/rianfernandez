@@ -9,7 +9,7 @@ import {
 import { useAtelier } from "@/context/AtelierContext";
 
 interface ProductDetailPageProps {
-  line: LineCategory | "archive";
+  line: LineCategory | "all";
   basePath: string;
   sectionLabel: string;
 }
@@ -30,19 +30,21 @@ export default function ProductDetailPage({
   } = useAtelier();
 
   const [selectedSize, setSelectedSize] = useState("S");
-  const [macroZoom, setMacroZoom] = useState(false);
   const [sizeGuideOpen, setSizeGuideOpen] = useState(false);
   const [activeAngleIdx, setActiveAngleIdx] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [descOpen, setDescOpen] = useState(true);
+  const [careOpen, setCareOpen] = useState(false);
 
   useEffect(() => {
     setActiveAngleIdx(0);
-    setMacroZoom(false);
     setLightboxOpen(false);
+    setDescOpen(true);
+    setCareOpen(false);
   }, [slug]);
 
   const creation = creations.find((c) => {
-    if (line !== "archive" && c.line !== line) return false;
+    if (line !== "all" && c.line !== line) return false;
     return getCreationSlug(c) === slug;
   });
 
@@ -106,7 +108,7 @@ export default function ProductDetailPage({
   }, [lightboxOpen, angles.length]);
   const related = creations
     .filter((c) => c.id !== creation.id && c.line === creation.line)
-    .slice(0, 3);
+    .slice(0, 4);
 
   const handleBookConsultation = () => {
     if (!isSavedToFitting) {
@@ -116,265 +118,274 @@ export default function ProductDetailPage({
   };
 
   return (
-    <main className="mx-auto max-w-7xl px-6 py-10 lg:px-12 lg:py-16">
-      {/* Breadcrumbs */}
-      <nav
-        aria-label="Breadcrumb"
-        className="mb-8 flex flex-wrap items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-[#4A443E]"
-      >
-        <Link to="/" className="hover:text-[#161412]">
-          Home
-        </Link>
-        <span>/</span>
-        <Link to={basePath} className="hover:text-[#161412]">
-          {sectionLabel}
-        </Link>
-        <span>/</span>
-        <span className="text-[#161412]">{creation.title}</span>
-      </nav>
+    <main className="w-full px-3 pt-4 pb-16 sm:px-6 lg:px-8 lg:pb-24">
+      {/* Asymmetric Editorial 2-Column PDP (65% 2x2 Gallery / 35% Sticky Details) */}
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
+        {/* Left (~65%): 2x2 Editorial Photo Grid on Desktop, Single + Thumbs on Mobile */}
+        <div className="lg:col-span-8">
+          {/* Desktop / Tablet 2x2 Grid */}
+          <div
+            className={`hidden sm:grid gap-1.5 ${
+              angles.length > 1 ? "grid-cols-2" : "grid-cols-1 max-w-2xl mx-auto"
+            }`}
+          >
+            {angles.map((angle, idx) => (
+              <button
+                key={`${angle.label}-${idx}`}
+                type="button"
+                onClick={() => {
+                  setActiveAngleIdx(idx);
+                  setLightboxOpen(true);
+                }}
+                aria-label={`Inspect ${creation.title} — ${angle.label}`}
+                className="group relative aspect-[2/3] w-full overflow-hidden bg-[#F3EFEA] cursor-zoom-in"
+              >
+                <img
+                  src={angle.url}
+                  alt={`${creation.title} — ${angle.label}`}
+                  className={`h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03] ${
+                    idx === 0 ? creation.imagePosition || "object-top" : "object-top"
+                  }`}
+                />
+              </button>
+            ))}
+          </div>
 
-      {/* Editorial 2-Column PDP */}
-      <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
-        {/* Left: Multi-Angle Gallery (Front / Side / Back / Detail) */}
-        <div className="lg:col-span-6">
-          <div className="flex flex-col-reverse gap-4 sm:flex-row">
+          {/* Mobile Single View + Angle Selector */}
+          <div className="sm:hidden">
+            <button
+              type="button"
+              onClick={() => setLightboxOpen(true)}
+              aria-label={`Fullscreen ${creation.title}`}
+              className="relative block aspect-[2/3] w-full overflow-hidden bg-[#F3EFEA]"
+            >
+              <img
+                src={currentImage}
+                alt={`${creation.title} — ${angles[activeAngleIdx]?.label || "Front"}`}
+                className={`h-full w-full object-cover ${
+                  activeAngleIdx === 0
+                    ? creation.imagePosition || "object-top"
+                    : "object-top"
+                }`}
+              />
+            </button>
             {angles.length > 1 && (
-              <div className="flex flex-row gap-2.5 overflow-x-auto sm:w-20 sm:shrink-0 sm:flex-col">
+              <div className="mt-2 grid grid-cols-4 gap-1.5">
                 {angles.map((angle, idx) => (
                   <button
-                    key={angle.label}
+                    key={`${angle.label}-${idx}`}
                     type="button"
-                    onClick={() => {
-                      setActiveAngleIdx(idx);
-                      setMacroZoom(false);
-                    }}
-                    className={`group flex flex-col items-center border p-1 transition-colors ${
+                    onClick={() => setActiveAngleIdx(idx)}
+                    className={`aspect-[2/3] overflow-hidden border transition-opacity ${
                       activeAngleIdx === idx
-                        ? "border-[#161412]"
-                        : "border-[#161412]/15 opacity-70 hover:opacity-100"
+                        ? "border-[#161412] opacity-100"
+                        : "border-transparent opacity-60"
                     }`}
                   >
                     <img
                       src={angle.url}
-                      alt={`${creation.title} — ${angle.label}`}
-                      className="h-20 w-14 object-cover object-top bg-[#F3EFEA]"
+                      alt={angle.label}
+                      className="h-full w-full object-cover object-top"
                     />
-                    <span className="mt-1 text-[9px] uppercase tracking-[0.18em] text-[#4A443E]">
-                      {angle.label}
-                    </span>
                   </button>
                 ))}
               </div>
             )}
-
-            <div className="relative flex-1 aspect-[3/4] overflow-hidden bg-[#F3EFEA]">
-              <img
-                src={currentImage}
-                alt={`${creation.title} — ${angles[activeAngleIdx]?.label || "Front"}`}
-                onClick={() => setMacroZoom(!macroZoom)}
-                className={`h-full w-full cursor-zoom-in object-cover transition-transform duration-700 ${
-                  creation.imagePosition || "object-center"
-                } ${macroZoom ? "scale-150 cursor-zoom-out" : "scale-100"}`}
-              />
-              <div className="absolute bottom-4 left-4 flex flex-wrap gap-2">
-                <button
-                  type="button"
-                  onClick={() => setMacroZoom(!macroZoom)}
-                  className="min-h-[40px] border border-[#FAF8F5]/50 bg-[#161412]/75 px-4 py-2 text-[10px] uppercase tracking-[0.22em] text-[#FAF8F5] backdrop-blur-xs"
-                >
-                  {macroZoom ? "Reset View" : "Inspect Beadwork"}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setLightboxOpen(true)}
-                  className="min-h-[40px] border border-[#FAF8F5]/50 bg-[#161412]/75 px-4 py-2 text-[10px] uppercase tracking-[0.22em] text-[#FAF8F5] backdrop-blur-xs"
-                >
-                  Fullscreen ↗
-                </button>
-              </div>
-            </div>
           </div>
         </div>
 
-        {/* Right: Craftsmanship, Sizing & Acquisition / Consultation */}
-        <div className="flex flex-col justify-between lg:col-span-6 lg:pl-6">
-          <div>
-            <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-[#7D633A]">
+        {/* Right (~35%): Sticky Editorial Details Column */}
+        <div className="lg:col-span-4 lg:sticky lg:top-24 lg:self-start lg:px-4 lg:pt-4">
+          <div className="text-center">
+            <p className="text-[10px] font-medium uppercase tracking-[0.26em] text-[#7D633A]">
               {creation.collection} · {creation.seasonYear}
             </p>
-            <h1 className="mt-2 font-editorial text-4xl font-normal text-[#161412] sm:text-5xl">
+            <h1 className="mt-2 font-editorial text-3xl font-normal leading-tight text-[#161412] sm:text-4xl">
               {creation.title}
             </h1>
-            <p className="mt-2 font-editorial text-xl italic text-[#4A443E]">
-              {creation.subtitle}
+            <p className="mt-2 text-xs font-medium uppercase tracking-[0.2em] text-[#4A443E]">
+              {creation.priceUSD && creation.priceUSD > 0
+                ? formatPrice(creation.priceUSD, currency)
+                : "By Private Inquiry"}
             </p>
+          </div>
 
-            {/* Price or By Inquiry */}
-            <div className="mt-6 flex items-baseline justify-between border-y border-[#161412]/12 py-4">
-              <span className="text-[11px] uppercase tracking-[0.22em] text-[#4A443E]">
-                {creation.priceUSD && creation.priceUSD > 0
-                  ? "Atelier Price"
-                  : "Availability"}
-              </span>
-              <span className="font-editorial text-2xl text-[#161412]">
-                {creation.priceUSD && creation.priceUSD > 0
-                  ? formatPrice(creation.priceUSD, currency)
-                  : "By Private Inquiry"}
-              </span>
-            </div>
-
-            {/* Savoir-Faire */}
-            <div className="mt-6 space-y-5">
-              <div>
-                <h2 className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#4A443E]">
-                  Savoir-Faire &amp; Craftsmanship
-                </h2>
-                <p className="mt-2 text-sm leading-relaxed text-[#161412]/90">
-                  {creation.craftsmanship}
-                </p>
+          {/* Size Selector + Size Guide for RTW */}
+          {isRTW && creation.sizes && (
+            <div className="mt-7 border-t border-[#161412]/12 pt-5">
+              <div className="flex items-center justify-between">
+                <span className="text-[10px] uppercase tracking-[0.22em] text-[#4A443E]">
+                  Size
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setSizeGuideOpen(true)}
+                  className="text-[10px] uppercase tracking-[0.2em] text-[#161412] underline underline-offset-4 hover:text-[#7D633A]"
+                >
+                  Size Guide
+                </button>
               </div>
-
-              <div className="grid grid-cols-1 gap-4 border-t border-[#161412]/10 pt-5 sm:grid-cols-2">
-                <div>
-                  <h3 className="text-[11px] uppercase tracking-[0.2em] text-[#4A443E]">
-                    Fabrication
-                  </h3>
-                  <p className="mt-1 text-xs leading-relaxed text-[#161412]">
-                    {creation.fabrication}
-                  </p>
-                </div>
-                <div>
-                  <h3 className="text-[11px] uppercase tracking-[0.2em] text-[#4A443E]">
-                    Atelier Investment
-                  </h3>
-                  <p className="mt-1 text-xs text-[#161412]">
-                    {creation.atelierHours}
-                  </p>
-                </div>
-                {getCreationCut(creation) && (
-                  <div>
-                    <h3 className="text-[11px] uppercase tracking-[0.2em] text-[#4A443E]">
-                      Silhouette Cut
-                    </h3>
-                    <Link
-                      to={`${basePath}?cut=${encodeURIComponent(
-                        getCreationCut(creation)!
-                      )}`}
-                      className="mt-1 inline-block text-xs text-[#161412] underline decoration-[#7D633A]/50 underline-offset-4 hover:text-[#7D633A]"
-                    >
-                      {getCreationCut(creation)}
-                    </Link>
-                  </div>
-                )}
-              </div>
-            </div>
-
-            {/* Size Selector + Size Guide for RTW */}
-            {isRTW && creation.sizes && (
-              <div className="mt-7 border-t border-[#161412]/10 pt-6">
-                <div className="flex items-center justify-between">
-                  <span className="text-[11px] uppercase tracking-[0.22em] text-[#4A443E]">
-                    Select Size
-                  </span>
+              <div className="mt-3 flex flex-wrap justify-center gap-2">
+                {creation.sizes.map((size) => (
                   <button
+                    key={size}
                     type="button"
-                    onClick={() => setSizeGuideOpen(true)}
-                    className="text-[11px] uppercase tracking-[0.18em] text-[#161412] underline underline-offset-4 hover:text-[#7D633A]"
+                    onClick={() => setSelectedSize(size)}
+                    className={`min-h-[38px] px-3.5 py-1.5 text-xs tracking-[0.14em] transition-colors ${
+                      selectedSize === size
+                        ? "border border-[#161412] bg-[#161412] text-[#FAF8F5]"
+                        : "border border-[#161412]/20 text-[#161412] hover:border-[#7D633A]"
+                    }`}
                   >
-                    Size Guide
+                    {size}
                   </button>
-                </div>
-                <div className="mt-3 flex flex-wrap gap-2">
-                  {creation.sizes.map((size) => (
-                    <button
-                      key={size}
-                      type="button"
-                      onClick={() => setSelectedSize(size)}
-                      className={`min-h-[42px] border px-4 py-2 text-xs tracking-[0.14em] transition-colors ${
-                        selectedSize === size
-                          ? "border-[#161412] bg-[#161412] text-[#FAF8F5]"
-                          : "border-[#161412]/25 text-[#161412] hover:border-[#7D633A]"
-                      }`}
-                    >
-                      {size}
-                    </button>
-                  ))}
-                </div>
+                ))}
               </div>
+            </div>
+          )}
+
+          {/* Primary CTA */}
+          <div className="mt-6 space-y-3">
+            {isRTW ? (
+              <button
+                type="button"
+                onClick={() => acquireRTW(creation, selectedSize)}
+                className="w-full bg-[#161412] py-4 text-[11px] uppercase tracking-[0.24em] text-[#FAF8F5] transition-colors hover:bg-[#7D633A]"
+              >
+                Acquire Piece — Add to Atelier Bag
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={handleBookConsultation}
+                className="w-full bg-[#161412] py-4 text-[11px] uppercase tracking-[0.24em] text-[#FAF8F5] transition-colors hover:bg-[#7D633A]"
+              >
+                Request Private Consultation
+              </button>
             )}
 
-            {/* Lead Time & Delivery Reassurance */}
-            <div className="mt-6 border border-[#161412]/10 bg-[#F3EFEA] p-4 text-xs leading-relaxed text-[#4A443E]">
-              {isRTW
-                ? "Crafted to order in our Pangasinan & Manila workrooms. Insured local and international courier dispatch within 14–21 business days."
-                : "Created exclusively through private consultation in Makati, Alcala Pangasinan, or virtually. Allow 8–16 weeks for bespoke atelier handwork."}
+            <p className="text-center text-[11px] text-[#6E675F]">
+              Can be tailored to your bespoke measurements in our Atelier.
+            </p>
+
+            {/* Secondary Underlined Actions */}
+            <div className="flex flex-wrap items-center justify-center gap-6 pt-1 text-[10px] uppercase tracking-[0.22em]">
+              <a
+                href={`https://wa.me/639275642888?text=${encodeURIComponent(
+                  `Hello Rian Fernandez Atelier, I would like to inquire about "${creation.title}".`
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="uppercase text-[#161412] underline underline-offset-4 hover:text-[#7D633A]"
+              >
+                SPEAK TO THE ATELIER
+              </a>
+              <button
+                type="button"
+                onClick={() => toggleFitting(creation)}
+                className="uppercase text-[#161412] underline underline-offset-4 hover:text-[#7D633A]"
+              >
+                {isSavedToFitting ? "SAVED IN FITTING ✓" : "SAVE TO FITTING"}
+              </button>
             </div>
           </div>
 
-          {/* Primary CTAs */}
-          <div className="mt-8 space-y-3">
-            {isRTW ? (
-              <>
-                <button
-                  type="button"
-                  onClick={() => acquireRTW(creation, selectedSize)}
-                  className="w-full bg-[#161412] py-4 text-xs uppercase tracking-[0.24em] text-[#FAF8F5] transition-colors hover:bg-[#7D633A]"
-                >
-                  Acquire Piece — Add to Atelier Bag
-                </button>
-                <button
-                  type="button"
-                  onClick={handleBookConsultation}
-                  className="w-full border border-[#161412]/30 py-3.5 text-xs uppercase tracking-[0.22em] text-[#161412] transition-colors hover:border-[#161412]"
-                >
-                  Request Made-to-Measure Fitting
-                </button>
-              </>
-            ) : (
-              <>
-                <button
-                  type="button"
-                  onClick={handleBookConsultation}
-                  className="w-full bg-[#161412] py-4 text-xs uppercase tracking-[0.24em] text-[#FAF8F5] transition-colors hover:bg-[#7D633A]"
-                >
-                  Request Private Consultation
-                </button>
-                <button
-                  type="button"
-                  onClick={() => toggleFitting(creation)}
-                  className={`w-full border py-3.5 text-xs uppercase tracking-[0.22em] transition-colors ${
-                    isSavedToFitting
-                      ? "border-[#7D633A] bg-[#F3EFEA] text-[#161412]"
-                      : "border-[#161412]/30 text-[#161412] hover:border-[#161412]"
-                  }`}
-                >
-                  {isSavedToFitting
-                    ? "Saved in Fitting Selection ✓"
-                    : "Save to Fitting Selection"}
-                </button>
-              </>
-            )}
+          {/* Collapsible Accordions */}
+          <div className="mt-8 divide-y divide-[#161412]/12 border-y border-[#161412]/12">
+            {/* Accordion 1: Description & Craftsmanship */}
+            <div>
+              <button
+                type="button"
+                onClick={() => setDescOpen(!descOpen)}
+                className="flex w-full items-center justify-between py-4 text-left text-[11px] font-medium uppercase tracking-[0.22em] text-[#161412]"
+              >
+                <span>Description &amp; Craftsmanship</span>
+                <span className="text-sm font-light">{descOpen ? "−" : "+"}</span>
+              </button>
+              {descOpen && (
+                <div className="pb-5 space-y-4 text-xs leading-relaxed text-[#4A443E]">
+                  <p className="font-editorial text-base italic text-[#161412]">
+                    {creation.subtitle}
+                  </p>
+                  <p>{creation.craftsmanship}</p>
+                  <ul className="space-y-1.5 pt-1">
+                    <li>
+                      <span className="text-[#161412] font-medium">Fabrication:</span>{" "}
+                      {creation.fabrication}
+                    </li>
+                    <li>
+                      <span className="text-[#161412] font-medium">Atelier Hours:</span>{" "}
+                      {creation.atelierHours}
+                    </li>
+                    <li>
+                      <span className="text-[#161412] font-medium">Mood:</span>{" "}
+                      {creation.mood}
+                    </li>
+                    {getCreationCut(creation) && (
+                      <li>
+                        <span className="text-[#161412] font-medium">Silhouette Cut:</span>{" "}
+                        <Link
+                          to={`${basePath}?cut=${encodeURIComponent(
+                            getCreationCut(creation)!
+                          )}`}
+                          className="text-[#161412] underline decoration-[#7D633A]/60 underline-offset-4 hover:text-[#7D633A]"
+                        >
+                          {getCreationCut(creation)}
+                        </Link>
+                      </li>
+                    )}
+                  </ul>
+                </div>
+              )}
+            </div>
+
+            {/* Accordion 2: Atelier Care & Dispatch */}
+            <div>
+              <button
+                type="button"
+                onClick={() => setCareOpen(!careOpen)}
+                className="flex w-full items-center justify-between py-4 text-left text-[11px] font-medium uppercase tracking-[0.22em] text-[#161412]"
+              >
+                <span>Atelier Care &amp; Dispatch</span>
+                <span className="text-sm font-light">{careOpen ? "−" : "+"}</span>
+              </button>
+              {careOpen && (
+                <div className="pb-5 space-y-2 text-xs leading-relaxed text-[#4A443E]">
+                  <p>
+                    {isRTW
+                      ? "Crafted to order in our Pangasinan & Manila workrooms. Insured local and international courier dispatch within 14–21 business days."
+                      : "Created exclusively through private consultation in Makati, Alcala Pangasinan, or virtually. Allow 8–16 weeks for bespoke atelier handwork."}
+                  </p>
+                  {isRTW && (
+                    <button
+                      type="button"
+                      onClick={handleBookConsultation}
+                      className="pt-1 text-[10px] uppercase tracking-[0.2em] text-[#161412] underline underline-offset-4 hover:text-[#7D633A]"
+                    >
+                      Request Made-to-Measure Fitting →
+                    </button>
+                  )}
+                </div>
+              )}
+            </div>
           </div>
         </div>
       </div>
 
-      {/* Related Creations */}
+      {/* You May Also Like (4-Column Editorial Grid) */}
       {related.length > 0 && (
-        <section className="mt-24 border-t border-[#161412]/10 pt-14">
-          <p className="text-[11px] uppercase tracking-[0.28em] text-[#7D633A]">
-            Continue Exploring
-          </p>
-          <h2 className="mt-2 font-editorial text-3xl text-[#161412]">
-            From the {sectionLabel} Collection
+        <section className="mt-20 border-t border-[#161412]/10 pt-14">
+          <h2 className="text-center font-editorial text-3xl font-normal text-[#161412] sm:text-4xl">
+            You May Also Like
           </h2>
-          <div className="mt-8 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-4">
             {related.map((item) => (
               <Link
                 key={item.id}
                 to={`${basePath}/${getCreationSlug(item)}`}
-                className="group block"
+                className="group block text-center"
               >
-                <div className="aspect-[3/4] overflow-hidden bg-[#F3EFEA]">
+                <div className="aspect-[2/3] overflow-hidden bg-[#F3EFEA]">
                   <img
                     src={item.image}
                     alt={item.title}
@@ -383,10 +394,14 @@ export default function ProductDetailPage({
                     }`}
                   />
                 </div>
-                <h3 className="mt-4 font-editorial text-2xl text-[#161412]">
+                <h3 className="mt-3 font-editorial text-xl text-[#161412] sm:text-2xl">
                   {item.title}
                 </h3>
-                <p className="mt-1 text-xs text-[#4A443E]">{item.subtitle}</p>
+                <p className="mt-1 text-[11px] uppercase tracking-[0.18em] text-[#4A443E]">
+                  {item.priceUSD && item.priceUSD > 0
+                    ? formatPrice(item.priceUSD, currency)
+                    : "By Private Inquiry"}
+                </p>
               </Link>
             ))}
           </div>

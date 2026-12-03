@@ -51,21 +51,16 @@ export default function CollectionPage({
   }, [creations, line, moodFilter, silhouetteCut]);
 
   return (
-    <main className="w-full px-5 pt-8 pb-16 sm:px-8 lg:px-12 lg:pt-12 lg:pb-20">
-      <div className="border-b border-[#161412]/10 pb-10">
-        <p className="text-[11px] font-medium uppercase tracking-[0.3em] text-[#7D633A]">
-          {eyebrow}
-        </p>
-        <h1 className="mt-3 font-editorial text-5xl font-normal text-[#161412] sm:text-6xl">
+    <main className="w-full px-2 pt-6 pb-16 sm:px-4 lg:pt-8 lg:pb-24">
+      {/* Minimal Centered Editorial Title */}
+      <div className="px-4 text-center">
+        <h1 className="font-editorial text-3xl font-normal text-[#161412] sm:text-4xl">
           {title}
         </h1>
-        <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[#4A443E]">
-          {description}
-        </p>
       </div>
 
-      {/* Filters: compact 2-column dropdowns on mobile, editorial pills on sm:+ */}
-      <div className="mt-6 sm:mt-8">
+      {/* Single Clean Filter Bar: 2-col dropdowns on mobile, centered tabs + Cut select on sm:+ */}
+      <div className="mt-6 border-b border-[#161412]/10 px-2 pb-4 sm:mt-7 sm:px-4">
         <div className="grid grid-cols-2 gap-3 sm:hidden">
           <div>
             <label
@@ -80,7 +75,7 @@ export default function CollectionPage({
               onChange={(e) =>
                 setMoodFilter(e.target.value as "all" | SilhouetteMood)
               }
-              className="mt-1.5 w-full border border-[#161412]/25 bg-[#F3EFEA] px-3 py-2.5 text-[11px] uppercase tracking-[0.16em] text-[#161412] outline-none focus:border-[#7D633A]"
+              className="mt-1.5 w-full border border-[#161412]/25 bg-[#F3EFEA] px-3 py-2 text-[11px] uppercase tracking-[0.16em] text-[#161412] outline-none focus:border-[#7D633A]"
             >
               <option value="all">All Moods</option>
               <option value="Architectural">Architectural</option>
@@ -103,7 +98,7 @@ export default function CollectionPage({
               onChange={(e) =>
                 setSilhouetteCut(e.target.value as "all" | SilhouetteCut)
               }
-              className="mt-1.5 w-full border border-[#161412]/25 bg-[#F3EFEA] px-3 py-2.5 text-[11px] uppercase tracking-[0.16em] text-[#161412] outline-none focus:border-[#7D633A]"
+              className="mt-1.5 w-full border border-[#161412]/25 bg-[#F3EFEA] px-3 py-2 text-[11px] uppercase tracking-[0.16em] text-[#161412] outline-none focus:border-[#7D633A]"
             >
               <option value="all">All Cuts</option>
               <option value="Ballgown">Ballgown</option>
@@ -114,21 +109,20 @@ export default function CollectionPage({
           </div>
         </div>
 
-        <div className="hidden flex-wrap items-center justify-between gap-4 sm:flex">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="mr-1 text-[11px] uppercase tracking-[0.2em] text-[#4A443E]">
-              Silhouette:
-            </span>
+        <div className="hidden items-center justify-between gap-4 sm:flex">
+          <div className="w-36" />
+
+          <div className="flex flex-wrap items-center justify-center gap-6 lg:gap-9">
             {(["all", "Architectural", "Romantic", "Beaded", "Minimalist"] as const).map(
               (m) => (
                 <button
                   key={m}
                   type="button"
                   onClick={() => setMoodFilter(m)}
-                  className={`min-h-[40px] px-2.5 py-2 text-xs tracking-[0.14em] transition-colors ${
+                  className={`py-1.5 text-sm tracking-[0.06em] transition-colors ${
                     moodFilter === m
-                      ? "font-medium text-[#161412] underline decoration-[#7D633A] underline-offset-8"
-                      : "text-[#4A443E] hover:text-[#161412]"
+                      ? "font-medium text-[#161412] underline decoration-[#161412] underline-offset-8"
+                      : "text-[#6E675F] hover:text-[#161412]"
                   }`}
                 >
                   {m === "all" ? "All" : m}
@@ -137,33 +131,31 @@ export default function CollectionPage({
             )}
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="mr-1 text-[11px] uppercase tracking-[0.2em] text-[#4A443E]">
-              Silhouette Cut:
+          <div className="flex items-center justify-end gap-4 text-xs text-[#4A443E]">
+            <select
+              aria-label="Filter by Silhouette Cut"
+              value={silhouetteCut}
+              onChange={(e) =>
+                setSilhouetteCut(e.target.value as "all" | SilhouetteCut)
+              }
+              className="border-b border-[#161412]/30 bg-transparent py-1 text-xs text-[#161412] outline-none focus:border-[#7D633A]"
+            >
+              <option value="all">All Cuts</option>
+              <option value="Ballgown">Ballgown</option>
+              <option value="Trumpet">Trumpet</option>
+              <option value="A-Line">A-Line</option>
+              <option value="Column">Column</option>
+            </select>
+            <span className="text-[#6E675F]">
+              {items.length} {items.length === 1 ? "Piece" : "Pieces"}
             </span>
-            {(["all", "Ballgown", "Trumpet", "A-Line", "Column"] as const).map(
-              (cut) => (
-                <button
-                  key={cut}
-                  type="button"
-                  onClick={() => setSilhouetteCut(cut)}
-                  className={`min-h-[40px] border px-3.5 py-2 text-[10px] uppercase tracking-[0.2em] transition-colors ${
-                    silhouetteCut === cut
-                      ? "border-[#161412] bg-[#161412] text-[#FAF8F5]"
-                      : "border-[#161412]/25 text-[#4A443E] hover:border-[#161412]"
-                  }`}
-                >
-                  {cut === "all" ? "All Cuts" : cut}
-                </button>
-              )
-            )}
           </div>
         </div>
       </div>
 
       {/* Grid or Empty State */}
       {items.length === 0 ? (
-        <div className="mt-16 border border-[#161412]/10 bg-[#F3EFEA] px-6 py-16 text-center">
+        <div className="mx-auto mt-16 max-w-2xl border border-[#161412]/10 bg-[#F3EFEA] px-6 py-16 text-center">
           <p className="font-editorial text-3xl italic text-[#161412]">
             No creations currently match this silhouette.
           </p>
@@ -183,45 +175,39 @@ export default function CollectionPage({
           </button>
         </div>
       ) : (
-        <div
-          className={`mt-12 grid grid-cols-1 gap-x-8 gap-y-14 sm:grid-cols-2 ${
-            items.length === 2 ? "lg:grid-cols-2" : "lg:grid-cols-3"
-          }`}
-        >
-        {items.map((item) => (
-          <article
-            key={item.id}
-            onClick={() => navigate(`${basePath}/${getCreationSlug(item)}`)}
-            className="group cursor-pointer"
-          >
-            <div className="relative aspect-[3/4] overflow-hidden bg-[#F3EFEA]">
-              <img
-                src={item.image}
-                alt={item.title}
-                className={`h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 ${
-                  item.imagePosition || "object-center"
-                }`}
-              />
-              {(item.sideImage || item.backImage) && (
+        <div className="mt-6 grid grid-cols-2 gap-x-1.5 gap-y-10 sm:gap-x-2 lg:grid-cols-4">
+          {items.map((item) => (
+            <article
+              key={item.id}
+              onClick={() => navigate(`${basePath}/${getCreationSlug(item)}`)}
+              className="group cursor-pointer text-center"
+            >
+              <div className="relative aspect-[2/3] overflow-hidden bg-[#F3EFEA]">
                 <img
-                  src={item.sideImage || item.backImage}
-                  alt={`${item.title} alternate angle`}
-                  className="absolute inset-0 h-full w-full object-cover object-top opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                  src={item.image}
+                  alt={item.title}
+                  className={`h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 ${
+                    item.imagePosition || "object-center"
+                  }`}
                 />
-              )}
-            </div>
+                {(item.sideImage || item.backImage) && (
+                  <img
+                    src={item.sideImage || item.backImage}
+                    alt={`${item.title} alternate angle`}
+                    className="absolute inset-0 h-full w-full object-cover object-top opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                  />
+                )}
+              </div>
 
-            <div className="mt-4">
-              <div className="flex items-center justify-between gap-3">
-                <p className="truncate text-[10px] font-medium uppercase tracking-[0.22em] text-[#7D633A]">
-                  {item.seasonYear}
-                  {item.featuredBadge ? ` · ${item.featuredBadge}` : ""}
-                </p>
-                <div className="flex shrink-0 items-center gap-3">
-                  <span className="text-xs font-medium text-[#4A443E]">
+              <div className="px-2 pt-3.5">
+                <h2 className="font-editorial text-lg leading-snug text-[#161412] sm:text-xl">
+                  {item.title}
+                </h2>
+                <div className="mt-1 inline-flex items-center justify-center gap-2">
+                  <span className="text-[11px] uppercase tracking-[0.12em] text-[#4A443E]">
                     {item.priceUSD && item.priceUSD > 0
                       ? formatPrice(item.priceUSD, currency)
-                      : "By Inquiry"}
+                      : "By Private Inquiry"}
                   </span>
                   <button
                     type="button"
@@ -234,19 +220,14 @@ export default function CollectionPage({
                       e.stopPropagation();
                       toggleFitting(item);
                     }}
-                    className="flex h-7 w-7 items-center justify-center text-sm text-[#4A443E] transition-colors hover:text-[#7D633A]"
+                    className="flex h-6 w-6 items-center justify-center text-xs text-[#4A443E] transition-colors hover:text-[#7D633A]"
                   >
                     {fittingItems.some((f) => f.id === item.id) ? "♥" : "♡"}
                   </button>
                 </div>
               </div>
-              <h2 className="mt-1 font-editorial text-2xl text-[#161412]">
-                {item.title}
-              </h2>
-              <p className="mt-1 text-xs text-[#4A443E]">{item.subtitle}</p>
-            </div>
-          </article>
-        ))}
+            </article>
+          ))}
         </div>
       )}
     </main>
