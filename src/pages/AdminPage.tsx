@@ -235,10 +235,12 @@ export default function AdminPage() {
       craftsmanship: craftsmanship.trim(),
       fabrication: fabrication.trim(),
       atelierHours: atelierHours.trim(),
-      ...(line === "rtw" && priceUSD
+      ...(priceUSD && Number(priceUSD) > 0
         ? {
             priceUSD: Number(priceUSD),
-            sizes: ["XS", "S", "M", "L", "Made-to-Measure"],
+            ...(line === "rtw"
+              ? { sizes: ["XS", "S", "M", "L", "Made-to-Measure"] }
+              : {}),
           }
         : {}),
       featuredBadge:
@@ -473,21 +475,22 @@ export default function AdminPage() {
               </div>
             )}
 
-            {line === "rtw" && (
-              <div>
-                <label className="block text-[10px] uppercase tracking-[0.22em] text-[#6E675F]">
-                  Price (USD)
-                </label>
-                <input
-                  type="number"
-                  required
-                  value={priceUSD}
-                  onChange={(e) => setPriceUSD(e.target.value)}
-                  placeholder="1650"
-                  className="mt-1.5 w-full border-b border-[#161412]/25 bg-transparent py-2 text-sm outline-none focus:border-[#A6895B]"
-                />
-              </div>
-            )}
+            <div>
+              <label className="block text-[10px] uppercase tracking-[0.22em] text-[#4A443E]">
+                Price (USD){" "}
+                <span className="font-normal text-[#4A443E]/75">
+                  (Optional — leave blank for &ldquo;By Inquiry&rdquo;)
+                </span>
+              </label>
+              <input
+                type="number"
+                min="0"
+                value={priceUSD}
+                onChange={(e) => setPriceUSD(e.target.value)}
+                placeholder="e.g. 1650"
+                className="mt-1.5 w-full border-b border-[#161412]/25 bg-transparent py-2 text-sm outline-none focus:border-[#7D633A]"
+              />
+            </div>
 
             <div className="grid grid-cols-2 gap-4">
               <div>

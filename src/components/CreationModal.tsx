@@ -107,7 +107,7 @@ export default function CreationModal({
               </div>
             </div>
 
-            {isRTW && creation.priceUSD && (
+            {creation.priceUSD && creation.priceUSD > 0 && (
               <div className="mt-6 space-y-4">
                 <div className="flex items-baseline justify-between">
                   <span className="text-[10px] uppercase tracking-[0.24em] text-[#6E675F]">
@@ -118,7 +118,7 @@ export default function CreationModal({
                   </span>
                 </div>
 
-                {creation.sizes && (
+                {isRTW && creation.sizes && (
                   <div>
                     <span className="text-[10px] uppercase tracking-[0.24em] text-[#6E675F]">
                       Select Size

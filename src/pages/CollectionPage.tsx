@@ -157,7 +157,7 @@ export default function CollectionPage({
                 </h2>
               </div>
               <span className="shrink-0 text-xs font-medium text-[#4A443E]">
-                {item.line === "rtw" && item.priceUSD
+                {item.priceUSD && item.priceUSD > 0
                   ? formatPrice(item.priceUSD, currency)
                   : "By Inquiry"}
               </span>
