@@ -87,16 +87,9 @@ export default function ProfilePage() {
       {/* Editorial Header Band */}
       <div className="flex flex-col justify-between gap-6 border-b border-[#161412]/10 pb-10 sm:flex-row sm:items-end">
         <div>
-          <div className="flex items-center gap-3">
-            <img
-              src="/images/rf-logo.png"
-              alt="Rian Fernandez Monogram"
-              className="h-7 w-auto object-contain"
-            />
-            <p className="text-[10px] uppercase tracking-[0.32em] text-[#A6895B]">
-              The Inner Circle · Private Client Dossier
-            </p>
-          </div>
+          <p className="text-[10px] uppercase tracking-[0.32em] text-[#A6895B]">
+            The Inner Circle · Private Client Dossier
+          </p>
           <h1 className="mt-3 font-editorial text-4xl font-normal text-[#161412] sm:text-5xl">
             Welcome,{" "}
             <span className="italic">

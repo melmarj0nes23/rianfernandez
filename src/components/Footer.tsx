@@ -57,8 +57,8 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Column 2: Collections (side-by-side with The House on mobile) */}
-          <div className="pl-8 lg:pl-0">
+          {/* Column 2: Collections (side-by-side with The House on mobile, right-aligned on mobile only) */}
+          <div className="text-right lg:text-left">
             <h4 className="text-[11px] font-medium uppercase tracking-[0.24em] text-[#161412]">
               Collections
             </h4>
