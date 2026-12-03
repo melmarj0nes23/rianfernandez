@@ -129,7 +129,7 @@ export default function SelectionDrawer({
                 </p>
                 <p className="mt-2 max-w-xs text-xs leading-relaxed text-[#4A443E]">
                   Curate Haute Couture and Bridal silhouettes to present during
-                  your private salon consultation in Makati, Pangasinan, or
+                  your private atelier consultation in Makati, Pangasinan, or
                   virtually.
                 </p>
                 <Link
@@ -321,7 +321,7 @@ export default function SelectionDrawer({
               }}
               className="w-full bg-[#161412] py-3.5 text-[11px] uppercase tracking-[0.24em] text-[#FAF8F5] transition-colors hover:bg-[#A6895B]"
             >
-              Proceed to Private Salon Booking
+              Proceed to Private Atelier Booking
             </button>
           </div>
         )}

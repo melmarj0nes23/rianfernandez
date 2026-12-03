@@ -143,7 +143,7 @@ export default function FilmsPage() {
                         onClick={() => setActiveFilm(null)}
                         className="underline underline-offset-4"
                       >
-                        Request a private salon preview
+                        Request a private atelier preview
                       </Link>
                       .
                     </p>

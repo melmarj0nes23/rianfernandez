@@ -84,7 +84,7 @@ export default function Footer() {
           {/* Column 3: Salons (centered on mobile) */}
           <div className="col-span-2 text-center lg:col-span-1 lg:text-left">
             <h4 className="text-[11px] font-medium uppercase tracking-[0.24em] text-[#161412]">
-              Client Care &amp; Salons
+              Client Care &amp; Ateliers
             </h4>
             <p className="mx-auto mt-4 max-w-xs text-xs leading-relaxed text-[#4A443E] lg:mx-0">
               20 Namtan Bldg., National Road, Alcala, 2425 Pangasinan, Philippines

@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useCallback } from "react";
 import { Link, Navigate, useLocation } from "react-router-dom";
 import { useUser, useAuth } from "@clerk/react";
-import { useAtelier, ShowcaseImages } from "@/context/AtelierContext";
+import { useAtelier } from "@/context/AtelierContext";
 import CdnImageUploader from "@/components/CdnImageUploader";
 import {
   AtelierFilm,
@@ -653,36 +653,34 @@ export default function AdminPage() {
 
       {/* TAB 2: LANDING PAGE EDITOR (COPY + EVERY LANDING IMAGE) */}
       {activeTab === "landing" && (
-        <form
-          onSubmit={handleSaveLanding}
-          className="mt-10 space-y-10"
-        >
+        <form onSubmit={handleSaveLanding} className="mt-10 space-y-10">
           {/* Editorial Copy + Hero Cover */}
           <div className="grid grid-cols-1 gap-8 border border-[#161412]/12 bg-[#F3EFEA] p-7 sm:p-9 lg:grid-cols-12">
             <div className="space-y-6 lg:col-span-7">
               <div className="border-b border-[#161412]/10 pb-4">
                 <h2 className="font-editorial text-3xl text-[#161412]">
-                  Hero &amp; Editorial Copy
+                  Hero &amp; Atelier Copy
                 </h2>
+              </div>
+
+              <div>
+                <label className="block text-[10px] uppercase tracking-[0.22em] text-[#4A443E]">
+                  Hero Eyebrow
+                </label>
+                <input
+                  type="text"
+                  value={draftLanding.heroEyebrow}
+                  onChange={(e) =>
+                    setDraftLanding({ ...draftLanding, heroEyebrow: e.target.value })
+                  }
+                  className="mt-1.5 w-full border-b border-[#161412]/25 bg-transparent py-2 text-sm outline-none"
+                />
               </div>
 
               <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <div>
-                  <label className="block text-[10px] uppercase tracking-[0.22em] text-[#6E675F]">
-                    Hero Eyebrow
-                  </label>
-                  <input
-                    type="text"
-                    value={draftLanding.heroEyebrow}
-                    onChange={(e) =>
-                      setDraftLanding({ ...draftLanding, heroEyebrow: e.target.value })
-                    }
-                    className="mt-1.5 w-full border-b border-[#161412]/25 bg-transparent py-2 text-sm outline-none"
-                  />
-                </div>
-                <div>
-                  <label className="block text-[10px] uppercase tracking-[0.22em] text-[#6E675F]">
-                    Hero Title
+                  <label className="block text-[10px] uppercase tracking-[0.22em] text-[#4A443E]">
+                    Hero Headline
                   </label>
                   <input
                     type="text"
@@ -693,13 +691,29 @@ export default function AdminPage() {
                     className="mt-1.5 w-full border-b border-[#161412]/25 bg-transparent py-2 text-sm outline-none"
                   />
                 </div>
+                <div>
+                  <label className="block text-[10px] uppercase tracking-[0.22em] text-[#4A443E]">
+                    Hero Italic Line
+                  </label>
+                  <input
+                    type="text"
+                    value={draftLanding.heroSubtitle}
+                    onChange={(e) =>
+                      setDraftLanding({
+                        ...draftLanding,
+                        heroSubtitle: e.target.value,
+                      })
+                    }
+                    className="mt-1.5 w-full border-b border-[#161412]/25 bg-transparent py-2 text-sm italic outline-none"
+                  />
+                </div>
               </div>
 
-              <div>
-                <label className="block text-[10px] uppercase tracking-[0.22em] text-[#6E675F]">
-                  Private Consultations Statement
-                </label>
-                <div className="mt-1.5 grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <label className="block text-[10px] uppercase tracking-[0.22em] text-[#4A443E]">
+                    Atelier Eyebrow
+                  </label>
                   <input
                     type="text"
                     value={draftLanding.consultationsTitle}
@@ -709,8 +723,13 @@ export default function AdminPage() {
                         consultationsTitle: e.target.value,
                       })
                     }
-                    className="border-b border-[#161412]/25 bg-transparent py-2 text-sm outline-none"
+                    className="mt-1.5 w-full border-b border-[#161412]/25 bg-transparent py-2 text-sm outline-none"
                   />
+                </div>
+                <div>
+                  <label className="block text-[10px] uppercase tracking-[0.22em] text-[#4A443E]">
+                    Atelier Heading
+                  </label>
                   <input
                     type="text"
                     value={draftLanding.consultationsHighlight}
@@ -720,14 +739,14 @@ export default function AdminPage() {
                         consultationsHighlight: e.target.value,
                       })
                     }
-                    className="border-b border-[#161412]/25 bg-transparent py-2 text-sm italic outline-none"
+                    className="mt-1.5 w-full border-b border-[#161412]/25 bg-transparent py-2 text-sm outline-none"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-[10px] uppercase tracking-[0.22em] text-[#6E675F]">
-                  Consultations Copy
+                <label className="block text-[10px] uppercase tracking-[0.22em] text-[#4A443E]">
+                  Atelier Invitation Copy
                 </label>
                 <textarea
                   rows={2}
@@ -744,7 +763,7 @@ export default function AdminPage() {
             </div>
 
             <div className="space-y-4 lg:col-span-5">
-              <p className="text-[10px] uppercase tracking-[0.24em] text-[#A6895B]">
+              <p className="text-[10px] uppercase tracking-[0.24em] text-[#7D633A]">
                 Hero Section Cover
               </p>
               <CdnImageUploader
@@ -758,111 +777,70 @@ export default function AdminPage() {
             </div>
           </div>
 
-          {/* Showcase Category Cover Images (4 Tabs x 4 Cards) */}
+          {/* Section Cover Images */}
           <div className="border border-[#161412]/12 bg-[#F3EFEA] p-7 sm:p-9 space-y-6">
             <div className="border-b border-[#161412]/10 pb-4">
-              <p className="text-[10px] uppercase tracking-[0.26em] text-[#A6895B]">
-                Tabbed Showcase Covers
+              <p className="text-[10px] uppercase tracking-[0.26em] text-[#7D633A]">
+                Editorial Section Covers
               </p>
               <h3 className="mt-1 font-editorial text-2xl text-[#161412]">
-                Category Preview Cards
+                Pillar &amp; Feature Photography
               </h3>
             </div>
 
-            {(
-              [
-                {
-                  key: "rtw",
-                  heading: "Ready-To-Wear",
-                  labels: ["Evening", "Tailoring", "Civil & Reception", "Made-to-Measure"],
-                },
-                {
-                  key: "archive",
-                  heading: "Couture Archive",
-                  labels: ["Miss Universe 2022", "Thep Kinnaree 2024", "75th Diamond Edition", "NYFW & Arab FW"],
-                },
-                {
-                  key: "bridal",
-                  heading: "Bridal",
-                  labels: ["Ballgown", "Trumpet", "A-Line", "Column"],
-                },
-                {
-                  key: "films",
-                  heading: "Atelier Films",
-                  labels: ["L’Aurore Sculptée", "Seraphina Bridal", "The Crown Archive", "The House · Est. 2012"],
-                },
-              ] as const
-            ).map((group) => (
-              <div key={group.key} className="space-y-3">
-                <h4 className="text-xs uppercase tracking-[0.22em] text-[#161412]">
-                  {group.heading}
-                </h4>
-                <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                  {group.labels.map((cardLabel, idx) => (
-                    <CdnImageUploader
-                      key={cardLabel}
-                      label={cardLabel}
-                      value={draftLanding.showcaseImages?.[group.key]?.[idx] || ""}
-                      slugHint={`${group.key}-${cardLabel}`}
-                      onChange={(url) => {
-                        const nextGroup = [
-                          ...(draftLanding.showcaseImages?.[group.key] || []),
-                        ];
-                        nextGroup[idx] = url;
-                        setDraftLanding({
-                          ...draftLanding,
-                          showcaseImages: {
-                            ...draftLanding.showcaseImages,
-                            [group.key]: nextGroup,
-                          } as ShowcaseImages,
-                        });
-                      }}
-                    />
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/* Haute Couture Portrait Strip (6 Slices) */}
-          <div className="border border-[#161412]/12 bg-[#F3EFEA] p-7 sm:p-9 space-y-5">
-            <div className="border-b border-[#161412]/10 pb-4">
-              <p className="text-[10px] uppercase tracking-[0.26em] text-[#A6895B]">
-                Bottom Gallery Strip
-              </p>
-              <h3 className="mt-1 font-editorial text-2xl text-[#161412]">
-                Haute Couture Portrait Slices (6)
-              </h3>
-            </div>
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-              {(draftLanding.coutureStripImages || []).map((imgUrl, idx) => (
-                <CdnImageUploader
-                  key={idx}
-                  label={`Strip Slice ${idx + 1}`}
-                  value={imgUrl}
-                  slugHint={`couture-strip-${idx + 1}`}
-                  onChange={(url) => {
-                    const next = [...(draftLanding.coutureStripImages || [])];
-                    next[idx] = url;
-                    setDraftLanding({
-                      ...draftLanding,
-                      coutureStripImages: next,
-                    });
-                  }}
-                />
-              ))}
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+              <CdnImageUploader
+                label="Haute Couture Pillar"
+                value={draftLanding.coutureCoverImage}
+                slugHint="landing-couture"
+                onChange={(url) =>
+                  setDraftLanding({ ...draftLanding, coutureCoverImage: url })
+                }
+              />
+              <CdnImageUploader
+                label="Bridal Couture Pillar"
+                value={draftLanding.bridalCoverImage}
+                slugHint="landing-bridal"
+                onChange={(url) =>
+                  setDraftLanding({ ...draftLanding, bridalCoverImage: url })
+                }
+              />
+              <CdnImageUploader
+                label="The Crown & Global Stage"
+                value={draftLanding.crownCoverImage}
+                slugHint="landing-crown"
+                onChange={(url) =>
+                  setDraftLanding({ ...draftLanding, crownCoverImage: url })
+                }
+              />
+              <CdnImageUploader
+                label="Ready-to-Wear Capsule"
+                value={draftLanding.rtwCoverImage}
+                slugHint="landing-rtw"
+                onChange={(url) =>
+                  setDraftLanding({ ...draftLanding, rtwCoverImage: url })
+                }
+              />
+              <CdnImageUploader
+                label="Atelier Films Cover"
+                value={draftLanding.filmsCoverImage}
+                slugHint="landing-films"
+                onChange={(url) =>
+                  setDraftLanding({ ...draftLanding, filmsCoverImage: url })
+                }
+              />
             </div>
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-4">
             {landingNotice ? (
-              <p className="text-xs text-[#A6895B]">{landingNotice}</p>
+              <p className="text-xs text-[#7D633A]">{landingNotice}</p>
             ) : (
               <span />
             )}
             <button
               type="submit"
-              className="bg-[#161412] px-10 py-4 text-[11px] uppercase tracking-[0.24em] text-[#FAF8F5] hover:bg-[#A6895B]"
+              className="bg-[#161412] px-10 py-4 text-[11px] uppercase tracking-[0.24em] text-[#FAF8F5] hover:bg-[#7D633A]"
             >
               Publish Landing Changes
             </button>

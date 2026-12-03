@@ -3,72 +3,37 @@ import { useAuth, useUser } from "@clerk/react";
 import { ATELIER_FILMS, AtelierFilm, CREATIONS, Creation, CurrencyCode } from "@/data/collections";
 import { BagItem } from "@/components/SelectionDrawer";
 
-export interface ShowcaseImages {
-  rtw: string[];
-  archive: string[];
-  bridal: string[];
-  films: string[];
-}
-
 export interface LandingConfig {
   heroImage: string;
   heroEyebrow: string;
   heroTitle: string;
+  heroSubtitle: string;
   heroCta: string;
+  coutureCoverImage: string;
+  bridalCoverImage: string;
+  crownCoverImage: string;
+  rtwCoverImage: string;
+  filmsCoverImage: string;
   consultationsTitle: string;
   consultationsHighlight: string;
   consultationsBody: string;
-  coutureStripTitle: string;
-  coutureStripCta: string;
-  showcaseImages: ShowcaseImages;
-  coutureStripImages: string[];
 }
 
 export const DEFAULT_LANDING_CONFIG: LandingConfig = {
   heroImage: "/images/hero-couture.jpg",
-  heroEyebrow: "2026 – 2027 Collection",
-  heroTitle: "New In",
-  heroCta: "Discover the Collection",
-  consultationsTitle: "Every creation begins with",
-  consultationsHighlight: "a bespoke vision.",
+  heroEyebrow: "Rian Fernandez Atelier · Est. 2012",
+  heroTitle: "Sculpted in Light.",
+  heroSubtitle: "Handcrafted in the Philippines.",
+  heroCta: "Explore Haute Couture",
+  coutureCoverImage: "/images/hero-couture.jpg",
+  bridalCoverImage: "/images/bridal-editorial.jpg",
+  crownCoverImage: "/images/pageant-crown.jpg",
+  rtwCoverImage: "/images/hero-couture.jpg",
+  filmsCoverImage: "/images/bridal-editorial.jpg",
+  consultationsTitle: "Alcala · Makati · Worldwide",
+  consultationsHighlight: "Enter the Private Atelier",
   consultationsBody:
-    "Meet the atelier in Makati, Alcala Pangasinan, or virtually for Ready-To-Wear, Bridal Couture, or Haute Couture commissions.",
-  coutureStripTitle: "Haute Couture",
-  coutureStripCta: "Discover the Collection",
-  showcaseImages: {
-    rtw: [
-      "/images/hero-couture.jpg",
-      "/images/pageant-crown.jpg",
-      "/images/bridal-editorial.jpg",
-      "/images/hero-couture.jpg",
-    ],
-    archive: [
-      "/images/pageant-crown.jpg",
-      "/images/hero-couture.jpg",
-      "/images/bridal-editorial.jpg",
-      "/images/hero-couture.jpg",
-    ],
-    bridal: [
-      "/images/bridal-editorial.jpg",
-      "/images/hero-couture.jpg",
-      "/images/bridal-editorial.jpg",
-      "/images/hero-couture.jpg",
-    ],
-    films: [
-      "/images/hero-couture.jpg",
-      "/images/bridal-editorial.jpg",
-      "/images/pageant-crown.jpg",
-      "/images/hero-couture.jpg",
-    ],
-  },
-  coutureStripImages: [
-    "/images/hero-couture.jpg",
-    "/images/bridal-editorial.jpg",
-    "/images/pageant-crown.jpg",
-    "/images/hero-couture.jpg",
-    "/images/bridal-editorial.jpg",
-    "/images/pageant-crown.jpg",
-  ],
+    "Every creation begins with a bespoke vision—tailored through private consultations in Makati, Alcala Pangasinan, or virtually.",
 };
 
 interface AtelierContextValue {
@@ -106,7 +71,7 @@ const AtelierContext = createContext<AtelierContextValue | null>(null);
 const STORAGE_KEYS = {
   creations: "rf_atelier_creations_v1",
   films: "rf_atelier_films_v1",
-  landing: "rf_atelier_landing_v2",
+  landing: "rf_atelier_landing_v4",
   subscribers: "rf_atelier_subscribers_v1",
   bag: "rf_atelier_bag_v1",
   fitting: "rf_atelier_fitting_v1",

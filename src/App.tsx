@@ -116,7 +116,7 @@ function AppShell() {
                 basePath="/bridal"
                 eyebrow="Bridal Couture & Made-to-Measure"
                 title="Bridal"
-                description="Ethereal ballgowns, sculpted trumpet silhouettes, and cathedral-veil creations tailored through private salon consultations."
+                description="Ethereal ballgowns, sculpted trumpet silhouettes, and cathedral-veil creations tailored through private atelier consultations."
               />
             }
           />

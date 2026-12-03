@@ -18,7 +18,7 @@ export default function ProfilePage() {
 
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
-  const [preferredSalon, setPreferredSalon] = useState("Makati Private Salon");
+  const [preferredSalon, setPreferredSalon] = useState("Makati Private Atelier");
   const [bust, setBust] = useState("");
   const [waist, setWaist] = useState("");
   const [hips, setHips] = useState("");
@@ -31,7 +31,7 @@ export default function ProfilePage() {
       setFirstName(user.firstName || "");
       setLastName(user.lastName || "");
       const meta = (user.unsafeMetadata || {}) as Record<string, string>;
-      setPreferredSalon(meta.preferredSalon || "Makati Private Salon");
+      setPreferredSalon(meta.preferredSalon || "Makati Private Atelier");
       setBust(meta.bust || "");
       setWaist(meta.waist || "");
       setHips(meta.hips || "");
@@ -119,7 +119,7 @@ export default function ProfilePage() {
               to="/book-an-appointment"
               className="bg-[#161412] px-6 py-3 text-[10px] uppercase tracking-[0.24em] text-[#FAF8F5] transition-colors hover:bg-[#A6895B]"
             >
-              Book Private Salon
+              Book Private Atelier
             </Link>
           )}
           <button
@@ -175,14 +175,14 @@ export default function ProfilePage() {
 
             <div>
               <label className="block text-[10px] uppercase tracking-[0.22em] text-[#6E675F]">
-                Preferred Salon
+                Preferred Atelier
               </label>
               <select
                 value={preferredSalon}
                 onChange={(e) => setPreferredSalon(e.target.value)}
                 className="mt-2 w-full border-b border-[#161412]/25 bg-transparent py-2 text-sm text-[#161412] outline-none focus:border-[#A6895B]"
               >
-                <option value="Makati Private Salon">Makati Private Salon</option>
+                <option value="Makati Private Atelier">Makati Private Atelier</option>
                 <option value="Alcala, Pangasinan Flagship Atelier">
                   Alcala, Pangasinan Flagship Atelier
                 </option>

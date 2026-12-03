@@ -118,7 +118,7 @@ export default function SignInPage() {
             </h2>
             <p className="mt-3 text-xs leading-relaxed text-[#FAF8F5]">
               Access your saved Bridal and Couture fitting selections, private
-              salon appointments, and Ready-to-Wear acquisitions.
+              atelier appointments, and Ready-to-Wear acquisitions.
             </p>
           </div>
         </div>
@@ -133,7 +133,7 @@ export default function SignInPage() {
                 className="h-9 w-auto object-contain"
               />
               <p className="mt-3 text-[11px] font-medium uppercase tracking-[0.28em] text-[#7D633A]">
-                Client Salon Access
+                Client Atelier Access
               </p>
               <h1 className="mt-2 font-editorial text-4xl font-normal text-[#161412]">
                 {pendingCode ? "Verify Your Email" : "Welcome Back"}

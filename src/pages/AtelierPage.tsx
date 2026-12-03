@@ -75,7 +75,7 @@ export default function AtelierPage() {
             to="/book-an-appointment"
             className="mt-8 inline-block bg-[#161412] px-8 py-4 text-[11px] uppercase tracking-[0.24em] text-[#FAF8F5] transition-colors hover:bg-[#7D633A]"
           >
-            Request a Private Salon Consultation
+            Request a Private Atelier Consultation
           </Link>
         </div>
       </div>

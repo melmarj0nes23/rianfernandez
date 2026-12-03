@@ -51,7 +51,7 @@ export default function PoliciesPage() {
             Haute Couture &amp; Bridal Commissions
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-[#4A443E]">
-            Bespoke bridal and eveningwear commissions require a private salon
+            Bespoke bridal and eveningwear commissions require a private atelier
             or virtual consultation and an initial atelier retainer to reserve
             production hours and source French tulle, silk gazar, and Swarovski
             crystallization. Please allow 8–16 weeks for hand-beaded couture

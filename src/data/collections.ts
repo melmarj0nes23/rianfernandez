@@ -236,7 +236,7 @@ export const ATELIER_FILMS: AtelierFilm[] = [
     title: "Seraphina — The Bridal Monograph",
     chapter: "Chapter II · Bridal Couture",
     duration: "02:58",
-    location: "Makati Private Salon",
+    location: "Makati Private Atelier",
     synopsis:
       "Capturing weightless French tulle, blooming botanical beadwork, and four-meter cathedral veils in morning limestone light.",
     posterImage: "/images/bridal-editorial.jpg",
@@ -291,7 +291,7 @@ export const MILESTONES: Milestone[] = [
 export const SALON_LOCATIONS = [
   {
     id: "makati",
-    name: "Metro Manila Private Salon",
+    name: "Metro Manila Private Atelier",
     address: "Makati City (Exact address shared upon appointment confirmation)",
     hours: "By Private Appointment · Tuesday – Saturday",
   },
@@ -304,7 +304,7 @@ export const SALON_LOCATIONS = [
   {
     id: "virtual",
     name: "International Virtual Consultation",
-    address: "Private Video Salon for Overseas Brides & Pageant Delegates",
+    address: "Private Video Consultation for Overseas Brides & Pageant Delegates",
     hours: "Scheduled across GMT+8, EST & GST time zones",
   },
 ];

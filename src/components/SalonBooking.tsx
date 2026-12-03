@@ -35,7 +35,7 @@ export default function SalonBooking({ fittingItems }: SalonBookingProps) {
               Private Appointments
             </p>
             <h1 className="mt-3 font-editorial text-4xl font-normal leading-tight text-[#161412] sm:text-5xl">
-              Enter the Private Salon
+              Enter the Private Atelier
             </h1>
             <p className="mt-4 text-sm leading-relaxed text-[#6E675F]">
               Every Rian Fernandez bridal and couture piece begins with an
@@ -177,7 +177,7 @@ export default function SalonBooking({ fittingItems }: SalonBookingProps) {
                 <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                   <div>
                     <label className="block text-[10px] uppercase tracking-[0.22em] text-[#6E675F]">
-                      Salon Location
+                      Atelier Location
                     </label>
                     <select
                       value={selectedSalon}
