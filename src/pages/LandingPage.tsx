@@ -1,4 +1,4 @@
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useAtelier } from "@/context/AtelierContext";
 
@@ -168,15 +168,62 @@ const COUTURE_STRIP_SLICES = [
 export default function LandingPage() {
   const [activeTab, setActiveTab] = useState<ShowcaseTab>("rtw");
   const showcaseScrollRef = useRef<HTMLDivElement>(null);
+  const tabButtonRefs = useRef<Partial<Record<ShowcaseTab, HTMLButtonElement | null>>>({});
+  const isProgrammaticScrollRef = useRef(false);
   const { landingConfig } = useAtelier();
   const current = SHOWCASE_DATA[activeTab];
 
   const handleSelectTab = (tab: ShowcaseTab) => {
     setActiveTab(tab);
-    if (showcaseScrollRef.current) {
-      showcaseScrollRef.current.scrollTo({ left: 0, behavior: "smooth" });
+    const targetCard = document.getElementById(`mobile-showcase-${tab}-0`);
+    const container = showcaseScrollRef.current;
+    if (container && targetCard) {
+      isProgrammaticScrollRef.current = true;
+      container.scrollTo({
+        left: targetCard.offsetLeft - container.offsetLeft,
+        behavior: "smooth",
+      });
+      window.setTimeout(() => {
+        isProgrammaticScrollRef.current = false;
+      }, 600);
     }
   };
+
+  useEffect(() => {
+    const container = showcaseScrollRef.current;
+    if (!container) return;
+
+    const cards = Array.from(
+      container.querySelectorAll<HTMLElement>("[data-showcase-tab]")
+    );
+    if (cards.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (isProgrammaticScrollRef.current) return;
+        const visible = entries.find((e) => e.isIntersecting);
+        if (!visible) return;
+        const nextTab = visible.target.getAttribute(
+          "data-showcase-tab"
+        ) as ShowcaseTab | null;
+        if (nextTab) {
+          setActiveTab((prev) => {
+            if (prev === nextTab) return prev;
+            tabButtonRefs.current[nextTab]?.scrollIntoView({
+              behavior: "smooth",
+              inline: "center",
+              block: "nearest",
+            });
+            return nextTab;
+          });
+        }
+      },
+      { root: container, threshold: 0.65 }
+    );
+
+    cards.forEach((card) => observer.observe(card));
+    return () => observer.disconnect();
+  }, []);
 
   const getTabCoverFallback = (tab: ShowcaseTab, idx: number, defaultImg: string) => {
     if (idx !== 0) return defaultImg;
@@ -232,6 +279,9 @@ export default function LandingPage() {
           ).map((tab) => (
             <button
               key={tab.id}
+              ref={(el) => {
+                tabButtonRefs.current[tab.id] = el;
+              }}
               type="button"
               onClick={() => handleSelectTab(tab.id)}
               className={`shrink-0 whitespace-nowrap font-editorial text-xl transition-colors sm:text-3xl ${
@@ -245,15 +295,51 @@ export default function LandingPage() {
           ))}
         </div>
 
+        {/* Mobile Continuous Horizontal Track (auto-advances active tab on swipe) */}
         <div
           ref={showcaseScrollRef}
-          className="no-scrollbar mt-8 flex snap-x snap-mandatory gap-3 overflow-x-auto sm:mt-10 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible lg:grid-cols-4"
+          className="no-scrollbar mt-8 flex snap-x snap-mandatory gap-3 overflow-x-auto sm:hidden"
         >
+          {(["rtw", "couture", "bridal", "archive"] as const).flatMap((tabKey) =>
+            SHOWCASE_DATA[tabKey].cards.map((card, idx) => (
+              <Link
+                key={`${tabKey}-${card.title}`}
+                id={`mobile-showcase-${tabKey}-${idx}`}
+                data-showcase-tab={tabKey}
+                to={card.to}
+                className="group relative aspect-[2/3] w-[76vw] shrink-0 snap-center overflow-hidden bg-[#F6F5F3]"
+              >
+                <img
+                  src={
+                    landingConfig.showcaseImages?.[tabKey]?.[idx] ||
+                    getTabCoverFallback(tabKey, idx, card.image)
+                  }
+                  alt={card.title}
+                  className={`h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 ${
+                    card.pos || "object-center"
+                  }`}
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#161412]/88 via-[#161412]/35 to-transparent" />
+                <div className="absolute inset-x-0 bottom-0 p-6 text-center">
+                  <h3 className="font-editorial text-2xl text-[#FFFFFF] drop-shadow-xs">
+                    {card.title}
+                  </h3>
+                  <p className="mt-1 text-[11px] uppercase tracking-[0.2em] text-[#FFFFFF]/95">
+                    {card.subtitle}
+                  </p>
+                </div>
+              </Link>
+            ))
+          )}
+        </div>
+
+        {/* Tablet & Desktop 4-Column Grid */}
+        <div className="mt-10 hidden sm:grid sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
           {current.cards.map((card, idx) => (
             <Link
               key={card.title}
               to={card.to}
-              className="group relative aspect-[2/3] w-[76vw] shrink-0 snap-center overflow-hidden bg-[#F6F5F3] sm:w-auto"
+              className="group relative aspect-[2/3] overflow-hidden bg-[#F6F5F3]"
             >
               <img
                 src={
