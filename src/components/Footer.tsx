@@ -41,7 +41,7 @@ export default function Footer() {
                   Atelier Films
                 </Link>
               </li>
-              <li>
+              <li className="hidden lg:block">
                 <Link
                   to="/book-an-appointment"
                   className="hover:text-[#161412]"
