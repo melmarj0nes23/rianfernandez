@@ -1,5 +1,5 @@
-import React, { createContext, useContext, useState, useEffect } from "react";
-import { useAuth } from "@clerk/react";
+import React, { createContext, useContext, useState, useEffect, useRef } from "react";
+import { useAuth, useUser } from "@clerk/react";
 import { ATELIER_FILMS, AtelierFilm, CREATIONS, Creation, CurrencyCode } from "@/data/collections";
 import { BagItem } from "@/components/SelectionDrawer";
 
@@ -108,10 +108,20 @@ const STORAGE_KEYS = {
   films: "rf_atelier_films_v1",
   landing: "rf_atelier_landing_v2",
   subscribers: "rf_atelier_subscribers_v1",
+  bag: "rf_atelier_bag_v1",
+  fitting: "rf_atelier_fitting_v1",
 };
+
+interface CompactBagItem {
+  id: string;
+  size: string;
+  quantity: number;
+}
 
 export function AtelierProvider({ children }: { children: React.ReactNode }) {
   const { getToken } = useAuth();
+  const { isLoaded: userLoaded, isSignedIn, user } = useUser();
+  const hasHydratedFromClerk = useRef(false);
   const [currency, setCurrency] = useState<CurrencyCode>("USD");
   const [creations, setCreations] = useState<Creation[]>(() => {
     try {
@@ -148,8 +158,22 @@ export function AtelierProvider({ children }: { children: React.ReactNode }) {
     }
   });
 
-  const [fittingItems, setFittingItems] = useState<Creation[]>([]);
-  const [bagItems, setBagItems] = useState<BagItem[]>([]);
+  const [fittingItems, setFittingItems] = useState<Creation[]>(() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEYS.fitting);
+      return saved !== null ? JSON.parse(saved) : [];
+    } catch {
+      return [];
+    }
+  });
+  const [bagItems, setBagItems] = useState<BagItem[]>(() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEYS.bag);
+      return saved !== null ? JSON.parse(saved) : [];
+    } catch {
+      return [];
+    }
+  });
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [drawerTab, setDrawerTab] = useState<"fitting" | "bag">("fitting");
   const [activeCreation, setActiveCreation] = useState<Creation | null>(null);
@@ -206,6 +230,103 @@ export function AtelierProvider({ children }: { children: React.ReactNode }) {
       // ignore storage quota errors
     }
   }, [subscribers]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEYS.bag, JSON.stringify(bagItems));
+    } catch {
+      // ignore storage quota errors
+    }
+  }, [bagItems]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEYS.fitting, JSON.stringify(fittingItems));
+    } catch {
+      // ignore storage quota errors
+    }
+  }, [fittingItems]);
+
+  // Cross-device sync: hydrate bag & fitting selection from Clerk user metadata on sign-in
+  useEffect(() => {
+    if (!userLoaded) return;
+    if (!isSignedIn || !user) {
+      hasHydratedFromClerk.current = false;
+      return;
+    }
+    if (hasHydratedFromClerk.current) return;
+    hasHydratedFromClerk.current = true;
+
+    const meta = (user.unsafeMetadata || {}) as {
+      bag?: CompactBagItem[];
+      fittingIds?: string[];
+    };
+
+    if (Array.isArray(meta.bag) && meta.bag.length > 0) {
+      const remoteBag: BagItem[] = meta.bag
+        .map((entry) => {
+          const creation = creations.find((c) => c.id === entry.id);
+          return creation
+            ? { creation, size: entry.size, quantity: entry.quantity }
+            : null;
+        })
+        .filter((x): x is BagItem => x !== null);
+
+      setBagItems((local) => {
+        if (local.length === 0) return remoteBag;
+        const merged = [...remoteBag];
+        for (const loc of local) {
+          const idx = merged.findIndex(
+            (m) => m.creation.id === loc.creation.id && m.size === loc.size
+          );
+          if (idx >= 0) {
+            merged[idx] = {
+              ...merged[idx],
+              quantity: Math.max(merged[idx].quantity, loc.quantity),
+            };
+          } else {
+            merged.push(loc);
+          }
+        }
+        return merged;
+      });
+    }
+
+    if (Array.isArray(meta.fittingIds) && meta.fittingIds.length > 0) {
+      const remoteFitting = meta.fittingIds
+        .map((id) => creations.find((c) => c.id === id))
+        .filter((x): x is Creation => Boolean(x));
+
+      setFittingItems((local) => {
+        if (local.length === 0) return remoteFitting;
+        const ids = new Set(remoteFitting.map((f) => f.id));
+        const merged = [...remoteFitting];
+        for (const loc of local) {
+          if (!ids.has(loc.id)) merged.push(loc);
+        }
+        return merged;
+      });
+    }
+  }, [userLoaded, isSignedIn, user, creations]);
+
+  const persistUserSelection = (nextBag: BagItem[], nextFitting: Creation[]) => {
+    if (!isSignedIn || !user) return;
+    const compactBag: CompactBagItem[] = nextBag.map((b) => ({
+      id: b.creation.id,
+      size: b.size,
+      quantity: b.quantity,
+    }));
+    const fittingIds = nextFitting.map((f) => f.id);
+    user
+      .update({
+        unsafeMetadata: {
+          ...user.unsafeMetadata,
+          bag: compactBag,
+          fittingIds,
+        },
+      })
+      .catch(() => {});
+  };
 
   const syncToD1 = async (
     method: "POST" | "DELETE",
@@ -271,15 +392,21 @@ export function AtelierProvider({ children }: { children: React.ReactNode }) {
   };
 
   const toggleFitting = (creation: Creation) => {
-    setFittingItems((prev) =>
-      prev.some((i) => i.id === creation.id)
+    setFittingItems((prev) => {
+      const next = prev.some((i) => i.id === creation.id)
         ? prev.filter((i) => i.id !== creation.id)
-        : [...prev, creation]
-    );
+        : [...prev, creation];
+      persistUserSelection(bagItems, next);
+      return next;
+    });
   };
 
   const removeFitting = (id: string) => {
-    setFittingItems((prev) => prev.filter((i) => i.id !== id));
+    setFittingItems((prev) => {
+      const next = prev.filter((i) => i.id !== id);
+      persistUserSelection(bagItems, next);
+      return next;
+    });
   };
 
   const acquireRTW = (creation: Creation, size: string) => {
@@ -287,14 +414,15 @@ export function AtelierProvider({ children }: { children: React.ReactNode }) {
       const existing = prev.find(
         (i) => i.creation.id === creation.id && i.size === size
       );
-      if (existing) {
-        return prev.map((i) =>
-          i.creation.id === creation.id && i.size === size
-            ? { ...i, quantity: i.quantity + 1 }
-            : i
-        );
-      }
-      return [...prev, { creation, size, quantity: 1 }];
+      const next = existing
+        ? prev.map((i) =>
+            i.creation.id === creation.id && i.size === size
+              ? { ...i, quantity: i.quantity + 1 }
+              : i
+          )
+        : [...prev, { creation, size, quantity: 1 }];
+      persistUserSelection(next, fittingItems);
+      return next;
     });
     setActiveCreation(null);
     setDrawerTab("bag");
@@ -302,18 +430,23 @@ export function AtelierProvider({ children }: { children: React.ReactNode }) {
   };
 
   const updateBagQty = (id: string, size: string, delta: number) => {
-    setBagItems((prev) =>
-      prev
+    setBagItems((prev) => {
+      const next = prev
         .map((i) =>
           i.creation.id === id && i.size === size
             ? { ...i, quantity: i.quantity + delta }
             : i
         )
-        .filter((i) => i.quantity > 0)
-    );
+        .filter((i) => i.quantity > 0);
+      persistUserSelection(next, fittingItems);
+      return next;
+    });
   };
 
-  const clearBag = () => setBagItems([]);
+  const clearBag = () => {
+    setBagItems([]);
+    persistUserSelection([], fittingItems);
+  };
 
   const openDrawer = (tab: "fitting" | "bag") => {
     setDrawerTab(tab);
