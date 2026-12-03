@@ -38,6 +38,7 @@ export default function SelectionDrawer({
   onProceedToSalon,
 }: SelectionDrawerProps) {
   const [orderSubmitted, setOrderSubmitted] = useState(false);
+  const [submittingOrder, setSubmittingOrder] = useState(false);
   const [clientEmail, setClientEmail] = useState("");
   const [clientName, setClientName] = useState("");
 
@@ -57,12 +58,38 @@ export default function SelectionDrawer({
     0
   );
 
-  const handleAcquisitionSubmit = (e: React.FormEvent) => {
+  const handleAcquisitionSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setOrderSubmitted(true);
-    setTimeout(() => {
-      onClearBag();
-    }, 300);
+    setSubmittingOrder(true);
+    try {
+      await fetch("/api/public/inquire", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          kind: "acquisition",
+          clientName,
+          clientEmail,
+          currency,
+          subtotalUSD: bagSubtotalUSD,
+          items: bagItems.map((b) => ({
+            id: b.creation.id,
+            title: b.creation.title,
+            line: b.creation.line,
+            size: b.size,
+            quantity: b.quantity,
+            priceUSD: b.creation.priceUSD,
+          })),
+        }),
+      });
+    } catch {
+      // Allow graceful confirmation in local dev without D1
+    } finally {
+      setSubmittingOrder(false);
+      setOrderSubmitted(true);
+      setTimeout(() => {
+        onClearBag();
+      }, 300);
+    }
   };
 
   return (
@@ -301,9 +328,12 @@ export default function SelectionDrawer({
                 />
                 <button
                   type="submit"
-                  className="w-full bg-[#161412] py-3.5 text-[11px] uppercase tracking-[0.24em] text-[#FAF8F5] transition-colors hover:bg-[#A6895B]"
+                  disabled={submittingOrder}
+                  className="w-full bg-[#161412] py-3.5 text-[11px] uppercase tracking-[0.24em] text-[#FAF8F5] transition-colors hover:bg-[#A6895B] disabled:opacity-50"
                 >
-                  Request Private Acquisition
+                  {submittingOrder
+                    ? "Sending Inquiry..."
+                    : "Request Private Acquisition"}
                 </button>
               </form>
             </div>

@@ -8,10 +8,33 @@ import {
   Creation,
   LineCategory,
   SilhouetteMood,
-  BridalCut,
+  SilhouetteCut,
 } from "@/data/collections";
 
-type AdminTab = "catalog" | "landing" | "films" | "roles" | "newsletter";
+type AdminTab = "catalog" | "landing" | "films" | "inquiries" | "roles" | "newsletter";
+
+interface AdminInquiry {
+  id: string;
+  kind: "appointment" | "acquisition";
+  status: "new" | "contacted" | "scheduled" | "archived";
+  clientName: string;
+  clientEmail: string;
+  clientPhone?: string;
+  salon?: string;
+  inquiryType?: string;
+  preferredDate?: string;
+  notes?: string;
+  currency?: string;
+  subtotalUSD?: number;
+  items?: Array<{
+    id: string;
+    title: string;
+    line?: string;
+    size?: string;
+    quantity?: number;
+  }>;
+  createdAt: number;
+}
 
 interface ClerkAdminUser {
   id: string;
@@ -45,6 +68,7 @@ export default function AdminPage() {
     "catalog",
     "landing",
     "films",
+    "inquiries",
     "roles",
     "newsletter",
   ];
@@ -59,7 +83,7 @@ export default function AdminPage() {
   const [seasonYear, setSeasonYear] = useState("2026–2027");
   const [line, setLine] = useState<LineCategory>("couture");
   const [mood, setMood] = useState<SilhouetteMood>("Architectural");
-  const [bridalCut, setBridalCut] = useState<BridalCut>("Ballgown");
+  const [silhouetteCut, setSilhouetteCut] = useState<SilhouetteCut | "">("");
   const [image, setImage] = useState("/images/hero-couture.jpg");
   const [sideImage, setSideImage] = useState("");
   const [backImage, setBackImage] = useState("");
@@ -110,6 +134,12 @@ export default function AdminPage() {
   const [nlSending, setNlSending] = useState(false);
   const [nlNotice, setNlNotice] = useState("");
 
+  // Inquiries Inbox
+  const [inquiriesList, setInquiriesList] = useState<AdminInquiry[]>([]);
+  const [inquiriesLoading, setInquiriesLoading] = useState(false);
+  const [inquiriesNotice, setInquiriesNotice] = useState("");
+  const [inquiryFilter, setInquiryFilter] = useState<string>("all");
+
   const isAdmin =
     (user?.publicMetadata as { role?: string } | undefined)?.role === "admin";
 
@@ -148,11 +178,41 @@ export default function AdminPage() {
     }
   }, [getToken, user]);
 
+  const fetchInquiries = useCallback(async () => {
+    setInquiriesLoading(true);
+    setInquiriesNotice("");
+    try {
+      const token = await getToken();
+      const res = await fetch("/api/admin/inquiries", {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      if (!res.ok) {
+        throw new Error("Cloudflare Pages Function unavailable locally.");
+      }
+      const data = await res.json();
+      setInquiriesList(data.inquiries || []);
+      if (data.connected === false) {
+        setInquiriesNotice(
+          "D1 database binding is not attached yet. Connect DB in Cloudflare Pages to store inquiries."
+        );
+      }
+    } catch {
+      setInquiriesNotice(
+        "Client inquiries inbox requires the Cloudflare Pages Function (/api/admin/inquiries) with D1 binding."
+      );
+    } finally {
+      setInquiriesLoading(false);
+    }
+  }, [getToken]);
+
   useEffect(() => {
     if (activeTab === "roles" && isAdmin) {
       fetchUsers();
     }
-  }, [activeTab, isAdmin, fetchUsers]);
+    if (activeTab === "inquiries" && isAdmin) {
+      fetchInquiries();
+    }
+  }, [activeTab, isAdmin, fetchUsers, fetchInquiries]);
 
   if (!isLoaded) {
     return (
@@ -200,6 +260,7 @@ export default function AdminPage() {
     setTitle("");
     setSubtitle("");
     setCraftsmanship("");
+    setSilhouetteCut("");
     setPriceUSD("");
     setImage("/images/hero-couture.jpg");
     setSideImage("");
@@ -214,7 +275,7 @@ export default function AdminPage() {
     setSeasonYear(item.seasonYear);
     setLine(item.line);
     setMood(item.mood);
-    if (item.bridalCut) setBridalCut(item.bridalCut);
+    setSilhouetteCut(item.silhouetteCut || item.bridalCut || "");
     setImage(item.image);
     setSideImage(item.sideImage || "");
     setBackImage(item.backImage || "");
@@ -237,7 +298,7 @@ export default function AdminPage() {
       seasonYear,
       line,
       mood,
-      ...(line === "bridal" ? { bridalCut } : {}),
+      ...(silhouetteCut ? { silhouetteCut } : {}),
       image,
       ...(sideImage.trim() ? { sideImage: sideImage.trim() } : {}),
       ...(backImage.trim() ? { backImage: backImage.trim() } : {}),
@@ -259,7 +320,9 @@ export default function AdminPage() {
         line === "couture"
           ? "Haute Couture"
           : line === "bridal"
-          ? `Bridal ${bridalCut}`
+          ? silhouetteCut
+            ? `Bridal ${silhouetteCut}`
+            : "Bridal Couture"
           : "Ready-to-Wear",
     };
 
@@ -384,6 +447,7 @@ export default function AdminPage() {
             { id: "catalog", to: "/admin/catalog", label: `Catalog (${creations.length})` },
             { id: "landing", to: "/admin/landing", label: "Landing Page Content" },
             { id: "films", to: "/admin/films", label: `Films (${films.length})` },
+            { id: "inquiries", to: "/admin/inquiries", label: `Inquiries (${inquiriesList.length})` },
             { id: "roles", to: "/admin/roles", label: "Users & Roles" },
             { id: "newsletter", to: "/admin/newsletter", label: `Newsletter (${subscribers.length})` },
           ] as const
@@ -469,23 +533,24 @@ export default function AdminPage() {
               </div>
             </div>
 
-            {line === "bridal" && (
-              <div>
-                <label className="block text-[10px] uppercase tracking-[0.22em] text-[#6E675F]">
-                  Bridal Cut
-                </label>
-                <select
-                  value={bridalCut}
-                  onChange={(e) => setBridalCut(e.target.value as BridalCut)}
-                  className="mt-1.5 w-full border-b border-[#161412]/25 bg-transparent py-2 text-xs outline-none"
-                >
-                  <option value="Ballgown">Ballgown</option>
-                  <option value="Trumpet">Trumpet</option>
-                  <option value="A-Line">A-Line</option>
-                  <option value="Column">Column</option>
-                </select>
-              </div>
-            )}
+            <div>
+              <label className="block text-[10px] uppercase tracking-[0.22em] text-[#6E675F]">
+                Silhouette Cut
+              </label>
+              <select
+                value={silhouetteCut}
+                onChange={(e) =>
+                  setSilhouetteCut(e.target.value as SilhouetteCut | "")
+                }
+                className="mt-1.5 w-full border-b border-[#161412]/25 bg-transparent py-2 text-xs outline-none"
+              >
+                <option value="">Unspecified</option>
+                <option value="Ballgown">Ballgown</option>
+                <option value="Trumpet">Trumpet</option>
+                <option value="A-Line">A-Line</option>
+                <option value="Column">Column</option>
+              </select>
+            </div>
 
             <div>
               <label className="block text-[10px] uppercase tracking-[0.22em] text-[#4A443E]">
@@ -1113,7 +1178,248 @@ export default function AdminPage() {
         </div>
       )}
 
-      {/* TAB 4: INNER CIRCLE NEWSLETTER */}
+      {/* TAB 4: INQUIRIES & APPOINTMENTS INBOX */}
+      {activeTab === "inquiries" && (
+        <div className="mt-10 space-y-6">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#161412]/10 pb-5">
+            <div>
+              <p className="text-[10px] uppercase tracking-[0.26em] text-[#7D633A]">
+                Client Correspondence · Cloudflare D1
+              </p>
+              <h2 className="mt-1 font-editorial text-3xl text-[#161412]">
+                Atelier Inquiries &amp; Appointments ({inquiriesList.length})
+              </h2>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              {(["all", "new", "contacted", "scheduled", "archived"] as const).map(
+                (st) => (
+                  <button
+                    key={st}
+                    type="button"
+                    onClick={() => setInquiryFilter(st)}
+                    className={`border px-3.5 py-1.5 text-[10px] uppercase tracking-[0.2em] transition-colors ${
+                      inquiryFilter === st
+                        ? "border-[#161412] bg-[#161412] text-[#FAF8F5]"
+                        : "border-[#161412]/20 text-[#4A443E] hover:border-[#161412]"
+                    }`}
+                  >
+                    {st}
+                  </button>
+                )
+              )}
+              <button
+                type="button"
+                onClick={fetchInquiries}
+                disabled={inquiriesLoading}
+                className="border border-[#161412]/25 px-3.5 py-1.5 text-[10px] uppercase tracking-[0.2em] text-[#161412] hover:border-[#7D633A] disabled:opacity-50"
+              >
+                {inquiriesLoading ? "Refreshing..." : "Refresh"}
+              </button>
+            </div>
+          </div>
+
+          {inquiriesNotice && (
+            <p className="border border-[#7D633A]/30 bg-[#F3EFEA] px-4 py-3 text-xs text-[#4A443E]">
+              {inquiriesNotice}
+            </p>
+          )}
+
+          {inquiriesList.filter(
+            (inq) => inquiryFilter === "all" || inq.status === inquiryFilter
+          ).length === 0 ? (
+            <div className="border border-[#161412]/10 bg-[#F3EFEA] px-6 py-14 text-center">
+              <p className="font-editorial text-2xl italic text-[#161412]">
+                No client inquiries in this view.
+              </p>
+              <p className="mt-2 text-xs text-[#6E675F]">
+                Private Atelier consultation requests and Ready-to-Wear acquisition inquiries will appear here automatically.
+              </p>
+            </div>
+          ) : (
+            <div className="space-y-4">
+              {inquiriesList
+                .filter(
+                  (inq) => inquiryFilter === "all" || inq.status === inquiryFilter
+                )
+                .map((inq) => (
+                  <div
+                    key={inq.id}
+                    className="border border-[#161412]/12 bg-[#FAF8F5] p-6"
+                  >
+                    <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#161412]/10 pb-4">
+                      <div>
+                        <div className="flex flex-wrap items-center gap-2.5">
+                          <span className="border border-[#7D633A]/40 bg-[#F3EFEA] px-2.5 py-0.5 text-[9px] uppercase tracking-[0.22em] text-[#7D633A]">
+                            {inq.kind === "acquisition"
+                              ? "Acquisition Inquiry"
+                              : "Atelier Appointment"}
+                          </span>
+                          <span className="text-[10px] uppercase tracking-[0.18em] text-[#6E675F]">
+                            {new Date(inq.createdAt).toLocaleString()}
+                          </span>
+                        </div>
+                        <h3 className="mt-2 font-editorial text-2xl text-[#161412]">
+                          {inq.clientName}
+                        </h3>
+                        <p className="text-xs text-[#4A443E]">
+                          <a
+                            href={`mailto:${inq.clientEmail}`}
+                            className="underline underline-offset-4 hover:text-[#7D633A]"
+                          >
+                            {inq.clientEmail}
+                          </a>
+                          {inq.clientPhone ? ` · ${inq.clientPhone}` : ""}
+                        </p>
+                      </div>
+
+                      <div className="flex items-center gap-2.5">
+                        <select
+                          aria-label="Inquiry status"
+                          value={inq.status}
+                          onChange={async (e) => {
+                            const nextStatus = e.target.value as AdminInquiry["status"];
+                            try {
+                              const token = await getToken();
+                              const res = await fetch("/api/admin/inquiries", {
+                                method: "PATCH",
+                                headers: {
+                                  "Content-Type": "application/json",
+                                  Authorization: `Bearer ${token}`,
+                                },
+                                body: JSON.stringify({
+                                  id: inq.id,
+                                  status: nextStatus,
+                                }),
+                              });
+                              if (res.ok) {
+                                setInquiriesList((prev) =>
+                                  prev.map((row) =>
+                                    row.id === inq.id
+                                      ? { ...row, status: nextStatus }
+                                      : row
+                                  )
+                                );
+                              }
+                            } catch {
+                              // ignore
+                            }
+                          }}
+                          className="border border-[#161412]/25 bg-[#F3EFEA] px-3 py-1.5 text-[10px] uppercase tracking-[0.18em] text-[#161412] outline-none"
+                        >
+                          <option value="new">New</option>
+                          <option value="contacted">Contacted</option>
+                          <option value="scheduled">Scheduled</option>
+                          <option value="archived">Archived</option>
+                        </select>
+
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setConfirmDialog({
+                              eyebrow: "Delete Inquiry",
+                              title: `Remove inquiry from "${inq.clientName}"?`,
+                              message:
+                                "This permanently deletes this inquiry record from Cloudflare D1.",
+                              confirmLabel: "Delete Inquiry",
+                              destructive: true,
+                              onConfirm: async () => {
+                                try {
+                                  const token = await getToken();
+                                  const res = await fetch(
+                                    `/api/admin/inquiries?id=${encodeURIComponent(inq.id)}`,
+                                    {
+                                      method: "DELETE",
+                                      headers: { Authorization: `Bearer ${token}` },
+                                    }
+                                  );
+                                  if (res.ok) {
+                                    setInquiriesList((prev) =>
+                                      prev.filter((row) => row.id !== inq.id)
+                                    );
+                                  }
+                                } catch {
+                                  // ignore
+                                }
+                                setConfirmDialog(null);
+                              },
+                            });
+                          }}
+                          className="border border-[#161412]/20 px-3 py-1.5 text-[10px] uppercase tracking-[0.18em] text-[#6E675F] hover:border-red-700 hover:text-red-700"
+                        >
+                          Delete
+                        </button>
+                      </div>
+                    </div>
+
+                    <div className="mt-4 grid grid-cols-1 gap-4 text-xs text-[#4A443E] sm:grid-cols-3">
+                      {inq.salon && (
+                        <div>
+                          <span className="block text-[9px] uppercase tracking-[0.2em] text-[#6E675F]">
+                            Preferred Atelier
+                          </span>
+                          <span className="mt-1 block text-[#161412]">
+                            {inq.salon}
+                          </span>
+                        </div>
+                      )}
+                      {inq.inquiryType && (
+                        <div>
+                          <span className="block text-[9px] uppercase tracking-[0.2em] text-[#6E675F]">
+                            Consultation Focus
+                          </span>
+                          <span className="mt-1 block text-[#161412]">
+                            {inq.inquiryType}
+                          </span>
+                        </div>
+                      )}
+                      {inq.preferredDate && (
+                        <div>
+                          <span className="block text-[9px] uppercase tracking-[0.2em] text-[#6E675F]">
+                            Preferred Date
+                          </span>
+                          <span className="mt-1 block text-[#161412]">
+                            {inq.preferredDate}
+                          </span>
+                        </div>
+                      )}
+                    </div>
+
+                    {inq.items && inq.items.length > 0 && (
+                      <div className="mt-4 border-t border-[#161412]/10 pt-3">
+                        <p className="text-[9px] uppercase tracking-[0.2em] text-[#6E675F]">
+                          Selected Silhouettes / Pieces
+                        </p>
+                        <ul className="mt-2 flex flex-wrap gap-2">
+                          {inq.items.map((item, idx) => (
+                            <li
+                              key={`${item.id}-${idx}`}
+                              className="border border-[#161412]/15 bg-[#F3EFEA] px-3 py-1 text-[11px] text-[#161412]"
+                            >
+                              {item.title}
+                              {item.size ? ` · Size ${item.size}` : ""}
+                              {item.quantity && item.quantity > 1
+                                ? ` × ${item.quantity}`
+                                : ""}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+
+                    {inq.notes && (
+                      <p className="mt-4 border-t border-[#161412]/10 pt-3 text-xs italic leading-relaxed text-[#4A443E]">
+                        &ldquo;{inq.notes}&rdquo;
+                      </p>
+                    )}
+                  </div>
+                ))}
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* TAB 5: INNER CIRCLE NEWSLETTER */}
       {activeTab === "newsletter" && (
         <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-12">
           <form

@@ -3,9 +3,10 @@ import { useNavigate, useSearchParams } from "react-router-dom";
 import {
   LineCategory,
   SilhouetteMood,
-  BridalCut,
+  SilhouetteCut,
   formatPrice,
   getCreationSlug,
+  getCreationCut,
 } from "@/data/collections";
 import { useAtelier } from "@/context/AtelierContext";
 
@@ -26,28 +27,28 @@ export default function CollectionPage({
 }: CollectionPageProps) {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
-  const initialCut = searchParams.get("cut") as BridalCut | null;
+  const initialCut = searchParams.get("cut") as SilhouetteCut | null;
 
   const { currency, creations, fittingItems, toggleFitting } = useAtelier();
   const [moodFilter, setMoodFilter] = useState<"all" | SilhouetteMood>("all");
-  const [bridalCut, setBridalCut] = useState<"all" | BridalCut>(
+  const [silhouetteCut, setSilhouetteCut] = useState<"all" | SilhouetteCut>(
     initialCut || "all"
   );
 
   useEffect(() => {
     setMoodFilter("all");
-    setBridalCut(initialCut || "all");
+    setSilhouetteCut(initialCut || "all");
   }, [line, initialCut]);
 
   const items = useMemo(() => {
     return creations.filter((c) => {
       if (c.line !== line) return false;
       if (moodFilter !== "all" && c.mood !== moodFilter) return false;
-      if (line === "bridal" && bridalCut !== "all" && c.bridalCut !== bridalCut)
+      if (silhouetteCut !== "all" && getCreationCut(c) !== silhouetteCut)
         return false;
       return true;
     });
-  }, [creations, line, moodFilter, bridalCut]);
+  }, [creations, line, moodFilter, silhouetteCut]);
 
   return (
     <main className="w-full px-5 py-14 sm:px-8 lg:px-12 lg:py-20">
@@ -87,26 +88,27 @@ export default function CollectionPage({
           )}
         </div>
 
-        {line === "bridal" && (
-          <div className="flex flex-wrap items-center gap-2">
-            {(["all", "Ballgown", "Trumpet", "A-Line", "Column"] as const).map(
-              (cut) => (
-                <button
-                  key={cut}
-                  type="button"
-                  onClick={() => setBridalCut(cut)}
-                  className={`min-h-[40px] border px-3.5 py-2 text-[10px] uppercase tracking-[0.2em] transition-colors ${
-                    bridalCut === cut
-                      ? "border-[#161412] bg-[#161412] text-[#FAF8F5]"
-                      : "border-[#161412]/25 text-[#4A443E] hover:border-[#161412]"
-                  }`}
-                >
-                  {cut === "all" ? "All Cuts" : cut}
-                </button>
-              )
-            )}
-          </div>
-        )}
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="mr-1 text-[11px] uppercase tracking-[0.2em] text-[#4A443E]">
+            Silhouette Cut:
+          </span>
+          {(["all", "Ballgown", "Trumpet", "A-Line", "Column"] as const).map(
+            (cut) => (
+              <button
+                key={cut}
+                type="button"
+                onClick={() => setSilhouetteCut(cut)}
+                className={`min-h-[40px] border px-3.5 py-2 text-[10px] uppercase tracking-[0.2em] transition-colors ${
+                  silhouetteCut === cut
+                    ? "border-[#161412] bg-[#161412] text-[#FAF8F5]"
+                    : "border-[#161412]/25 text-[#4A443E] hover:border-[#161412]"
+                }`}
+              >
+                {cut === "all" ? "All Cuts" : cut}
+              </button>
+            )
+          )}
+        </div>
       </div>
 
       {/* Grid or Empty State */}
@@ -123,7 +125,7 @@ export default function CollectionPage({
             type="button"
             onClick={() => {
               setMoodFilter("all");
-              setBridalCut("all");
+              setSilhouetteCut("all");
             }}
             className="mt-6 bg-[#161412] px-6 py-3 text-[11px] uppercase tracking-[0.22em] text-[#FAF8F5] hover:bg-[#7D633A]"
           >

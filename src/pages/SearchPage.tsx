@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { useAtelier } from "@/context/AtelierContext";
-import { formatPrice, getCreationSlug } from "@/data/collections";
+import { formatPrice, getCreationSlug, getCreationCut } from "@/data/collections";
 
 export default function SearchPage() {
   const { creations, films, currency } = useAtelier();
@@ -12,7 +12,15 @@ export default function SearchPage() {
   const matchingCreations = useMemo(() => {
     if (!q) return creations;
     return creations.filter((c) =>
-      [c.title, c.collection, c.subtitle, c.mood, c.fabrication, c.line]
+      [
+        c.title,
+        c.collection,
+        c.subtitle,
+        c.mood,
+        getCreationCut(c) || "",
+        c.fabrication,
+        c.line,
+      ]
         .join(" ")
         .toLowerCase()
         .includes(q)

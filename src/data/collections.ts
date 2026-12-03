@@ -1,6 +1,7 @@
 export type LineCategory = "couture" | "bridal" | "rtw";
 export type SilhouetteMood = "Architectural" | "Romantic" | "Beaded" | "Minimalist";
-export type BridalCut = "A-Line" | "Ballgown" | "Trumpet" | "Column";
+export type SilhouetteCut = "A-Line" | "Ballgown" | "Trumpet" | "Column";
+export type BridalCut = SilhouetteCut;
 export type CurrencyCode = "USD" | "PHP" | "EUR";
 
 export interface Creation {
@@ -10,6 +11,7 @@ export interface Creation {
   seasonYear: string;
   line: LineCategory;
   mood: SilhouetteMood;
+  silhouetteCut?: SilhouetteCut;
   bridalCut?: BridalCut;
   image: string;
   sideImage?: string;
@@ -95,6 +97,12 @@ export function getCreationSlug(creation: Pick<Creation, "id" | "title">): strin
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
   return base || creation.id;
+}
+
+export function getCreationCut(
+  creation: Pick<Creation, "silhouetteCut" | "bridalCut">
+): SilhouetteCut | undefined {
+  return creation.silhouetteCut ?? creation.bridalCut;
 }
 
 export const CREATIONS: Creation[] = [

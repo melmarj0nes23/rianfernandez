@@ -4,6 +4,7 @@ import {
   LineCategory,
   formatPrice,
   getCreationSlug,
+  getCreationCut,
 } from "@/data/collections";
 import { useAtelier } from "@/context/AtelierContext";
 
@@ -250,6 +251,21 @@ export default function ProductDetailPage({
                     {creation.atelierHours}
                   </p>
                 </div>
+                {getCreationCut(creation) && (
+                  <div>
+                    <h3 className="text-[11px] uppercase tracking-[0.2em] text-[#4A443E]">
+                      Silhouette Cut
+                    </h3>
+                    <Link
+                      to={`${basePath}?cut=${encodeURIComponent(
+                        getCreationCut(creation)!
+                      )}`}
+                      className="mt-1 inline-block text-xs text-[#161412] underline decoration-[#7D633A]/50 underline-offset-4 hover:text-[#7D633A]"
+                    >
+                      {getCreationCut(creation)}
+                    </Link>
+                  </div>
+                )}
               </div>
             </div>
 
