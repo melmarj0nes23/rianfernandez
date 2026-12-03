@@ -28,9 +28,11 @@ export default function AdminPage() {
   const {
     creations,
     addCreation,
+    updateCreation,
     deleteCreation,
     films,
     addFilm,
+    updateFilm,
     deleteFilm,
     landingConfig,
     updateLandingConfig,
@@ -51,6 +53,7 @@ export default function AdminPage() {
     : "catalog";
 
   // Catalog Form State
+  const [editingCreationId, setEditingCreationId] = useState<string | null>(null);
   const [title, setTitle] = useState("");
   const [collection, setCollection] = useState("Atelier Haute Couture — 2026–2027");
   const [seasonYear, setSeasonYear] = useState("2026–2027");
@@ -70,6 +73,7 @@ export default function AdminPage() {
   const [landingNotice, setLandingNotice] = useState("");
 
   // Films Form State
+  const [editingFilmId, setEditingFilmId] = useState<string | null>(null);
   const [filmTitle, setFilmTitle] = useState("");
   const [filmChapter, setFilmChapter] = useState("Chapter IV · Runway Monograph");
   const [filmDuration, setFilmDuration] = useState("03:15");
@@ -78,6 +82,16 @@ export default function AdminPage() {
   const [filmPoster, setFilmPoster] = useState("/images/hero-couture.jpg");
   const [filmSynopsis, setFilmSynopsis] = useState("");
   const [filmNotice, setFilmNotice] = useState("");
+
+  // Confirmation Modal State
+  const [confirmDialog, setConfirmDialog] = useState<{
+    eyebrow: string;
+    title: string;
+    message: string;
+    confirmLabel: string;
+    destructive?: boolean;
+    onConfirm: () => void;
+  } | null>(null);
 
   // Users & Roles State
   const [usersList, setUsersList] = useState<ClerkAdminUser[]>([]);
@@ -178,10 +192,37 @@ export default function AdminPage() {
     return <Navigate to="/admin/catalog" replace />;
   }
 
+  const resetCreationForm = () => {
+    setEditingCreationId(null);
+    setTitle("");
+    setSubtitle("");
+    setCraftsmanship("");
+    setPriceUSD("");
+    setImage("/images/hero-couture.jpg");
+  };
+
+  const handleStartEditCreation = (item: Creation) => {
+    setEditingCreationId(item.id);
+    setTitle(item.title);
+    setCollection(item.collection);
+    setSeasonYear(item.seasonYear);
+    setLine(item.line);
+    setMood(item.mood);
+    if (item.bridalCut) setBridalCut(item.bridalCut);
+    setImage(item.image);
+    setSubtitle(item.subtitle);
+    setCraftsmanship(item.craftsmanship);
+    setFabrication(item.fabrication);
+    setAtelierHours(item.atelierHours);
+    setPriceUSD(item.priceUSD ? String(item.priceUSD) : "");
+    setCatalogNotice("");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   const handleAddCreation = (e: React.FormEvent) => {
     e.preventDefault();
-    const newItem: Creation = {
-      id: `rf-${Date.now()}`,
+    const payload: Creation = {
+      id: editingCreationId || `rf-${Date.now()}`,
       title: title.trim(),
       collection: collection.trim(),
       seasonYear,
@@ -207,12 +248,26 @@ export default function AdminPage() {
           ? `Bridal ${bridalCut}`
           : "Ready-to-Wear",
     };
-    addCreation(newItem);
-    setTitle("");
-    setSubtitle("");
-    setCraftsmanship("");
-    setPriceUSD("");
-    setCatalogNotice(`"${newItem.title}" added to live catalog.`);
+
+    setConfirmDialog({
+      eyebrow: editingCreationId ? "Confirm Catalog Update" : "Confirm Catalog Publication",
+      title: editingCreationId ? `Update "${payload.title}"?` : `Publish "${payload.title}"?`,
+      message: editingCreationId
+        ? `This will update "${payload.title}" across the live ${payload.line.toUpperCase()} catalog and sync to Cloudflare D1.`
+        : `This will publish "${payload.title}" to the live ${payload.line.toUpperCase()} catalog and sync to Cloudflare D1.`,
+      confirmLabel: editingCreationId ? "Confirm & Update" : "Confirm & Publish",
+      onConfirm: () => {
+        if (editingCreationId) {
+          updateCreation(payload);
+          setCatalogNotice(`"${payload.title}" updated.`);
+        } else {
+          addCreation(payload);
+          setCatalogNotice(`"${payload.title}" added to live catalog.`);
+        }
+        resetCreationForm();
+        setConfirmDialog(null);
+      },
+    });
   };
 
   const handleSaveLanding = (e: React.FormEvent) => {
@@ -340,9 +395,20 @@ export default function AdminPage() {
             onSubmit={handleAddCreation}
             className="border border-[#161412]/12 bg-[#F3EFEA] p-7 sm:p-9 lg:col-span-5 space-y-5"
           >
-            <h2 className="font-editorial text-2xl text-[#161412]">
-              Add New Creation
-            </h2>
+            <div className="flex items-center justify-between">
+              <h2 className="font-editorial text-2xl text-[#161412]">
+                {editingCreationId ? "Edit Creation" : "Add New Creation"}
+              </h2>
+              {editingCreationId && (
+                <button
+                  type="button"
+                  onClick={resetCreationForm}
+                  className="text-[10px] uppercase tracking-[0.2em] text-[#4A443E] underline underline-offset-4 hover:text-[#161412]"
+                >
+                  Cancel
+                </button>
+              )}
+            </div>
             <div>
               <label className="block text-[10px] uppercase tracking-[0.22em] text-[#6E675F]">
                 Creation Title
@@ -481,7 +547,7 @@ export default function AdminPage() {
               type="submit"
               className="w-full bg-[#161412] py-3.5 text-[11px] uppercase tracking-[0.24em] text-[#FAF8F5] hover:bg-[#A6895B]"
             >
-              Publish to Catalog
+              {editingCreationId ? "Update Creation" : "Publish to Catalog"}
             </button>
           </form>
 
@@ -512,13 +578,39 @@ export default function AdminPage() {
                       <p className="truncate text-xs text-[#4A443E]">{item.subtitle}</p>
                     </div>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => deleteCreation(item.id)}
-                    className="self-start text-[10px] uppercase tracking-[0.2em] text-[#9E3B33] hover:underline sm:self-center"
-                  >
-                    Remove
-                  </button>
+                  <div className="flex items-center gap-4 self-start sm:self-center">
+                    <button
+                      type="button"
+                      onClick={() => handleStartEditCreation(item)}
+                      className="text-[10px] uppercase tracking-[0.2em] text-[#161412] underline underline-offset-4 hover:text-[#7D633A]"
+                    >
+                      Edit
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setConfirmDialog({
+                          eyebrow: "Confirm Removal",
+                          title: `Remove "${item.title}"?`,
+                          message:
+                            "This creation will be permanently removed from the live catalog and Cloudflare D1.",
+                          confirmLabel: "Remove Creation",
+                          destructive: true,
+                          onConfirm: () => {
+                            deleteCreation(item.id);
+                            if (editingCreationId === item.id) {
+                              resetCreationForm();
+                            }
+                            setCatalogNotice(`"${item.title}" removed.`);
+                            setConfirmDialog(null);
+                          },
+                        })
+                      }
+                      className="text-[10px] uppercase tracking-[0.2em] text-[#9E3B33] hover:underline"
+                    >
+                      Remove
+                    </button>
+                  </div>
                 </div>
               ))}
             </div>
@@ -751,8 +843,8 @@ export default function AdminPage() {
           <form
             onSubmit={(e) => {
               e.preventDefault();
-              const newFilm: AtelierFilm = {
-                id: `film-${Date.now()}`,
+              const payload: AtelierFilm = {
+                id: editingFilmId || `film-${Date.now()}`,
                 title: filmTitle.trim(),
                 chapter: filmChapter.trim(),
                 duration: filmDuration.trim(),
@@ -761,17 +853,39 @@ export default function AdminPage() {
                 posterImage: filmPoster,
                 videoUrl: filmVideoUrl.trim(),
               };
-              addFilm(newFilm);
+              if (editingFilmId) {
+                updateFilm(payload);
+                setFilmNotice(`"${payload.title}" updated.`);
+              } else {
+                addFilm(payload);
+                setFilmNotice(`"${payload.title}" published to Atelier Films.`);
+              }
+              setEditingFilmId(null);
               setFilmTitle("");
               setFilmVideoUrl("");
               setFilmSynopsis("");
-              setFilmNotice(`"${newFilm.title}" published to Atelier Films.`);
             }}
             className="border border-[#161412]/12 bg-[#F3EFEA] p-7 sm:p-9 lg:col-span-5 space-y-5"
           >
-            <h2 className="font-editorial text-2xl text-[#161412]">
-              Publish New Film
-            </h2>
+            <div className="flex items-center justify-between">
+              <h2 className="font-editorial text-2xl text-[#161412]">
+                {editingFilmId ? "Edit Film Post" : "Publish New Film"}
+              </h2>
+              {editingFilmId && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setEditingFilmId(null);
+                    setFilmTitle("");
+                    setFilmVideoUrl("");
+                    setFilmSynopsis("");
+                  }}
+                  className="text-[10px] uppercase tracking-[0.2em] text-[#4A443E] underline underline-offset-4 hover:text-[#161412]"
+                >
+                  Cancel
+                </button>
+              )}
+            </div>
 
             <div>
               <label className="block text-[10px] uppercase tracking-[0.22em] text-[#4A443E]">
@@ -867,7 +981,7 @@ export default function AdminPage() {
               type="submit"
               className="w-full bg-[#161412] py-3.5 text-[11px] uppercase tracking-[0.24em] text-[#FAF8F5] hover:bg-[#7D633A]"
             >
-              Publish Film Post
+              {editingFilmId ? "Update Film Post" : "Publish Film Post"}
             </button>
           </form>
 
@@ -899,13 +1013,33 @@ export default function AdminPage() {
                       </p>
                     </div>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => deleteFilm(film.id)}
-                    className="self-start text-[10px] uppercase tracking-[0.2em] text-[#9E3B33] hover:underline sm:self-center"
-                  >
-                    Remove
-                  </button>
+                  <div className="flex items-center gap-4 self-start sm:self-center">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setEditingFilmId(film.id);
+                        setFilmTitle(film.title);
+                        setFilmChapter(film.chapter);
+                        setFilmDuration(film.duration);
+                        setFilmLocation(film.location);
+                        setFilmPoster(film.posterImage);
+                        setFilmVideoUrl(film.videoUrl || "");
+                        setFilmSynopsis(film.synopsis);
+                        setFilmNotice("");
+                        window.scrollTo({ top: 0, behavior: "smooth" });
+                      }}
+                      className="text-[10px] uppercase tracking-[0.2em] text-[#161412] underline underline-offset-4 hover:text-[#7D633A]"
+                    >
+                      Edit
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => deleteFilm(film.id)}
+                      className="text-[10px] uppercase tracking-[0.2em] text-[#9E3B33] hover:underline"
+                    >
+                      Remove
+                    </button>
+                  </div>
                 </div>
               ))}
             </div>
@@ -1042,6 +1176,50 @@ export default function AdminPage() {
                 </li>
               ))}
             </ul>
+          </div>
+        </div>
+      )}
+
+      {/* Atelier Confirmation Modal */}
+      {confirmDialog && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#161412]/55 p-4 backdrop-blur-xs"
+          onClick={() => setConfirmDialog(null)}
+        >
+          <div
+            className="w-full max-w-md border border-[#161412]/20 bg-[#FAF8F5] p-7 shadow-2xl sm:p-9"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <p className="text-[10px] font-medium uppercase tracking-[0.28em] text-[#7D633A]">
+              {confirmDialog.eyebrow}
+            </p>
+            <h3 className="mt-2 font-editorial text-3xl font-normal text-[#161412]">
+              {confirmDialog.title}
+            </h3>
+            <p className="mt-3 text-xs leading-relaxed text-[#4A443E]">
+              {confirmDialog.message}
+            </p>
+
+            <div className="mt-8 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
+              <button
+                type="button"
+                onClick={() => setConfirmDialog(null)}
+                className="border border-[#161412]/25 px-6 py-3 text-[10px] uppercase tracking-[0.22em] text-[#161412] transition-colors hover:border-[#161412]"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={confirmDialog.onConfirm}
+                className={`px-6 py-3 text-[10px] uppercase tracking-[0.22em] text-[#FAF8F5] transition-colors ${
+                  confirmDialog.destructive
+                    ? "bg-[#9E3B33] hover:bg-[#7D2B24]"
+                    : "bg-[#161412] hover:bg-[#7D633A]"
+                }`}
+              >
+                {confirmDialog.confirmLabel}
+              </button>
+            </div>
           </div>
         </div>
       )}

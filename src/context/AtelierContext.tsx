@@ -80,6 +80,7 @@ interface AtelierContextValue {
   deleteCreation: (id: string) => void;
   films: AtelierFilm[];
   addFilm: (f: AtelierFilm) => void;
+  updateFilm: (f: AtelierFilm) => void;
   deleteFilm: (id: string) => void;
   landingConfig: LandingConfig;
   updateLandingConfig: (cfg: LandingConfig) => void;
@@ -242,6 +243,10 @@ export function AtelierProvider({ children }: { children: React.ReactNode }) {
     setFilms((prev) => [f, ...prev]);
     void syncToD1("POST", { type: "film", item: f });
   };
+  const updateFilm = (f: AtelierFilm) => {
+    setFilms((prev) => prev.map((item) => (item.id === f.id ? f : item)));
+    void syncToD1("POST", { type: "film", item: f });
+  };
   const deleteFilm = (id: string) => {
     setFilms((prev) => prev.filter((item) => item.id !== id));
     void syncToD1("DELETE", { type: "film", id });
@@ -328,6 +333,7 @@ export function AtelierProvider({ children }: { children: React.ReactNode }) {
         deleteCreation,
         films,
         addFilm,
+        updateFilm,
         deleteFilm,
         landingConfig,
         updateLandingConfig,

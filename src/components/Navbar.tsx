@@ -128,14 +128,14 @@ export default function Navbar() {
               <option value="EUR">EUR €</option>
             </select>
 
-            <div className="flex items-center gap-2.5">
+            <div className="flex items-center gap-0.5">
               <button
                 type="button"
                 onClick={() =>
                   openDrawer(bagCount > 0 && fittingCount === 0 ? "bag" : "fitting")
                 }
                 aria-label="Open Atelier Bag and Fitting Selection"
-                className="relative flex items-center justify-center p-1.5 text-[#161412] transition-colors hover:text-[#A6895B]"
+                className="relative flex items-center justify-center p-1 text-[#161412] transition-colors hover:text-[#A6895B]"
               >
                 <svg
                   width="22"
@@ -162,7 +162,7 @@ export default function Navbar() {
                 <Link
                   to="/sign-in"
                   aria-label="Client Sign In"
-                  className="flex items-center justify-center p-1.5 text-[#161412] transition-colors hover:text-[#A6895B]"
+                  className="flex items-center justify-center p-1 text-[#161412] transition-colors hover:text-[#A6895B]"
                 >
                   <svg
                     width="21"
@@ -184,7 +184,7 @@ export default function Navbar() {
                 <Link
                   to="/profile"
                   aria-label="Private Client Dossier"
-                  className="relative flex items-center justify-center p-1.5 text-[#161412] transition-colors hover:text-[#A6895B]"
+                  className="relative flex items-center justify-center p-1 text-[#161412] transition-colors hover:text-[#A6895B]"
                 >
                   <svg
                     width="21"
