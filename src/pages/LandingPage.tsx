@@ -179,11 +179,11 @@ export default function LandingPage() {
   };
 
   return (
-    <main className="bg-[#FAF8F5] text-[#161412]">
+    <main className="bg-[#FFFFFF] text-[#161412]">
       {/* 1. FULL-VIEWPORT EDITORIAL HERO */}
       <section
         id="landing-hero"
-        className="relative flex h-[calc(100svh-4rem)] min-h-[520px] items-end justify-center overflow-hidden bg-[#F3EFEA] sm:h-[calc(100svh-5rem)]"
+        className="relative flex h-[calc(100svh-4rem)] min-h-[520px] items-end justify-center overflow-hidden bg-[#F6F5F3] sm:h-[calc(100svh-5rem)]"
       >
         <img
           src={landingConfig.heroImage}
@@ -196,7 +196,7 @@ export default function LandingPage() {
           <p className="text-[11px] font-medium uppercase tracking-[0.34em] text-[#EDE6DC]">
             {landingConfig.heroEyebrow}
           </p>
-          <h1 className="mt-2 font-editorial text-5xl font-light text-[#FAF8F5] drop-shadow-sm sm:text-6xl lg:text-7xl">
+          <h1 className="mt-2 font-editorial text-5xl font-light text-[#FFFFFF] drop-shadow-sm sm:text-6xl lg:text-7xl">
             {landingConfig.heroTitle}{" "}
             <span className="italic font-normal text-[#EDE6DC]">
               {landingConfig.heroSubtitle}
@@ -204,7 +204,7 @@ export default function LandingPage() {
           </h1>
           <Link
             to="/haute-couture"
-            className="mt-6 inline-block border-b border-[#FAF8F5] pb-1 text-xs uppercase tracking-[0.26em] text-[#FAF8F5] transition-colors hover:border-[#EDE6DC] hover:text-[#EDE6DC]"
+            className="mt-6 inline-block border-b border-[#FFFFFF] pb-1 text-xs uppercase tracking-[0.26em] text-[#FFFFFF] transition-colors hover:border-[#EDE6DC] hover:text-[#EDE6DC]"
           >
             {landingConfig.heroCta}
           </Link>
@@ -242,7 +242,7 @@ export default function LandingPage() {
             <Link
               key={card.title}
               to={card.to}
-              className="group relative aspect-[2/3] overflow-hidden bg-[#F3EFEA]"
+              className="group relative aspect-[2/3] overflow-hidden bg-[#F6F5F3]"
             >
               <img
                 src={
@@ -256,10 +256,10 @@ export default function LandingPage() {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#161412]/88 via-[#161412]/35 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 p-6 text-center">
-                <h3 className="font-editorial text-2xl text-[#FAF8F5] drop-shadow-xs">
+                <h3 className="font-editorial text-2xl text-[#FFFFFF] drop-shadow-xs">
                   {card.title}
                 </h3>
-                <p className="mt-1 text-[11px] uppercase tracking-[0.2em] text-[#FAF8F5]/95">
+                <p className="mt-1 text-[11px] uppercase tracking-[0.2em] text-[#FFFFFF]/95">
                   {card.subtitle}
                 </p>
               </div>
@@ -278,9 +278,9 @@ export default function LandingPage() {
       </section>
 
       {/* 3. PRIVATE ATELIER CONSULTATIONS BAND */}
-      <section className="bg-[#F3EFEA] py-20 lg:py-24">
-        <div className="grid w-full grid-cols-1 items-center gap-10 px-6 md:grid-cols-12 sm:px-10 lg:px-16">
-          <div className="md:col-span-6">
+      <section className="bg-[#F6F5F3] py-20 lg:py-24">
+        <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-6 md:grid-cols-12 sm:px-10 lg:px-12">
+          <div className="md:col-span-6 md:pr-8">
             <h2 className="font-editorial text-4xl font-normal leading-tight text-[#161412] sm:text-5xl">
               {landingConfig.consultationsTitle === "Alcala · Makati · Worldwide"
                 ? "By Private Appointment,"
@@ -317,7 +317,7 @@ export default function LandingPage() {
             <Link
               key={idx}
               to="/haute-couture"
-              className="group relative aspect-[2/3] overflow-hidden bg-[#F3EFEA] lg:aspect-[1/2]"
+              className="group relative aspect-[2/3] overflow-hidden bg-[#F6F5F3] lg:aspect-[1/2]"
             >
               <img
                 src={

@@ -16,7 +16,7 @@ export const onRequestGet = async ({ env }: { env: Env }) => {
   }
 
   try {
-    const [creationsRes, filmsRes, landingRes, atelierRes, archiveRes] =
+    const [creationsRes, filmsRes, landingRes, atelierRes, archiveRes, bridalRes] =
       await Promise.all([
         env.DB.prepare(
           "SELECT data FROM creations ORDER BY updated_at DESC"
@@ -33,6 +33,9 @@ export const onRequestGet = async ({ env }: { env: Env }) => {
         env.DB.prepare(
           "SELECT value FROM site_config WHERE key = 'archive_config'"
         ).all<{ value: string }>(),
+        env.DB.prepare(
+          "SELECT value FROM site_config WHERE key = 'bridal_config'"
+        ).all<{ value: string }>(),
       ]);
 
     const creations = creationsRes.results.map((r) => JSON.parse(r.data));
@@ -46,6 +49,9 @@ export const onRequestGet = async ({ env }: { env: Env }) => {
     const archiveConfig = archiveRes.results[0]
       ? JSON.parse(archiveRes.results[0].value)
       : null;
+    const bridalConfig = bridalRes.results[0]
+      ? JSON.parse(bridalRes.results[0].value)
+      : null;
 
     return Response.json({
       connected: true,
@@ -54,6 +60,7 @@ export const onRequestGet = async ({ env }: { env: Env }) => {
       landingConfig,
       atelierConfig,
       archiveConfig,
+      bridalConfig,
     });
   } catch (err) {
     return Response.json(

@@ -35,19 +35,19 @@ export default function CreationModal({
       onClick={onClose}
     >
       <div
-        className="relative grid max-h-[90vh] w-full max-w-5xl grid-cols-1 overflow-y-auto bg-[#FAF8F5] shadow-2xl lg:grid-cols-12"
+        className="relative grid max-h-[90vh] w-full max-w-5xl grid-cols-1 overflow-y-auto bg-[#FFFFFF] shadow-2xl lg:grid-cols-12"
         onClick={(e) => e.stopPropagation()}
       >
         <button
           type="button"
           onClick={onClose}
-          className="absolute right-5 top-5 z-10 bg-[#FAF8F5]/90 px-3 py-1.5 text-[10px] uppercase tracking-[0.22em] text-[#161412] transition-colors hover:bg-[#161412] hover:text-[#FAF8F5]"
+          className="absolute right-5 top-5 z-10 bg-[#FFFFFF]/90 px-3 py-1.5 text-[10px] uppercase tracking-[0.22em] text-[#161412] transition-colors hover:bg-[#161412] hover:text-[#FFFFFF]"
         >
           Close ✕
         </button>
 
         {/* Editorial Image with Macro Detail Toggle */}
-        <div className="relative min-h-[380px] overflow-hidden bg-[#F3EFEA] lg:col-span-6 lg:min-h-[580px]">
+        <div className="relative min-h-[380px] overflow-hidden bg-[#F6F5F3] lg:col-span-6 lg:min-h-[580px]">
           <img
             src={creation.image}
             alt={creation.title}
@@ -59,7 +59,7 @@ export default function CreationModal({
           <button
             type="button"
             onClick={() => setMacroZoom(!macroZoom)}
-            className="absolute bottom-4 left-4 border border-[#FAF8F5]/40 bg-[#161412]/65 px-3 py-1.5 text-[10px] uppercase tracking-[0.2em] text-[#FAF8F5] backdrop-blur-xs"
+            className="absolute bottom-4 left-4 border border-[#FFFFFF]/40 bg-[#161412]/65 px-3 py-1.5 text-[10px] uppercase tracking-[0.2em] text-[#FFFFFF] backdrop-blur-xs"
           >
             {macroZoom ? "Reset View" : "Inspect Beadwork"}
           </button>
@@ -131,7 +131,7 @@ export default function CreationModal({
                           onClick={() => setSelectedSize(size)}
                           className={`border px-3.5 py-2 text-[11px] tracking-[0.14em] transition-colors ${
                             selectedSize === size
-                              ? "border-[#161412] bg-[#161412] text-[#FAF8F5]"
+                              ? "border-[#161412] bg-[#161412] text-[#FFFFFF]"
                               : "border-[#161412]/20 text-[#161412] hover:border-[#A6895B]"
                           }`}
                         >
@@ -152,7 +152,7 @@ export default function CreationModal({
                 <button
                   type="button"
                   onClick={() => onAcquireRTW(creation, selectedSize)}
-                  className="w-full bg-[#161412] py-4 text-[11px] uppercase tracking-[0.25em] text-[#FAF8F5] transition-colors hover:bg-[#A6895B]"
+                  className="w-full bg-[#161412] py-4 text-[11px] uppercase tracking-[0.25em] text-[#FFFFFF] transition-colors hover:bg-[#A6895B]"
                 >
                   Acquire Piece — Add to Atelier Bag
                 </button>
@@ -169,7 +169,7 @@ export default function CreationModal({
                 <button
                   type="button"
                   onClick={() => onBookConsultation(creation)}
-                  className="w-full bg-[#161412] py-4 text-[11px] uppercase tracking-[0.25em] text-[#FAF8F5] transition-colors hover:bg-[#A6895B]"
+                  className="w-full bg-[#161412] py-4 text-[11px] uppercase tracking-[0.25em] text-[#FFFFFF] transition-colors hover:bg-[#A6895B]"
                 >
                   Request Private Consultation
                 </button>
@@ -178,7 +178,7 @@ export default function CreationModal({
                   onClick={() => onToggleFitting(creation)}
                   className={`w-full border py-3.5 text-[11px] uppercase tracking-[0.22em] transition-colors ${
                     isSavedToFitting
-                      ? "border-[#A6895B] bg-[#F3EFEA] text-[#161412]"
+                      ? "border-[#A6895B] bg-[#F6F5F3] text-[#161412]"
                       : "border-[#161412]/25 text-[#161412] hover:border-[#161412]"
                   }`}
                 >

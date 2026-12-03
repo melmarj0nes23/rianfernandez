@@ -7,6 +7,7 @@ import {
   Creation,
   CurrencyCode,
   MILESTONES,
+  SilhouetteCut,
 } from "@/data/collections";
 import { BagItem } from "@/components/SelectionDrawer";
 
@@ -145,6 +146,55 @@ export const DEFAULT_ARCHIVE_CONFIG: ArchivePageConfig = {
   milestones: MILESTONES,
 };
 
+export interface BridalPageConfig {
+  heroImage: string;
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+  bottomEyebrow: string;
+  bottomTitle: string;
+  bottomBody: string;
+  cutImages: Record<SilhouetteCut, string[]>;
+}
+
+export const DEFAULT_BRIDAL_CONFIG: BridalPageConfig = {
+  heroImage: "/images/bridal-editorial.jpg",
+  eyebrow: "Bespoke",
+  title: "Bridal",
+  subtitle:
+    "Hand-beaded lace, silk tulle, and architectural corsetry—tailored to measure in Makati and Alcala, Pangasinan.",
+  bottomEyebrow: "Bespoke Bridal",
+  bottomTitle: "Every gown begins with a conversation",
+  bottomBody:
+    "Tailored to your exact measurements in Makati, Alcala Pangasinan, or privately online from anywhere in the world.",
+  cutImages: {
+    Ballgown: [
+      "/images/bridal-editorial.jpg",
+      "/images/hero-couture.jpg",
+      "/images/pageant-crown.jpg",
+      "/images/bridal-editorial.jpg",
+    ],
+    Trumpet: [
+      "/images/hero-couture.jpg",
+      "/images/bridal-editorial.jpg",
+      "/images/pageant-crown.jpg",
+      "/images/hero-couture.jpg",
+    ],
+    "A-Line": [
+      "/images/bridal-editorial.jpg",
+      "/images/pageant-crown.jpg",
+      "/images/hero-couture.jpg",
+      "/images/bridal-editorial.jpg",
+    ],
+    Column: [
+      "/images/pageant-crown.jpg",
+      "/images/hero-couture.jpg",
+      "/images/bridal-editorial.jpg",
+      "/images/pageant-crown.jpg",
+    ],
+  },
+};
+
 interface AtelierContextValue {
   currency: CurrencyCode;
   setCurrency: (c: CurrencyCode) => void;
@@ -162,6 +212,8 @@ interface AtelierContextValue {
   updateAtelierConfig: (cfg: AtelierPageConfig) => void;
   archiveConfig: ArchivePageConfig;
   updateArchiveConfig: (cfg: ArchivePageConfig) => void;
+  bridalConfig: BridalPageConfig;
+  updateBridalConfig: (cfg: BridalPageConfig) => void;
   subscribers: string[];
   addSubscriber: (email: string) => void;
   fittingItems: Creation[];
@@ -187,6 +239,7 @@ const STORAGE_KEYS = {
   landing: "rf_atelier_landing_v4",
   atelier: "rf_atelier_house_v1",
   archive: "rf_atelier_archive_v1",
+  bridal: "rf_atelier_bridal_v1",
   subscribers: "rf_atelier_subscribers_v1",
   bag: "rf_atelier_bag_v1",
   fitting: "rf_atelier_fitting_v1",
@@ -249,6 +302,16 @@ export function AtelierProvider({ children }: { children: React.ReactNode }) {
       return DEFAULT_ARCHIVE_CONFIG;
     }
   });
+  const [bridalConfig, setBridalConfig] = useState<BridalPageConfig>(() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEYS.bridal);
+      return saved !== null
+        ? { ...DEFAULT_BRIDAL_CONFIG, ...JSON.parse(saved) }
+        : DEFAULT_BRIDAL_CONFIG;
+    } catch {
+      return DEFAULT_BRIDAL_CONFIG;
+    }
+  });
   const [subscribers, setSubscribers] = useState<string[]>(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEYS.subscribers);
@@ -296,6 +359,9 @@ export function AtelierProvider({ children }: { children: React.ReactNode }) {
         if (data.archiveConfig) {
           setArchiveConfig({ ...DEFAULT_ARCHIVE_CONFIG, ...data.archiveConfig });
         }
+        if (data.bridalConfig) {
+          setBridalConfig({ ...DEFAULT_BRIDAL_CONFIG, ...data.bridalConfig });
+        }
       })
       .catch(() => {
         // Local dev without D1 binding continues using localStorage seamlessly
@@ -328,6 +394,14 @@ export function AtelierProvider({ children }: { children: React.ReactNode }) {
       // ignore storage quota errors
     }
   }, [archiveConfig]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEYS.bridal, JSON.stringify(bridalConfig));
+    } catch {
+      // ignore storage quota errors
+    }
+  }, [bridalConfig]);
 
   useEffect(() => {
     try {
@@ -510,6 +584,11 @@ export function AtelierProvider({ children }: { children: React.ReactNode }) {
     void syncToD1("POST", { type: "archive", archiveConfig: cfg });
   };
 
+  const updateBridalConfig = (cfg: BridalPageConfig) => {
+    setBridalConfig(cfg);
+    void syncToD1("POST", { type: "bridal", bridalConfig: cfg });
+  };
+
   const addSubscriber = (email: string) => {
     const normalized = email.trim().toLowerCase();
     if (!normalized) return;
@@ -606,6 +685,8 @@ export function AtelierProvider({ children }: { children: React.ReactNode }) {
         updateAtelierConfig,
         archiveConfig,
         updateArchiveConfig,
+        bridalConfig,
+        updateBridalConfig,
         subscribers,
         addSubscriber,
         fittingItems,

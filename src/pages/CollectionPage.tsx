@@ -75,7 +75,7 @@ export default function CollectionPage({
               onChange={(e) =>
                 setMoodFilter(e.target.value as "all" | SilhouetteMood)
               }
-              className="mt-1.5 w-full border border-[#161412]/25 bg-[#F3EFEA] px-3 py-2 text-[11px] uppercase tracking-[0.16em] text-[#161412] outline-none focus:border-[#7D633A]"
+              className="mt-1.5 w-full border border-[#161412]/25 bg-[#F6F5F3] px-3 py-2 text-[11px] uppercase tracking-[0.16em] text-[#161412] outline-none focus:border-[#7D633A]"
             >
               <option value="all">All Moods</option>
               <option value="Architectural">Architectural</option>
@@ -98,7 +98,7 @@ export default function CollectionPage({
               onChange={(e) =>
                 setSilhouetteCut(e.target.value as "all" | SilhouetteCut)
               }
-              className="mt-1.5 w-full border border-[#161412]/25 bg-[#F3EFEA] px-3 py-2 text-[11px] uppercase tracking-[0.16em] text-[#161412] outline-none focus:border-[#7D633A]"
+              className="mt-1.5 w-full border border-[#161412]/25 bg-[#F6F5F3] px-3 py-2 text-[11px] uppercase tracking-[0.16em] text-[#161412] outline-none focus:border-[#7D633A]"
             >
               <option value="all">All Cuts</option>
               <option value="Ballgown">Ballgown</option>
@@ -155,7 +155,7 @@ export default function CollectionPage({
 
       {/* Grid or Empty State */}
       {items.length === 0 ? (
-        <div className="mx-auto mt-16 max-w-2xl border border-[#161412]/10 bg-[#F3EFEA] px-6 py-16 text-center">
+        <div className="mx-auto mt-16 max-w-2xl border border-[#161412]/10 bg-[#F6F5F3] px-6 py-16 text-center">
           <p className="font-editorial text-3xl italic text-[#161412]">
             No creations currently match this silhouette.
           </p>
@@ -169,7 +169,7 @@ export default function CollectionPage({
               setMoodFilter("all");
               setSilhouetteCut("all");
             }}
-            className="mt-6 bg-[#161412] px-6 py-3 text-[11px] uppercase tracking-[0.22em] text-[#FAF8F5] hover:bg-[#7D633A]"
+            className="mt-6 bg-[#161412] px-6 py-3 text-[11px] uppercase tracking-[0.22em] text-[#FFFFFF] hover:bg-[#7D633A]"
           >
             View All {title}
           </button>
@@ -182,7 +182,7 @@ export default function CollectionPage({
               onClick={() => navigate(`${basePath}/${getCreationSlug(item)}`)}
               className="group cursor-pointer text-center"
             >
-              <div className="relative aspect-[2/3] overflow-hidden bg-[#F3EFEA]">
+              <div className="relative aspect-[2/3] overflow-hidden bg-[#F6F5F3]">
                 <img
                   src={item.image}
                   alt={item.title}

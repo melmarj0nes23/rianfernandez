@@ -38,7 +38,7 @@ export default function FilmsPage() {
           <article
             key={film.id}
             onClick={() => setActiveFilm(film)}
-            className="group cursor-pointer border border-[#161412]/12 bg-[#F3EFEA] transition-colors hover:border-[#7D633A]"
+            className="group cursor-pointer border border-[#161412]/12 bg-[#F6F5F3] transition-colors hover:border-[#7D633A]"
           >
             <div className="relative aspect-[16/10] overflow-hidden bg-[#161412]">
               <img
@@ -47,11 +47,11 @@ export default function FilmsPage() {
                 className="h-full w-full object-cover object-top opacity-90 transition-transform duration-700 group-hover:scale-105"
               />
               <div className="absolute inset-0 flex items-center justify-center bg-[#161412]/30">
-                <span className="flex h-12 w-12 items-center justify-center rounded-full border border-[#FAF8F5]/85 bg-[#161412]/50 text-xs text-[#FAF8F5] backdrop-blur-xs transition-transform group-hover:scale-110">
+                <span className="flex h-12 w-12 items-center justify-center rounded-full border border-[#FFFFFF]/85 bg-[#161412]/50 text-xs text-[#FFFFFF] backdrop-blur-xs transition-transform group-hover:scale-110">
                   ▶
                 </span>
               </div>
-              <span className="absolute bottom-3 right-3 bg-[#161412]/80 px-2.5 py-1 text-[10px] tracking-[0.18em] text-[#FAF8F5]">
+              <span className="absolute bottom-3 right-3 bg-[#161412]/80 px-2.5 py-1 text-[10px] tracking-[0.18em] text-[#FFFFFF]">
                 {film.duration}
               </span>
             </div>
@@ -80,7 +80,7 @@ export default function FilmsPage() {
           onClick={() => setActiveFilm(null)}
         >
           <div
-            className="relative w-full max-w-4xl border border-[#161412]/20 bg-[#FAF8F5] shadow-2xl"
+            className="relative w-full max-w-4xl border border-[#161412]/20 bg-[#FFFFFF] shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between gap-4 border-b border-[#161412]/10 px-4 py-3 sm:px-6 sm:py-4">
@@ -128,14 +128,14 @@ export default function FilmsPage() {
                     alt={activeFilm.title}
                     className="h-full w-full object-cover opacity-45"
                   />
-                  <div className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center text-[#FAF8F5]">
+                  <div className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center text-[#FFFFFF]">
                     <p className="text-[11px] uppercase tracking-[0.28em] text-[#EDE6DC]">
                       Atelier Monograph
                     </p>
                     <p className="mt-2 font-editorial text-3xl">
                       Private Screening Upon Request
                     </p>
-                    <p className="mt-2 max-w-md text-xs text-[#FAF8F5]/90">
+                    <p className="mt-2 max-w-md text-xs text-[#FFFFFF]/90">
                       This runway monograph is currently being prepared for
                       public digital release.{" "}
                       <Link

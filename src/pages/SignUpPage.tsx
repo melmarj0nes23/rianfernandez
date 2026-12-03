@@ -92,23 +92,23 @@ export default function SignUpPage() {
 
   return (
     <main className="mx-auto max-w-6xl px-6 py-8 lg:px-12 lg:py-12">
-      <div className="grid grid-cols-1 items-stretch border border-[#161412]/12 bg-[#FAF8F5] lg:grid-cols-12">
+      <div className="grid grid-cols-1 items-stretch border border-[#161412]/12 bg-[#FFFFFF] lg:grid-cols-12">
         {/* Left Editorial Image */}
-        <div className="relative hidden overflow-hidden bg-[#F3EFEA] lg:col-span-5 lg:block">
+        <div className="relative hidden overflow-hidden bg-[#F6F5F3] lg:col-span-5 lg:block">
           <img
             src="/images/hero-couture.jpg"
             alt="Rian Fernandez Atelier Couture"
             className="h-full w-full object-cover object-center"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#161412]/90 via-[#161412]/45 to-transparent" />
-          <div className="absolute inset-x-0 bottom-0 p-9 text-[#FAF8F5]">
+          <div className="absolute inset-x-0 bottom-0 p-9 text-[#FFFFFF]">
             <p className="text-[11px] font-medium uppercase tracking-[0.3em] text-[#EDE6DC]">
               Private Membership
             </p>
             <h2 className="mt-2 font-editorial text-4xl font-normal leading-tight">
               Begin Your Atelier Journey
             </h2>
-            <p className="mt-3 text-xs leading-relaxed text-[#FAF8F5]">
+            <p className="mt-3 text-xs leading-relaxed text-[#FFFFFF]">
               Create your personal client profile to curate silhouettes for
               private fittings and seasonal trunk show previews.
             </p>
@@ -116,7 +116,7 @@ export default function SignUpPage() {
         </div>
 
         {/* Right Bespoke Editorial Sign-Up Form */}
-        <div className="flex flex-col justify-center bg-[#FAF8F5] px-5 py-10 sm:px-14 lg:col-span-7 lg:py-12">
+        <div className="flex flex-col justify-center bg-[#FFFFFF] px-5 py-10 sm:px-14 lg:col-span-7 lg:py-12">
           <div className="mx-auto w-full max-w-md">
             <div className="flex flex-col items-center text-center">
               <img
@@ -148,7 +148,7 @@ export default function SignUpPage() {
                 <button
                   type="button"
                   onClick={handleGoogleSignUp}
-                  className="flex w-full items-center justify-center gap-3 border border-[#161412]/25 bg-transparent py-3.5 text-[11px] uppercase tracking-[0.22em] text-[#161412] transition-colors hover:border-[#A6895B] hover:bg-[#F3EFEA]"
+                  className="flex w-full items-center justify-center gap-3 border border-[#161412]/25 bg-transparent py-3.5 text-[11px] uppercase tracking-[0.22em] text-[#161412] transition-colors hover:border-[#A6895B] hover:bg-[#F6F5F3]"
                 >
                   <svg className="h-4 w-4" viewBox="0 0 24 24" aria-hidden="true">
                     <path
@@ -230,7 +230,7 @@ export default function SignUpPage() {
                   <button
                     type="submit"
                     disabled={loading}
-                    className="w-full bg-[#161412] py-4 text-[11px] uppercase tracking-[0.26em] text-[#FAF8F5] transition-colors hover:bg-[#A6895B] disabled:opacity-50"
+                    className="w-full bg-[#161412] py-4 text-[11px] uppercase tracking-[0.26em] text-[#FFFFFF] transition-colors hover:bg-[#A6895B] disabled:opacity-50"
                   >
                     {loading ? "Creating Account..." : "Create Private Account"}
                   </button>
@@ -254,7 +254,7 @@ export default function SignUpPage() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full bg-[#161412] py-4 text-[11px] uppercase tracking-[0.26em] text-[#FAF8F5] transition-colors hover:bg-[#A6895B] disabled:opacity-50"
+                  className="w-full bg-[#161412] py-4 text-[11px] uppercase tracking-[0.26em] text-[#FFFFFF] transition-colors hover:bg-[#A6895B] disabled:opacity-50"
                 >
                   {loading ? "Verifying..." : "Verify & Enter Atelier"}
                 </button>

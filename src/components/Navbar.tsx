@@ -35,7 +35,7 @@ export default function Navbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-[#161412]/10 bg-[#FAF8F5]/95 backdrop-blur-md">
+      <header className="sticky top-0 z-40 border-b border-[#161412]/10 bg-[#FFFFFF]/95 backdrop-blur-md">
         <div className="grid h-16 w-full grid-cols-[1fr_auto_1fr] items-center px-4 sm:h-20 sm:px-8 lg:px-12">
           {/* Left: Slide-out Menu Drawer Trigger */}
           <div className="flex items-center justify-self-start">
@@ -139,7 +139,7 @@ export default function Navbar() {
                   <path d="M9 8V6a3 3 0 0 1 6 0v2" />
                 </svg>
                 {totalSelections > 0 && (
-                  <span className="absolute -right-1 -top-0.5 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-[#161412] px-1 text-[9px] text-[#FAF8F5]">
+                  <span className="absolute -right-1 -top-0.5 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-[#161412] px-1 text-[9px] text-[#FFFFFF]">
                     {totalSelections}
                   </span>
                 )}
@@ -202,7 +202,7 @@ export default function Navbar() {
           onClick={() => setDrawerMenuOpen(false)}
         >
           <div
-            className="flex h-full w-full max-w-sm flex-col justify-between bg-[#FAF8F5] p-8 shadow-2xl"
+            className="flex h-full w-full max-w-sm flex-col justify-between bg-[#FFFFFF] p-8 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div>

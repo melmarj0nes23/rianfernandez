@@ -17,7 +17,7 @@ export default function NotFoundPage() {
       <div className="mt-8 flex flex-wrap justify-center gap-4">
         <Link
           to="/"
-          className="bg-[#161412] px-7 py-3.5 text-xs uppercase tracking-[0.24em] text-[#FAF8F5] hover:bg-[#7D633A]"
+          className="bg-[#161412] px-7 py-3.5 text-xs uppercase tracking-[0.24em] text-[#FFFFFF] hover:bg-[#7D633A]"
         >
           Return Home
         </Link>

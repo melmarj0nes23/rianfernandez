@@ -9,7 +9,7 @@ export default function AtelierPage() {
     <main className="mx-auto max-w-7xl px-6 pt-8 pb-16 lg:px-12 lg:pt-12 lg:pb-20">
       <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-12">
         <div className="lg:col-span-6">
-          <div className="aspect-[3/4] overflow-hidden bg-[#F3EFEA]">
+          <div className="aspect-[3/4] overflow-hidden bg-[#F6F5F3]">
             <img
               src={atelierConfig.image}
               alt="Rian Fernandez Atelier Heritage"
@@ -45,7 +45,7 @@ export default function AtelierPage() {
 
           <Link
             to="/book-an-appointment"
-            className="mt-8 inline-block bg-[#161412] px-8 py-4 text-[11px] uppercase tracking-[0.24em] text-[#FAF8F5] transition-colors hover:bg-[#7D633A]"
+            className="mt-8 inline-block bg-[#161412] px-8 py-4 text-[11px] uppercase tracking-[0.24em] text-[#FFFFFF] transition-colors hover:bg-[#7D633A]"
           >
             Request a Private Atelier Consultation
           </Link>
@@ -61,7 +61,7 @@ export default function AtelierPage() {
           {atelierConfig.pressOutlets.map((outlet, idx) => (
             <div
               key={`${outlet}-${idx}`}
-              className="border border-[#161412]/10 bg-[#F3EFEA] px-4 py-6 font-editorial text-xl text-[#161412]"
+              className="border border-[#161412]/10 bg-[#F6F5F3] px-4 py-6 font-editorial text-xl text-[#161412]"
             >
               {outlet}
             </div>

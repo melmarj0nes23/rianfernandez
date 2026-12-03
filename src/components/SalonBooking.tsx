@@ -52,7 +52,7 @@ export default function SalonBooking({ fittingItems }: SalonBookingProps) {
   return (
     <section
       id="private-salon"
-      className="border-t border-[#161412]/10 bg-[#F3EFEA] pt-8 pb-16 lg:pt-12 lg:pb-24"
+      className="border-t border-[#161412]/10 bg-[#F6F5F3] pt-8 pb-16 lg:pt-12 lg:pb-24"
     >
       <div className="mx-auto max-w-7xl px-6 lg:px-12">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-x-16 lg:gap-y-10">
@@ -95,7 +95,7 @@ export default function SalonBooking({ fittingItems }: SalonBookingProps) {
               ))}
             </div>
 
-            <div className="mt-10 border border-[#161412]/10 bg-[#FAF8F5] p-6">
+            <div className="mt-10 border border-[#161412]/10 bg-[#FFFFFF] p-6">
               <p className="text-[10px] uppercase tracking-[0.24em] text-[#6E675F]">
                 Direct Atelier Concierge
               </p>
@@ -146,7 +146,7 @@ export default function SalonBooking({ fittingItems }: SalonBookingProps) {
           </div>
 
           {/* Right Column: Interactive Consultation Form (above locations on mobile) */}
-          <div className="order-2 bg-[#FAF8F5] p-8 shadow-sm border border-[#161412]/10 sm:p-12 lg:order-none lg:col-span-7 lg:col-start-6 lg:row-start-1 lg:row-span-2 lg:flex lg:flex-col">
+          <div className="order-2 bg-[#FFFFFF] p-8 shadow-sm border border-[#161412]/10 sm:p-12 lg:order-none lg:col-span-7 lg:col-start-6 lg:row-start-1 lg:row-span-2 lg:flex lg:flex-col">
             {submitted ? (
               <div className="flex h-full min-h-[420px] flex-col items-center justify-center text-center">
                 <span className="text-[10px] uppercase tracking-[0.3em] text-[#A6895B]">
@@ -191,7 +191,7 @@ export default function SalonBooking({ fittingItems }: SalonBookingProps) {
 
                 {/* Auto-attached Fitting Selection */}
                 {fittingItems.length > 0 && (
-                  <div className="border border-[#A6895B]/30 bg-[#F3EFEA] p-4">
+                  <div className="border border-[#A6895B]/30 bg-[#F6F5F3] p-4">
                     <p className="text-[10px] uppercase tracking-[0.22em] text-[#A6895B]">
                       Attached Fitting Selection ({fittingItems.length})
                     </p>
@@ -199,7 +199,7 @@ export default function SalonBooking({ fittingItems }: SalonBookingProps) {
                       {fittingItems.map((item) => (
                         <span
                           key={item.id}
-                          className="bg-[#FAF8F5] px-3 py-1 text-[11px] text-[#161412] border border-[#161412]/10"
+                          className="bg-[#FFFFFF] px-3 py-1 text-[11px] text-[#161412] border border-[#161412]/10"
                         >
                           {item.title}
                         </span>
@@ -317,7 +317,7 @@ export default function SalonBooking({ fittingItems }: SalonBookingProps) {
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="w-full bg-[#161412] py-4 text-[11px] uppercase tracking-[0.26em] text-[#FAF8F5] transition-colors hover:bg-[#A6895B] disabled:opacity-50"
+                    className="w-full bg-[#161412] py-4 text-[11px] uppercase tracking-[0.26em] text-[#FFFFFF] transition-colors hover:bg-[#A6895B] disabled:opacity-50"
                   >
                     {submitting
                       ? "Submitting Request..."

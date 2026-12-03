@@ -99,7 +99,7 @@ export default function SearchPage() {
                   to={`${getPathForLine(item.line)}/${getCreationSlug(item)}`}
                   className="group block"
                 >
-                  <div className="aspect-[3/4] overflow-hidden bg-[#F3EFEA]">
+                  <div className="aspect-[3/4] overflow-hidden bg-[#F6F5F3]">
                     <img
                       src={item.image}
                       alt={item.title}
@@ -139,7 +139,7 @@ export default function SearchPage() {
                   <Link
                     key={f.id}
                     to="/films"
-                    className="border border-[#161412]/12 bg-[#F3EFEA] p-5 hover:border-[#7D633A]"
+                    className="border border-[#161412]/12 bg-[#F6F5F3] p-5 hover:border-[#7D633A]"
                   >
                     <p className="text-[10px] uppercase tracking-[0.2em] text-[#7D633A]">
                       {f.chapter}

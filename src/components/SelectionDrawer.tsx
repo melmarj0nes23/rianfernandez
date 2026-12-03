@@ -94,7 +94,7 @@ export default function SelectionDrawer({
 
   return (
     <div className="fixed inset-0 z-50 flex justify-end bg-[#161412]/40 backdrop-blur-xs">
-      <div className="flex h-full w-full max-w-md flex-col bg-[#FAF8F5] shadow-2xl">
+      <div className="flex h-full w-full max-w-md flex-col bg-[#FFFFFF] shadow-2xl">
         {/* Header */}
         <div className="flex items-center justify-between border-b border-[#161412]/10 px-6 py-5">
           <div>
@@ -118,7 +118,7 @@ export default function SelectionDrawer({
         </div>
 
         {/* Dual Tabs */}
-        <div className="grid grid-cols-2 border-b border-[#161412]/10 bg-[#F3EFEA]">
+        <div className="grid grid-cols-2 border-b border-[#161412]/10 bg-[#F6F5F3]">
           <button
             type="button"
             onClick={() => {
@@ -127,7 +127,7 @@ export default function SelectionDrawer({
             }}
             className={`py-3.5 text-[10px] uppercase tracking-[0.22em] transition-colors ${
               activeTab === "fitting"
-                ? "border-b-2 border-[#161412] bg-[#FAF8F5] font-medium text-[#161412]"
+                ? "border-b-2 border-[#161412] bg-[#FFFFFF] font-medium text-[#161412]"
                 : "text-[#6E675F] hover:text-[#161412]"
             }`}
           >
@@ -138,7 +138,7 @@ export default function SelectionDrawer({
             onClick={() => onTabChange("bag")}
             className={`py-3.5 text-[10px] uppercase tracking-[0.22em] transition-colors ${
               activeTab === "bag"
-                ? "border-b-2 border-[#161412] bg-[#FAF8F5] font-medium text-[#161412]"
+                ? "border-b-2 border-[#161412] bg-[#FFFFFF] font-medium text-[#161412]"
                 : "text-[#6E675F] hover:text-[#161412]"
             }`}
           >
@@ -181,7 +181,7 @@ export default function SelectionDrawer({
                     <img
                       src={item.image}
                       alt={item.title}
-                      className="h-24 w-20 object-cover bg-[#F3EFEA]"
+                      className="h-24 w-20 object-cover bg-[#F6F5F3]"
                     />
                     <div className="flex flex-1 flex-col justify-between">
                       <div>
@@ -249,7 +249,7 @@ export default function SelectionDrawer({
                   <img
                     src={item.creation.image}
                     alt={item.creation.title}
-                    className="h-24 w-20 object-cover bg-[#F3EFEA]"
+                    className="h-24 w-20 object-cover bg-[#F6F5F3]"
                   />
                   <div className="flex flex-1 flex-col justify-between">
                     <div>
@@ -329,7 +329,7 @@ export default function SelectionDrawer({
                 <button
                   type="submit"
                   disabled={submittingOrder}
-                  className="w-full bg-[#161412] py-3.5 text-[11px] uppercase tracking-[0.24em] text-[#FAF8F5] transition-colors hover:bg-[#A6895B] disabled:opacity-50"
+                  className="w-full bg-[#161412] py-3.5 text-[11px] uppercase tracking-[0.24em] text-[#FFFFFF] transition-colors hover:bg-[#A6895B] disabled:opacity-50"
                 >
                   {submittingOrder
                     ? "Sending Inquiry..."
@@ -342,14 +342,14 @@ export default function SelectionDrawer({
 
         {/* Footer */}
         {activeTab === "fitting" && fittingItems.length > 0 && (
-          <div className="border-t border-[#161412]/10 bg-[#F3EFEA] p-6">
+          <div className="border-t border-[#161412]/10 bg-[#F6F5F3] p-6">
             <button
               type="button"
               onClick={() => {
                 onClose();
                 onProceedToSalon();
               }}
-              className="w-full bg-[#161412] py-3.5 text-[11px] uppercase tracking-[0.24em] text-[#FAF8F5] transition-colors hover:bg-[#A6895B]"
+              className="w-full bg-[#161412] py-3.5 text-[11px] uppercase tracking-[0.24em] text-[#FFFFFF] transition-colors hover:bg-[#A6895B]"
             >
               Proceed to Private Atelier Booking
             </button>
@@ -357,7 +357,7 @@ export default function SelectionDrawer({
         )}
 
         {activeTab === "bag" && bagItems.length > 0 && !orderSubmitted && (
-          <div className="border-t border-[#161412]/10 bg-[#F3EFEA] px-6 py-4 flex items-center justify-between">
+          <div className="border-t border-[#161412]/10 bg-[#F6F5F3] px-6 py-4 flex items-center justify-between">
             <span className="text-[10px] uppercase tracking-[0.22em] text-[#6E675F]">
               Estimated Total
             </span>

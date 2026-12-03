@@ -15,6 +15,7 @@ import SelectionDrawer from "@/components/SelectionDrawer";
 import CreationModal from "@/components/CreationModal";
 import LandingPage from "@/pages/LandingPage";
 import CollectionPage from "@/pages/CollectionPage";
+import BridalPage from "@/pages/BridalPage";
 import ProductDetailPage from "@/pages/ProductDetailPage";
 import ArchivePage from "@/pages/ArchivePage";
 import AtelierPage from "@/pages/AtelierPage";
@@ -83,7 +84,7 @@ function AppShell() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF8F5] text-[#161412]">
+    <div className="min-h-screen flex flex-col bg-[#FFFFFF] text-[#161412]">
       <ScrollToTop />
       <Navbar />
 
@@ -112,18 +113,7 @@ function AppShell() {
               />
             }
           />
-          <Route
-            path="/bridal"
-            element={
-              <CollectionPage
-                line="bridal"
-                basePath="/bridal"
-                eyebrow="Bridal Couture & Made-to-Measure"
-                title="Bridal"
-                description="Ethereal ballgowns, sculpted trumpet silhouettes, and cathedral-veil creations tailored through private atelier consultations."
-              />
-            }
-          />
+          <Route path="/bridal" element={<BridalPage />} />
           <Route
             path="/bridal/:slug"
             element={

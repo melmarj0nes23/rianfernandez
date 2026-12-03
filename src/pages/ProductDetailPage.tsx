@@ -138,7 +138,7 @@ export default function ProductDetailPage({
                   setLightboxOpen(true);
                 }}
                 aria-label={`Inspect ${creation.title} — ${angle.label}`}
-                className="group relative aspect-[2/3] w-full overflow-hidden bg-[#F3EFEA] cursor-zoom-in"
+                className="group relative aspect-[2/3] w-full overflow-hidden bg-[#F6F5F3] cursor-zoom-in"
               >
                 <img
                   src={angle.url}
@@ -157,7 +157,7 @@ export default function ProductDetailPage({
               type="button"
               onClick={() => setLightboxOpen(true)}
               aria-label={`Fullscreen ${creation.title}`}
-              className="relative block aspect-[2/3] w-full overflow-hidden bg-[#F3EFEA]"
+              className="relative block aspect-[2/3] w-full overflow-hidden bg-[#F6F5F3]"
             >
               <img
                 src={currentImage}
@@ -233,7 +233,7 @@ export default function ProductDetailPage({
                     onClick={() => setSelectedSize(size)}
                     className={`min-h-[38px] px-3.5 py-1.5 text-xs tracking-[0.14em] transition-colors ${
                       selectedSize === size
-                        ? "border border-[#161412] bg-[#161412] text-[#FAF8F5]"
+                        ? "border border-[#161412] bg-[#161412] text-[#FFFFFF]"
                         : "border border-[#161412]/20 text-[#161412] hover:border-[#7D633A]"
                     }`}
                   >
@@ -250,7 +250,7 @@ export default function ProductDetailPage({
               <button
                 type="button"
                 onClick={() => acquireRTW(creation, selectedSize)}
-                className="w-full bg-[#161412] py-4 text-[11px] uppercase tracking-[0.24em] text-[#FAF8F5] transition-colors hover:bg-[#7D633A]"
+                className="w-full bg-[#161412] py-4 text-[11px] uppercase tracking-[0.24em] text-[#FFFFFF] transition-colors hover:bg-[#7D633A]"
               >
                 Acquire Piece — Add to Atelier Bag
               </button>
@@ -258,7 +258,7 @@ export default function ProductDetailPage({
               <button
                 type="button"
                 onClick={handleBookConsultation}
-                className="w-full bg-[#161412] py-4 text-[11px] uppercase tracking-[0.24em] text-[#FAF8F5] transition-colors hover:bg-[#7D633A]"
+                className="w-full bg-[#161412] py-4 text-[11px] uppercase tracking-[0.24em] text-[#FFFFFF] transition-colors hover:bg-[#7D633A]"
               >
                 Request Private Consultation
               </button>
@@ -385,7 +385,7 @@ export default function ProductDetailPage({
                 to={`${basePath}/${getCreationSlug(item)}`}
                 className="group block text-center"
               >
-                <div className="aspect-[2/3] overflow-hidden bg-[#F3EFEA]">
+                <div className="aspect-[2/3] overflow-hidden bg-[#F6F5F3]">
                   <img
                     src={item.image}
                     alt={item.title}
@@ -415,7 +415,7 @@ export default function ProductDetailPage({
           onClick={() => setSizeGuideOpen(false)}
         >
           <div
-            className="w-full max-w-lg border border-[#161412]/20 bg-[#FAF8F5] p-7 shadow-2xl sm:p-9"
+            className="w-full max-w-lg border border-[#161412]/20 bg-[#FFFFFF] p-7 shadow-2xl sm:p-9"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between border-b border-[#161412]/10 pb-4">
@@ -493,7 +493,7 @@ export default function ProductDetailPage({
           onClick={() => setLightboxOpen(false)}
         >
           <div
-            className="flex w-full max-w-5xl items-center justify-between pb-4 text-[#FAF8F5]"
+            className="flex w-full max-w-5xl items-center justify-between pb-4 text-[#FFFFFF]"
             onClick={(e) => e.stopPropagation()}
           >
             <p className="text-[11px] uppercase tracking-[0.24em] text-[#EDE6DC]">
@@ -503,7 +503,7 @@ export default function ProductDetailPage({
             <button
               type="button"
               onClick={() => setLightboxOpen(false)}
-              className="min-h-[40px] px-3 text-xs uppercase tracking-[0.22em] text-[#FAF8F5] hover:text-[#EDE6DC]"
+              className="min-h-[40px] px-3 text-xs uppercase tracking-[0.22em] text-[#FFFFFF] hover:text-[#EDE6DC]"
             >
               Close ✕
             </button>
@@ -522,7 +522,7 @@ export default function ProductDetailPage({
                     (prev) => (prev - 1 + angles.length) % angles.length
                   )
                 }
-                className="absolute left-2 z-10 flex h-11 w-11 items-center justify-center border border-[#FAF8F5]/40 bg-[#161412]/60 text-sm text-[#FAF8F5] hover:border-[#FAF8F5]"
+                className="absolute left-2 z-10 flex h-11 w-11 items-center justify-center border border-[#FFFFFF]/40 bg-[#161412]/60 text-sm text-[#FFFFFF] hover:border-[#FFFFFF]"
               >
                 ←
               </button>
@@ -539,7 +539,7 @@ export default function ProductDetailPage({
                 onClick={() =>
                   setActiveAngleIdx((prev) => (prev + 1) % angles.length)
                 }
-                className="absolute right-2 z-10 flex h-11 w-11 items-center justify-center border border-[#FAF8F5]/40 bg-[#161412]/60 text-sm text-[#FAF8F5] hover:border-[#FAF8F5]"
+                className="absolute right-2 z-10 flex h-11 w-11 items-center justify-center border border-[#FFFFFF]/40 bg-[#161412]/60 text-sm text-[#FFFFFF] hover:border-[#FFFFFF]"
               >
                 →
               </button>

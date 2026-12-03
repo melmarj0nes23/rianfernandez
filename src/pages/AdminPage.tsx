@@ -15,6 +15,7 @@ type AdminTab =
   | "catalog"
   | "add-catalog"
   | "landing"
+  | "bridal"
   | "house"
   | "films"
   | "inquiries"
@@ -71,6 +72,8 @@ export default function AdminPage() {
     updateAtelierConfig,
     archiveConfig,
     updateArchiveConfig,
+    bridalConfig,
+    updateBridalConfig,
     subscribers,
   } = useAtelier();
 
@@ -81,6 +84,7 @@ export default function AdminPage() {
     "catalog",
     "add-catalog",
     "landing",
+    "bridal",
     "house",
     "films",
     "inquiries",
@@ -121,6 +125,13 @@ export default function AdminPage() {
   const [draftAtelier, setDraftAtelier] = useState(atelierConfig);
   const [draftArchive, setDraftArchive] = useState(archiveConfig);
   const [houseNotice, setHouseNotice] = useState("");
+
+  // Bridal Page Draft
+  const [draftBridal, setDraftBridal] = useState(bridalConfig);
+  const [bridalNotice, setBridalNotice] = useState("");
+  const [bridalCutTab, setBridalCutTab] = useState<
+    "Ballgown" | "Trumpet" | "A-Line" | "Column"
+  >("Ballgown");
 
   // Films Form State
   const [editingFilmId, setEditingFilmId] = useState<string | null>(null);
@@ -384,7 +395,13 @@ export default function AdminPage() {
     e.preventDefault();
     updateAtelierConfig(draftAtelier);
     updateArchiveConfig(draftArchive);
-    setHouseNotice("Atelier & Couture Archive pages updated live.");
+    setHouseNotice("Atelier & Crowned Couture pages updated live.");
+  };
+
+  const handleSaveBridal = (e: React.FormEvent) => {
+    e.preventDefault();
+    updateBridalConfig(draftBridal);
+    setBridalNotice("Bridal showcase updated live.");
   };
 
   const handleToggleRole = async (targetUser: ClerkAdminUser) => {
@@ -471,21 +488,63 @@ export default function AdminPage() {
         </Link>
       </div>
 
-      {/* Editorial Clean-URL Tabs (Dropdown on mobile, horizontal tabs on desktop) */}
+      {/* Editorial Clean-URL Tabs (Dropdown on mobile, 5 grouped tabs on desktop) */}
       {(() => {
-        const adminTabs = [
-          { id: "catalog", to: "/admin/catalog", label: `Catalog (${creations.length})` },
+        const isCatalogGroup =
+          activeTab === "catalog" || activeTab === "add-catalog";
+        const isPagesGroup =
+          activeTab === "landing" ||
+          activeTab === "bridal" ||
+          activeTab === "house";
+        const isClientsGroup =
+          activeTab === "roles" || activeTab === "newsletter";
+
+        const topTabs = [
           {
-            id: "add-catalog",
+            id: "catalog-group",
+            to: "/admin/catalog",
+            label: `Catalog (${creations.length})`,
+            active: isCatalogGroup,
+          },
+          {
+            id: "pages-group",
+            to: "/admin/landing",
+            label: "Pages",
+            active: isPagesGroup,
+          },
+          {
+            id: "films-group",
+            to: "/admin/films",
+            label: `Films (${films.length})`,
+            active: activeTab === "films",
+          },
+          {
+            id: "inquiries-group",
+            to: "/admin/inquiries",
+            label: `Inquiries (${inquiriesList.length})`,
+            active: activeTab === "inquiries",
+          },
+          {
+            id: "clients-group",
+            to: "/admin/roles",
+            label: "Clients & Roles",
+            active: isClientsGroup,
+          },
+        ] as const;
+
+        const mobileOptions = [
+          { to: "/admin/catalog", label: `Catalog (${creations.length})` },
+          {
             to: "/admin/add-catalog",
             label: editingCreationId ? "Edit Creation" : "Add Catalog",
           },
-          { id: "landing", to: "/admin/landing", label: "Landing Page Content" },
-          { id: "house", to: "/admin/house", label: "Atelier & Archive" },
-          { id: "films", to: "/admin/films", label: `Films (${films.length})` },
-          { id: "inquiries", to: "/admin/inquiries", label: `Inquiries (${inquiriesList.length})` },
-          { id: "roles", to: "/admin/roles", label: "Users & Roles" },
-          { id: "newsletter", to: "/admin/newsletter", label: `Newsletter (${subscribers.length})` },
+          { to: "/admin/landing", label: "Pages · Landing Page" },
+          { to: "/admin/bridal", label: "Pages · Bridal Showcase" },
+          { to: "/admin/house", label: "Pages · Atelier & Crowned Couture" },
+          { to: "/admin/films", label: `Films (${films.length})` },
+          { to: "/admin/inquiries", label: `Inquiries (${inquiriesList.length})` },
+          { to: "/admin/roles", label: "Clients · Users & Roles" },
+          { to: "/admin/newsletter", label: `Clients · Newsletter (${subscribers.length})` },
         ] as const;
 
         return (
@@ -502,11 +561,11 @@ export default function AdminPage() {
                 aria-label="Select admin section"
                 value={`/admin/${activeTab}`}
                 onChange={(e) => navigate(e.target.value)}
-                className="mt-2 w-full border border-[#161412]/25 bg-[#F3EFEA] px-3.5 py-2.5 text-xs uppercase tracking-[0.18em] text-[#161412] outline-none focus:border-[#7D633A]"
+                className="mt-2 w-full border border-[#161412]/25 bg-[#FFFFFF] px-3.5 py-2.5 text-xs uppercase tracking-[0.18em] text-[#161412] outline-none focus:border-[#7D633A]"
               >
-                {adminTabs.map((tab) => (
-                  <option key={tab.id} value={tab.to}>
-                    {tab.label}
+                {mobileOptions.map((opt) => (
+                  <option key={opt.to} value={opt.to}>
+                    {opt.label}
                   </option>
                 ))}
               </select>
@@ -514,15 +573,15 @@ export default function AdminPage() {
 
             <nav
               aria-label="Admin sections"
-              className="hidden flex-wrap gap-2 md:flex md:gap-3"
+              className="hidden flex-wrap gap-3 md:flex"
             >
-              {adminTabs.map((tab) => (
+              {topTabs.map((tab) => (
                 <Link
                   key={tab.id}
                   to={tab.to}
-                  className={`px-4 py-2.5 text-[11px] uppercase tracking-[0.2em] transition-colors ${
-                    activeTab === tab.id
-                      ? "bg-[#161412] text-[#FAF8F5]"
+                  className={`px-5 py-2.5 text-[11px] uppercase tracking-[0.2em] transition-colors ${
+                    tab.active
+                      ? "bg-[#161412] text-[#FFFFFF]"
                       : "border border-[#161412]/20 text-[#4A443E] hover:border-[#161412] hover:text-[#161412]"
                   }`}
                 >
@@ -530,6 +589,63 @@ export default function AdminPage() {
                 </Link>
               ))}
             </nav>
+
+            {isPagesGroup && (
+              <div className="mt-4 hidden flex-wrap items-center gap-6 border-t border-[#161412]/8 pt-4 md:flex">
+                <span className="text-[10px] uppercase tracking-[0.22em] text-[#7D633A]">
+                  Page Editor:
+                </span>
+                {(
+                  [
+                    { id: "landing", to: "/admin/landing", label: "Landing Page" },
+                    { id: "bridal", to: "/admin/bridal", label: "Bridal Showcase" },
+                    { id: "house", to: "/admin/house", label: "Atelier & Crowned Couture" },
+                  ] as const
+                ).map((sub) => (
+                  <Link
+                    key={sub.id}
+                    to={sub.to}
+                    className={`text-xs tracking-[0.12em] transition-colors ${
+                      activeTab === sub.id
+                        ? "font-medium text-[#161412] underline decoration-[#7D633A] underline-offset-8"
+                        : "text-[#4A443E] hover:text-[#161412]"
+                    }`}
+                  >
+                    {sub.label}
+                  </Link>
+                ))}
+              </div>
+            )}
+
+            {isClientsGroup && (
+              <div className="mt-4 hidden flex-wrap items-center gap-6 border-t border-[#161412]/8 pt-4 md:flex">
+                <span className="text-[10px] uppercase tracking-[0.22em] text-[#7D633A]">
+                  Client Operations:
+                </span>
+                {(
+                  [
+                    { id: "roles", to: "/admin/roles", label: "Users & Roles" },
+                    {
+                      id: "newsletter",
+                      to: "/admin/newsletter",
+                      label: `Newsletter (${subscribers.length})`,
+                    },
+                  ] as const
+                ).map((sub) => (
+                  <Link
+                    key={sub.id}
+                    to={sub.to}
+                    className={`text-xs tracking-[0.12em] transition-colors ${
+                      activeTab === sub.id
+                        ? "font-medium text-[#161412] underline decoration-[#7D633A] underline-offset-8"
+                        : "text-[#4A443E] hover:text-[#161412]"
+                    }`}
+                  >
+                    {sub.label}
+                  </Link>
+                ))}
+              </div>
+            )}
           </div>
         );
       })()}
@@ -547,7 +663,7 @@ export default function AdminPage() {
           </div>
           <form
             onSubmit={handleAddCreation}
-            className="border border-[#161412]/12 bg-[#F3EFEA] p-7 sm:p-10 space-y-8"
+            className="border border-[#161412]/12 bg-[#FFFFFF] p-7 sm:p-10 space-y-8"
           >
             <div className="flex items-center justify-between border-b border-[#161412]/10 pb-4">
               <div>
@@ -735,7 +851,7 @@ export default function AdminPage() {
             <div className="flex justify-end border-t border-[#161412]/10 pt-5">
               <button
                 type="submit"
-                className="w-full bg-[#161412] px-10 py-3.5 text-[11px] uppercase tracking-[0.24em] text-[#FAF8F5] hover:bg-[#A6895B] sm:w-auto"
+                className="w-full bg-[#161412] px-10 py-3.5 text-[11px] uppercase tracking-[0.24em] text-[#FFFFFF] hover:bg-[#A6895B] sm:w-auto"
               >
                 {editingCreationId ? "Update Creation" : "Publish to Catalog"}
               </button>
@@ -762,14 +878,14 @@ export default function AdminPage() {
               onClick={() => {
                 if (editingCreationId) resetCreationForm();
               }}
-              className="bg-[#161412] px-6 py-3 text-[10px] uppercase tracking-[0.22em] text-[#FAF8F5] transition-colors hover:bg-[#7D633A]"
+              className="bg-[#161412] px-6 py-3 text-[10px] uppercase tracking-[0.22em] text-[#FFFFFF] transition-colors hover:bg-[#7D633A]"
             >
               + Add Catalog
             </Link>
           </div>
 
           {catalogNotice && (
-            <p className="border border-[#7D633A]/30 bg-[#F3EFEA] px-4 py-3 text-xs text-[#4A443E]">
+            <p className="border border-[#7D633A]/30 bg-[#FFFFFF] px-4 py-3 text-xs text-[#4A443E]">
               {catalogNotice}
             </p>
           )}
@@ -784,7 +900,7 @@ export default function AdminPage() {
                     <img
                       src={item.image}
                       alt={item.title}
-                      className="h-16 w-12 shrink-0 object-cover bg-[#F3EFEA]"
+                      className="h-16 w-12 shrink-0 object-cover bg-[#FFFFFF]"
                     />
                     <div className="min-w-0">
                       <p className="text-[9px] uppercase tracking-[0.22em] text-[#7D633A]">
@@ -839,7 +955,7 @@ export default function AdminPage() {
       {activeTab === "landing" && (
         <form onSubmit={handleSaveLanding} className="mt-10 space-y-10">
           {/* Editorial Copy + Hero Cover */}
-          <div className="grid grid-cols-1 gap-8 border border-[#161412]/12 bg-[#F3EFEA] p-7 sm:p-9 lg:grid-cols-12">
+          <div className="grid grid-cols-1 gap-8 border border-[#161412]/12 bg-[#FFFFFF] p-7 sm:p-9 lg:grid-cols-12">
             <div className="space-y-6 lg:col-span-7">
               <div className="border-b border-[#161412]/10 pb-4">
                 <h2 className="font-editorial text-3xl text-[#161412]">
@@ -1061,7 +1177,7 @@ export default function AdminPage() {
 
             return (
               <>
-                <div className="border border-[#161412]/12 bg-[#F3EFEA] p-7 sm:p-9 space-y-6">
+                <div className="border border-[#161412]/12 bg-[#FFFFFF] p-7 sm:p-9 space-y-6">
                   <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#161412]/10 pb-4">
                     <div>
                       <p className="text-[10px] uppercase tracking-[0.26em] text-[#7D633A]">
@@ -1080,7 +1196,7 @@ export default function AdminPage() {
                           onClick={() => setLandingShowcaseTab(t)}
                           className={`border px-3.5 py-1.5 text-[10px] uppercase tracking-[0.2em] transition-colors ${
                             landingShowcaseTab === t
-                              ? "border-[#161412] bg-[#161412] text-[#FAF8F5]"
+                              ? "border-[#161412] bg-[#161412] text-[#FFFFFF]"
                               : "border-[#161412]/20 text-[#4A443E] hover:border-[#161412]"
                           }`}
                         >
@@ -1103,7 +1219,7 @@ export default function AdminPage() {
                   </div>
                 </div>
 
-                <div className="border border-[#161412]/12 bg-[#F3EFEA] p-7 sm:p-9 space-y-6">
+                <div className="border border-[#161412]/12 bg-[#FFFFFF] p-7 sm:p-9 space-y-6">
                   <div className="border-b border-[#161412]/10 pb-4">
                     <p className="text-[10px] uppercase tracking-[0.26em] text-[#7D633A]">
                       Section 4 · Haute Couture Strip (6 Slices)
@@ -1137,9 +1253,211 @@ export default function AdminPage() {
             )}
             <button
               type="submit"
-              className="bg-[#161412] px-10 py-4 text-[11px] uppercase tracking-[0.24em] text-[#FAF8F5] hover:bg-[#7D633A]"
+              className="bg-[#161412] px-10 py-4 text-[11px] uppercase tracking-[0.24em] text-[#FFFFFF] hover:bg-[#7D633A]"
             >
               Publish Landing Changes
+            </button>
+          </div>
+        </form>
+      )}
+
+      {/* TAB 2A: BRIDAL SHOWCASE EDITOR */}
+      {activeTab === "bridal" && (
+        <form onSubmit={handleSaveBridal} className="mt-10 space-y-10">
+          <div className="grid grid-cols-1 gap-8 border border-[#161412]/12 bg-[#FFFFFF] p-7 sm:p-9 lg:grid-cols-12">
+            <div className="space-y-6 lg:col-span-7">
+              <div className="border-b border-[#161412]/10 pb-4">
+                <p className="text-[10px] uppercase tracking-[0.26em] text-[#7D633A]">
+                  /bridal
+                </p>
+                <h2 className="mt-1 font-editorial text-3xl text-[#161412]">
+                  Bridal Hero &amp; Appointment Band
+                </h2>
+              </div>
+
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <label className="block text-[10px] uppercase tracking-[0.22em] text-[#4A443E]">
+                    Hero Eyebrow
+                  </label>
+                  <input
+                    type="text"
+                    value={draftBridal.eyebrow}
+                    onChange={(e) =>
+                      setDraftBridal({ ...draftBridal, eyebrow: e.target.value })
+                    }
+                    className="mt-1.5 w-full border-b border-[#161412]/25 bg-transparent py-2 text-sm outline-none"
+                  />
+                </div>
+                <div>
+                  <label className="block text-[10px] uppercase tracking-[0.22em] text-[#4A443E]">
+                    Hero Title
+                  </label>
+                  <input
+                    type="text"
+                    value={draftBridal.title}
+                    onChange={(e) =>
+                      setDraftBridal({ ...draftBridal, title: e.target.value })
+                    }
+                    className="mt-1.5 w-full border-b border-[#161412]/25 bg-transparent py-2 text-sm outline-none"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-[10px] uppercase tracking-[0.22em] text-[#4A443E]">
+                  Hero Italic Subtitle
+                </label>
+                <textarea
+                  rows={2}
+                  value={draftBridal.subtitle}
+                  onChange={(e) =>
+                    setDraftBridal({ ...draftBridal, subtitle: e.target.value })
+                  }
+                  className="mt-1.5 w-full border border-[#161412]/20 bg-transparent p-3 text-xs italic outline-none"
+                />
+              </div>
+
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <label className="block text-[10px] uppercase tracking-[0.22em] text-[#4A443E]">
+                    Bottom Eyebrow
+                  </label>
+                  <input
+                    type="text"
+                    value={draftBridal.bottomEyebrow}
+                    onChange={(e) =>
+                      setDraftBridal({
+                        ...draftBridal,
+                        bottomEyebrow: e.target.value,
+                      })
+                    }
+                    className="mt-1.5 w-full border-b border-[#161412]/25 bg-transparent py-2 text-sm outline-none"
+                  />
+                </div>
+                <div>
+                  <label className="block text-[10px] uppercase tracking-[0.22em] text-[#4A443E]">
+                    Bottom Headline
+                  </label>
+                  <input
+                    type="text"
+                    value={draftBridal.bottomTitle}
+                    onChange={(e) =>
+                      setDraftBridal({
+                        ...draftBridal,
+                        bottomTitle: e.target.value,
+                      })
+                    }
+                    className="mt-1.5 w-full border-b border-[#161412]/25 bg-transparent py-2 text-sm outline-none"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-[10px] uppercase tracking-[0.22em] text-[#4A443E]">
+                  Bottom Copy
+                </label>
+                <textarea
+                  rows={2}
+                  value={draftBridal.bottomBody}
+                  onChange={(e) =>
+                    setDraftBridal({ ...draftBridal, bottomBody: e.target.value })
+                  }
+                  className="mt-1.5 w-full border border-[#161412]/20 bg-transparent p-3 text-xs outline-none"
+                />
+              </div>
+            </div>
+
+            <div className="space-y-4 lg:col-span-5">
+              <p className="text-[10px] uppercase tracking-[0.24em] text-[#7D633A]">
+                Bridal Hero Banner
+              </p>
+              <CdnImageUploader
+                label="Main Bridal Hero"
+                value={draftBridal.heroImage}
+                slugHint="bridal-hero"
+                onChange={(url) =>
+                  setDraftBridal({ ...draftBridal, heroImage: url })
+                }
+              />
+            </div>
+          </div>
+
+          <div className="border border-[#161412]/12 bg-[#FFFFFF] p-7 sm:p-9 space-y-6">
+            <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#161412]/10 pb-4">
+              <div>
+                <p className="text-[10px] uppercase tracking-[0.26em] text-[#7D633A]">
+                  Lookbook Strip Fallbacks (4 Photos per Cut)
+                </p>
+                <h3 className="mt-1 font-editorial text-2xl text-[#161412]">
+                  {bridalCutTab} Silhouette Lookbook
+                </h3>
+                <p className="mt-1 text-xs text-[#6E675F]">
+                  Published Bridal Couture catalog items matching each cut appear first; these 4 slots fill any remaining frames.
+                </p>
+              </div>
+
+              <div className="flex flex-wrap gap-2">
+                {(["Ballgown", "Trumpet", "A-Line", "Column"] as const).map(
+                  (cut) => (
+                    <button
+                      key={cut}
+                      type="button"
+                      onClick={() => setBridalCutTab(cut)}
+                      className={`border px-3.5 py-1.5 text-[10px] uppercase tracking-[0.2em] transition-colors ${
+                        bridalCutTab === cut
+                          ? "border-[#161412] bg-[#161412] text-[#FFFFFF]"
+                          : "border-[#161412]/20 text-[#4A443E] hover:border-[#161412]"
+                      }`}
+                    >
+                      {cut}
+                    </button>
+                  )
+                )}
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+              {[0, 1, 2, 3].map((idx) => (
+                <CdnImageUploader
+                  key={`${bridalCutTab}-${idx}`}
+                  label={`${bridalCutTab} · Look ${idx + 1}`}
+                  value={draftBridal.cutImages?.[bridalCutTab]?.[idx] || ""}
+                  slugHint={`bridal-${bridalCutTab.toLowerCase()}-${idx + 1}`}
+                  onChange={(url) => {
+                    const currentCutArr = [
+                      ...(draftBridal.cutImages?.[bridalCutTab] || [
+                        "/images/bridal-editorial.jpg",
+                        "/images/hero-couture.jpg",
+                        "/images/pageant-crown.jpg",
+                        "/images/bridal-editorial.jpg",
+                      ]),
+                    ];
+                    currentCutArr[idx] = url;
+                    setDraftBridal({
+                      ...draftBridal,
+                      cutImages: {
+                        ...draftBridal.cutImages,
+                        [bridalCutTab]: currentCutArr,
+                      },
+                    });
+                  }}
+                />
+              ))}
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            {bridalNotice ? (
+              <p className="text-xs text-[#7D633A]">{bridalNotice}</p>
+            ) : (
+              <span />
+            )}
+            <button
+              type="submit"
+              className="bg-[#161412] px-10 py-4 text-[11px] uppercase tracking-[0.24em] text-[#FFFFFF] hover:bg-[#7D633A]"
+            >
+              Publish Bridal Page Changes
             </button>
           </div>
         </form>
@@ -1149,7 +1467,7 @@ export default function AdminPage() {
       {activeTab === "house" && (
         <form onSubmit={handleSaveHouse} className="mt-10 space-y-10">
           {/* Section A: The Atelier & Heritage (/atelier) */}
-          <div className="border border-[#161412]/12 bg-[#F3EFEA] p-7 sm:p-9 space-y-6">
+          <div className="border border-[#161412]/12 bg-[#FFFFFF] p-7 sm:p-9 space-y-6">
             <div className="border-b border-[#161412]/10 pb-4">
               <p className="text-[10px] uppercase tracking-[0.26em] text-[#7D633A]">
                 /atelier
@@ -1220,7 +1538,7 @@ export default function AdminPage() {
 
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                   {draftAtelier.stats.map((st, idx) => (
-                    <div key={idx} className="space-y-2 border border-[#161412]/10 bg-[#FAF8F5] p-3">
+                    <div key={idx} className="space-y-2 border border-[#161412]/10 bg-[#FFFFFF] p-3">
                       <input
                         type="text"
                         value={st.value}
@@ -1285,7 +1603,7 @@ export default function AdminPage() {
           </div>
 
           {/* Section B: Crowned Couture (/crowned-couture) */}
-          <div className="border border-[#161412]/12 bg-[#F3EFEA] p-7 sm:p-9 space-y-6">
+          <div className="border border-[#161412]/12 bg-[#FFFFFF] p-7 sm:p-9 space-y-6">
             <div className="border-b border-[#161412]/10 pb-4">
               <p className="text-[10px] uppercase tracking-[0.26em] text-[#7D633A]">
                 /crowned-couture · Note: Archival Creations grid pulls from Catalog where Season ≠ 2026–2027
@@ -1392,7 +1710,7 @@ export default function AdminPage() {
                 {draftArchive.milestones.map((m, idx) => (
                   <div
                     key={idx}
-                    className="space-y-3 border border-[#161412]/12 bg-[#FAF8F5] p-4"
+                    className="space-y-3 border border-[#161412]/12 bg-[#FFFFFF] p-4"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-[10px] uppercase tracking-[0.22em] text-[#7D633A]">
@@ -1499,7 +1817,7 @@ export default function AdminPage() {
             )}
             <button
               type="submit"
-              className="bg-[#161412] px-10 py-4 text-[11px] uppercase tracking-[0.24em] text-[#FAF8F5] hover:bg-[#7D633A]"
+              className="bg-[#161412] px-10 py-4 text-[11px] uppercase tracking-[0.24em] text-[#FFFFFF] hover:bg-[#7D633A]"
             >
               Publish Atelier &amp; Archive Changes
             </button>
@@ -1535,7 +1853,7 @@ export default function AdminPage() {
               setFilmVideoUrl("");
               setFilmSynopsis("");
             }}
-            className="border border-[#161412]/12 bg-[#F3EFEA] p-7 sm:p-9 lg:col-span-5 space-y-5"
+            className="border border-[#161412]/12 bg-[#FFFFFF] p-7 sm:p-9 lg:col-span-5 space-y-5"
           >
             <div className="flex items-center justify-between">
               <h2 className="font-editorial text-2xl text-[#161412]">
@@ -1649,7 +1967,7 @@ export default function AdminPage() {
 
             <button
               type="submit"
-              className="w-full bg-[#161412] py-3.5 text-[11px] uppercase tracking-[0.24em] text-[#FAF8F5] hover:bg-[#7D633A]"
+              className="w-full bg-[#161412] py-3.5 text-[11px] uppercase tracking-[0.24em] text-[#FFFFFF] hover:bg-[#7D633A]"
             >
               {editingFilmId ? "Update Film Post" : "Publish Film Post"}
             </button>
@@ -1669,7 +1987,7 @@ export default function AdminPage() {
                     <img
                       src={film.posterImage}
                       alt={film.title}
-                      className="h-14 w-20 shrink-0 object-cover bg-[#F3EFEA]"
+                      className="h-14 w-20 shrink-0 object-cover bg-[#FFFFFF]"
                     />
                     <div className="min-w-0">
                       <p className="text-[10px] uppercase tracking-[0.2em] text-[#7D633A]">
@@ -1719,7 +2037,7 @@ export default function AdminPage() {
 
       {/* TAB 4: USERS & ROLES */}
       {activeTab === "roles" && (
-        <div className="mt-10 border border-[#161412]/12 bg-[#FAF8F5] p-8">
+        <div className="mt-10 border border-[#161412]/12 bg-[#FFFFFF] p-8">
           <div className="flex items-center justify-between border-b border-[#161412]/10 pb-4">
             <h2 className="font-editorial text-3xl text-[#161412]">
               Client &amp; Administrator Roles
@@ -1734,7 +2052,7 @@ export default function AdminPage() {
           </div>
 
           {usersNotice && (
-            <p className="mt-4 border border-[#A6895B]/30 bg-[#F3EFEA] p-3 text-xs text-[#6E675F]">
+            <p className="mt-4 border border-[#A6895B]/30 bg-[#FFFFFF] p-3 text-xs text-[#6E675F]">
               {usersNotice}
             </p>
           )}
@@ -1794,7 +2112,7 @@ export default function AdminPage() {
                     onClick={() => setInquiryFilter(st)}
                     className={`border px-3.5 py-1.5 text-[10px] uppercase tracking-[0.2em] transition-colors ${
                       inquiryFilter === st
-                        ? "border-[#161412] bg-[#161412] text-[#FAF8F5]"
+                        ? "border-[#161412] bg-[#161412] text-[#FFFFFF]"
                         : "border-[#161412]/20 text-[#4A443E] hover:border-[#161412]"
                     }`}
                   >
@@ -1814,7 +2132,7 @@ export default function AdminPage() {
           </div>
 
           {inquiriesNotice && (
-            <p className="border border-[#7D633A]/30 bg-[#F3EFEA] px-4 py-3 text-xs text-[#4A443E]">
+            <p className="border border-[#7D633A]/30 bg-[#FFFFFF] px-4 py-3 text-xs text-[#4A443E]">
               {inquiriesNotice}
             </p>
           )}
@@ -1822,7 +2140,7 @@ export default function AdminPage() {
           {inquiriesList.filter(
             (inq) => inquiryFilter === "all" || inq.status === inquiryFilter
           ).length === 0 ? (
-            <div className="border border-[#161412]/10 bg-[#F3EFEA] px-6 py-14 text-center">
+            <div className="border border-[#161412]/10 bg-[#FFFFFF] px-6 py-14 text-center">
               <p className="font-editorial text-2xl italic text-[#161412]">
                 No client inquiries in this view.
               </p>
@@ -1839,12 +2157,12 @@ export default function AdminPage() {
                 .map((inq) => (
                   <div
                     key={inq.id}
-                    className="border border-[#161412]/12 bg-[#FAF8F5] p-6"
+                    className="border border-[#161412]/12 bg-[#FFFFFF] p-6"
                   >
                     <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#161412]/10 pb-4">
                       <div>
                         <div className="flex flex-wrap items-center gap-2.5">
-                          <span className="border border-[#7D633A]/40 bg-[#F3EFEA] px-2.5 py-0.5 text-[9px] uppercase tracking-[0.22em] text-[#7D633A]">
+                          <span className="border border-[#7D633A]/40 bg-[#FFFFFF] px-2.5 py-0.5 text-[9px] uppercase tracking-[0.22em] text-[#7D633A]">
                             {inq.kind === "acquisition"
                               ? "Acquisition Inquiry"
                               : "Atelier Appointment"}
@@ -1899,7 +2217,7 @@ export default function AdminPage() {
                               // ignore
                             }
                           }}
-                          className="border border-[#161412]/25 bg-[#F3EFEA] px-3 py-1.5 text-[10px] uppercase tracking-[0.18em] text-[#161412] outline-none"
+                          className="border border-[#161412]/25 bg-[#FFFFFF] px-3 py-1.5 text-[10px] uppercase tracking-[0.18em] text-[#161412] outline-none"
                         >
                           <option value="new">New</option>
                           <option value="contacted">Contacted</option>
@@ -1988,7 +2306,7 @@ export default function AdminPage() {
                           {inq.items.map((item, idx) => (
                             <li
                               key={`${item.id}-${idx}`}
-                              className="border border-[#161412]/15 bg-[#F3EFEA] px-3 py-1 text-[11px] text-[#161412]"
+                              className="border border-[#161412]/15 bg-[#FFFFFF] px-3 py-1 text-[11px] text-[#161412]"
                             >
                               {item.title}
                               {item.size ? ` · Size ${item.size}` : ""}
@@ -2018,7 +2336,7 @@ export default function AdminPage() {
         <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-12">
           <form
             onSubmit={handleSendNewsletter}
-            className="border border-[#161412]/12 bg-[#F3EFEA] p-8 space-y-5 lg:col-span-7"
+            className="border border-[#161412]/12 bg-[#FFFFFF] p-8 space-y-5 lg:col-span-7"
           >
             <h2 className="font-editorial text-3xl text-[#161412]">
               Compose Inner Circle Dispatch
@@ -2065,7 +2383,7 @@ export default function AdminPage() {
             <button
               type="submit"
               disabled={nlSending}
-              className="bg-[#161412] px-8 py-4 text-[11px] uppercase tracking-[0.24em] text-[#FAF8F5] hover:bg-[#A6895B] disabled:opacity-50"
+              className="bg-[#161412] px-8 py-4 text-[11px] uppercase tracking-[0.24em] text-[#FFFFFF] hover:bg-[#A6895B] disabled:opacity-50"
             >
               {nlSending
                 ? "Dispatching..."
@@ -2073,7 +2391,7 @@ export default function AdminPage() {
             </button>
           </form>
 
-          <div className="border border-[#161412]/12 bg-[#FAF8F5] p-8 lg:col-span-5">
+          <div className="border border-[#161412]/12 bg-[#FFFFFF] p-8 lg:col-span-5">
             <p className="text-[10px] uppercase tracking-[0.26em] text-[#A6895B]">
               Audience
             </p>
@@ -2098,7 +2416,7 @@ export default function AdminPage() {
           onClick={() => setConfirmDialog(null)}
         >
           <div
-            className="w-full max-w-md border border-[#161412]/20 bg-[#FAF8F5] p-7 shadow-2xl sm:p-9"
+            className="w-full max-w-md border border-[#161412]/20 bg-[#FFFFFF] p-7 shadow-2xl sm:p-9"
             onClick={(e) => e.stopPropagation()}
           >
             <p className="text-[10px] font-medium uppercase tracking-[0.28em] text-[#7D633A]">
@@ -2122,7 +2440,7 @@ export default function AdminPage() {
               <button
                 type="button"
                 onClick={confirmDialog.onConfirm}
-                className={`px-6 py-3 text-[10px] uppercase tracking-[0.22em] text-[#FAF8F5] transition-colors ${
+                className={`px-6 py-3 text-[10px] uppercase tracking-[0.22em] text-[#FFFFFF] transition-colors ${
                   confirmDialog.destructive
                     ? "bg-[#9E3B33] hover:bg-[#7D2B24]"
                     : "bg-[#161412] hover:bg-[#7D633A]"

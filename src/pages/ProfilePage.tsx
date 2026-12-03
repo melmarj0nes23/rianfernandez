@@ -110,14 +110,14 @@ export default function ProfilePage() {
           {isAdmin ? (
             <Link
               to="/admin/catalog"
-              className="border border-[#7D633A] bg-[#F3EFEA] px-6 py-3 text-[11px] uppercase tracking-[0.22em] text-[#161412] transition-colors hover:bg-[#7D633A] hover:text-[#FAF8F5]"
+              className="border border-[#7D633A] bg-[#FFFFFF] px-6 py-3 text-[11px] uppercase tracking-[0.22em] text-[#161412] transition-colors hover:bg-[#7D633A] hover:text-[#FFFFFF]"
             >
               Admin Atelier →
             </Link>
           ) : (
             <Link
               to="/book-an-appointment"
-              className="bg-[#161412] px-6 py-3 text-[10px] uppercase tracking-[0.24em] text-[#FAF8F5] transition-colors hover:bg-[#A6895B]"
+              className="bg-[#161412] px-6 py-3 text-[10px] uppercase tracking-[0.24em] text-[#FFFFFF] transition-colors hover:bg-[#A6895B]"
             >
               Book Private Atelier
             </Link>
@@ -135,7 +135,7 @@ export default function ProfilePage() {
       {/* Main Grid: Left = Client Details & Measurements, Right = Fitting Selection & Atelier Bag */}
       <div className="mt-12 grid grid-cols-1 gap-12 lg:grid-cols-12">
         {/* Client Details & Bespoke Measurements */}
-        <section className="border border-[#161412]/12 bg-[#F3EFEA] p-5 sm:p-10 lg:col-span-6">
+        <section className="border border-[#161412]/12 bg-[#FFFFFF] p-5 sm:p-10 lg:col-span-6">
           <p className="text-[10px] uppercase tracking-[0.28em] text-[#A6895B]">
             Client Profile
           </p>
@@ -255,7 +255,7 @@ export default function ProfilePage() {
             <button
               type="submit"
               disabled={saving}
-              className="w-full bg-[#161412] py-4 text-[11px] uppercase tracking-[0.24em] text-[#FAF8F5] transition-colors hover:bg-[#A6895B] disabled:opacity-50"
+              className="w-full bg-[#161412] py-4 text-[11px] uppercase tracking-[0.24em] text-[#FFFFFF] transition-colors hover:bg-[#A6895B] disabled:opacity-50"
             >
               {saving ? "Saving Dossier..." : "Save Client Dossier"}
             </button>
@@ -263,9 +263,9 @@ export default function ProfilePage() {
         </section>
 
         {/* Right Column: Fitting Selection & Atelier Bag */}
-        <div className="space-y-10 lg:col-span-6">
+        <div className="flex flex-col gap-10 lg:col-span-6">
           {/* Fitting Selection */}
-          <section className="border border-[#161412]/12 bg-[#FAF8F5] p-7 sm:p-9">
+          <section className="flex flex-1 flex-col border border-[#161412]/12 bg-[#FFFFFF] p-7 sm:p-9">
             <div className="flex items-baseline justify-between border-b border-[#161412]/10 pb-4">
               <div>
                 <p className="text-[10px] uppercase tracking-[0.26em] text-[#A6895B]">
@@ -284,7 +284,7 @@ export default function ProfilePage() {
             </div>
 
             {fittingItems.length === 0 ? (
-              <div className="py-8 text-center">
+              <div className="flex flex-1 flex-col items-center justify-center py-8 text-center">
                 <p className="font-editorial text-xl italic text-[#6E675F]">
                   No silhouettes curated yet.
                 </p>
@@ -306,7 +306,7 @@ export default function ProfilePage() {
                       src={item.image}
                       alt={item.title}
                       onClick={() => setActiveCreation(item)}
-                      className="h-20 w-16 cursor-pointer object-cover bg-[#F3EFEA]"
+                      className="h-20 w-16 cursor-pointer object-cover bg-[#FFFFFF]"
                     />
                     <div className="flex-1">
                       <p className="text-[9px] uppercase tracking-[0.22em] text-[#A6895B]">
@@ -333,7 +333,7 @@ export default function ProfilePage() {
           </section>
 
           {/* Atelier Bag Summary */}
-          <section className="border border-[#161412]/12 bg-[#FAF8F5] p-7 sm:p-9">
+          <section className="flex flex-1 flex-col border border-[#161412]/12 bg-[#FFFFFF] p-7 sm:p-9">
             <div className="flex items-baseline justify-between border-b border-[#161412]/10 pb-4">
               <div>
                 <p className="text-[10px] uppercase tracking-[0.26em] text-[#A6895B]">
@@ -353,7 +353,7 @@ export default function ProfilePage() {
             </div>
 
             {bagItems.length === 0 ? (
-              <div className="py-8 text-center">
+              <div className="flex flex-1 flex-col items-center justify-center py-8 text-center">
                 <p className="font-editorial text-xl italic text-[#6E675F]">
                   Your Atelier Bag is empty.
                 </p>

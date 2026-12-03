@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --alabaster: #faf8f5;
-  --ivory: #f3efea;
+  --alabaster: #FFFFFF;
+  --ivory: #F6F5F3;
   --champagne-tint: #ede6dc;
   --obsidian: #161412;
   --taupe: #4a443e;

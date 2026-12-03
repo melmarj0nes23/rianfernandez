@@ -59,7 +59,7 @@ export default function ArchivePage() {
                     <img
                       src={m.image}
                       alt={m.title}
-                      className="h-24 w-18 shrink-0 object-cover object-top bg-[#F3EFEA]"
+                      className="h-24 w-18 shrink-0 object-cover object-top bg-[#F6F5F3]"
                     />
                   )}
                 </div>
@@ -91,7 +91,7 @@ export default function ArchivePage() {
               onClick={() => navigate(`/crowned-couture/${getCreationSlug(item)}`)}
               className="group cursor-pointer"
             >
-              <div className="aspect-[3/4] overflow-hidden bg-[#F3EFEA]">
+              <div className="aspect-[3/4] overflow-hidden bg-[#F6F5F3]">
                 <img
                   src={item.image}
                   alt={item.title}

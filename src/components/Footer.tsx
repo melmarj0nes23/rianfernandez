@@ -17,7 +17,7 @@ export default function Footer() {
   };
 
   return (
-    <footer className="border-t border-[#161412]/10 bg-[#FAF8F5] py-16">
+    <footer className="border-t border-[#161412]/10 bg-[#FFFFFF] py-16">
       <div className="mx-auto w-full max-w-7xl px-6 sm:px-10 lg:px-20">
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4 lg:gap-10">
           {/* Column 1: The House (side-by-side with Collections on mobile) */}
@@ -140,7 +140,7 @@ export default function Footer() {
                 />
                 <button
                   type="submit"
-                  className="shrink-0 bg-[#161412] px-3 py-1.5 text-[10px] uppercase tracking-[0.2em] text-[#FAF8F5] transition-colors hover:bg-[#7D633A]"
+                  className="shrink-0 bg-[#161412] px-3 py-1.5 text-[10px] uppercase tracking-[0.2em] text-[#FFFFFF] transition-colors hover:bg-[#7D633A]"
                 >
                   Join
                 </button>

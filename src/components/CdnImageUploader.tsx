@@ -51,12 +51,12 @@ export default function CdnImageUploader({
   };
 
   return (
-    <div className="border border-[#161412]/12 bg-[#FAF8F5] p-3.5">
+    <div className="border border-[#161412]/12 bg-[#FFFFFF] p-3.5">
       <div className="flex items-start gap-3.5">
         <img
           src={value || "/images/hero-couture.jpg"}
           alt={label}
-          className="h-20 w-14 shrink-0 object-cover bg-[#F3EFEA] border border-[#161412]/10"
+          className="h-20 w-14 shrink-0 object-cover bg-[#F6F5F3] border border-[#161412]/10"
         />
 
         <div className="min-w-0 flex-1 space-y-2">
@@ -68,7 +68,7 @@ export default function CdnImageUploader({
               type="button"
               disabled={uploading}
               onClick={() => fileRef.current?.click()}
-              className="shrink-0 border border-[#161412]/25 px-2.5 py-1 text-[9px] uppercase tracking-[0.2em] text-[#161412] transition-colors hover:border-[#A6895B] hover:bg-[#F3EFEA] disabled:opacity-50"
+              className="shrink-0 border border-[#161412]/25 px-2.5 py-1 text-[9px] uppercase tracking-[0.2em] text-[#161412] transition-colors hover:border-[#A6895B] hover:bg-[#F6F5F3] disabled:opacity-50"
             >
               {uploading ? "Uploading..." : "Upload Photo"}
             </button>

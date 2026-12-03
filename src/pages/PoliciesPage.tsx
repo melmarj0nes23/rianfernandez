@@ -81,7 +81,7 @@ export default function PoliciesPage() {
       <div className="mt-6 border-t border-[#161412]/10 pt-10">
         <Link
           to="/book-an-appointment"
-          className="inline-block bg-[#161412] px-8 py-4 text-xs uppercase tracking-[0.24em] text-[#FAF8F5] hover:bg-[#7D633A]"
+          className="inline-block bg-[#161412] px-8 py-4 text-xs uppercase tracking-[0.24em] text-[#FFFFFF] hover:bg-[#7D633A]"
         >
           Contact Client Concierge
         </Link>

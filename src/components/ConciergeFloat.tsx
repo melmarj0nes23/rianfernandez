@@ -2,24 +2,28 @@ import React, { useState, useEffect } from "react";
 import { useLocation } from "react-router-dom";
 
 export default function ConciergeFloat() {
-  const { pathname } = useLocation();
+  const { pathname, search } = useLocation();
+  const hasHeroOnRoute =
+    pathname === "/" || (pathname === "/bridal" && !search);
   const [open, setOpen] = useState(false);
   const [hiddenOnMobileScroll, setHiddenOnMobileScroll] = useState(false);
-  const [inHeroSection, setInHeroSection] = useState(pathname === "/");
+  const [inHeroSection, setInHeroSection] = useState(hasHeroOnRoute);
 
   useEffect(() => {
     setOpen(false);
-  }, [pathname]);
+  }, [pathname, search]);
 
   useEffect(() => {
-    if (pathname !== "/") {
+    if (!hasHeroOnRoute) {
       setInHeroSection(false);
       return;
     }
 
     setInHeroSection(window.scrollY < window.innerHeight * 0.75);
 
-    const heroEl = document.getElementById("landing-hero");
+    const heroEl =
+      document.getElementById("landing-hero") ||
+      document.getElementById("bridal-hero");
     if (!heroEl) return;
 
     const observer = new IntersectionObserver(
@@ -33,7 +37,7 @@ export default function ConciergeFloat() {
 
     observer.observe(heroEl);
     return () => observer.disconnect();
-  }, [pathname]);
+  }, [hasHeroOnRoute]);
 
   useEffect(() => {
     if (!open) return;
@@ -76,7 +80,7 @@ export default function ConciergeFloat() {
       }`}
     >
       {open && (
-        <div className="w-72 border border-[#161412]/20 bg-[#FAF8F5] p-5 shadow-2xl">
+        <div className="w-72 border border-[#161412]/20 bg-[#FFFFFF] p-5 shadow-2xl">
           <div className="flex items-center justify-between border-b border-[#161412]/10 pb-3">
             <div>
               <p className="text-[10px] font-medium uppercase tracking-[0.26em] text-[#7D633A]">
@@ -131,7 +135,7 @@ export default function ConciergeFloat() {
         onClick={() => setOpen(!open)}
         aria-expanded={open}
         aria-label="Open Atelier Concierge"
-        className="flex items-center gap-2.5 border border-[#161412]/20 bg-[#FAF8F5]/95 px-4 py-2.5 text-[10px] font-medium uppercase tracking-[0.22em] text-[#161412] shadow-md backdrop-blur-md transition-all hover:border-[#7D633A] hover:bg-[#161412] hover:text-[#FAF8F5]"
+        className="flex items-center gap-2.5 border border-[#161412]/20 bg-[#FFFFFF]/95 px-4 py-2.5 text-[10px] font-medium uppercase tracking-[0.22em] text-[#161412] shadow-md backdrop-blur-md transition-all hover:border-[#7D633A] hover:bg-[#161412] hover:text-[#FFFFFF]"
       >
         <span className="h-2 w-2 rounded-full bg-[#7D633A]" />
         <span>Atelier Concierge</span>
