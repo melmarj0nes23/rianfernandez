@@ -4,6 +4,7 @@ import { useLocation } from "react-router-dom";
 export default function ConciergeFloat() {
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
+  const [hiddenOnMobileScroll, setHiddenOnMobileScroll] = useState(false);
 
   useEffect(() => {
     setOpen(false);
@@ -18,10 +19,34 @@ export default function ConciergeFloat() {
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
+  useEffect(() => {
+    let timer: number | undefined;
+    const onScroll = () => {
+      if (window.innerWidth >= 768 || open) return;
+      setHiddenOnMobileScroll(true);
+      if (timer) window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        setHiddenOnMobileScroll(false);
+      }, 2000);
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (timer) window.clearTimeout(timer);
+    };
+  }, [open]);
+
   if (pathname.startsWith("/admin")) return null;
 
   return (
-    <div className="fixed bottom-5 right-5 z-30 flex flex-col items-end gap-2.5">
+    <div
+      className={`fixed bottom-5 right-5 z-30 flex flex-col items-end gap-2.5 transition-all duration-300 ${
+        hiddenOnMobileScroll && !open
+          ? "pointer-events-none translate-y-3 opacity-0 md:pointer-events-auto md:translate-y-0 md:opacity-100"
+          : "translate-y-0 opacity-100"
+      }`}
+    >
       {open && (
         <div className="w-72 border border-[#161412]/20 bg-[#FAF8F5] p-5 shadow-2xl">
           <div className="flex items-center justify-between border-b border-[#161412]/10 pb-3">
