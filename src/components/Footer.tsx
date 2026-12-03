@@ -20,8 +20,8 @@ export default function Footer() {
     <footer className="border-t border-[#161412]/10 bg-[#FFFFFF] py-16">
       <div className="mx-auto w-full max-w-7xl px-6 sm:px-10 lg:px-20">
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4 lg:gap-10">
-          {/* Column 1: The House (side-by-side with Collections on mobile) */}
-          <div>
+          {/* Column 1: The House (side-by-side with Collections on mobile, centered on mobile only) */}
+          <div className="text-center lg:text-left">
             <h4 className="text-[11px] font-medium uppercase tracking-[0.24em] text-[#161412]">
               The House
             </h4>
@@ -57,8 +57,8 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Column 2: Collections (side-by-side with The House on mobile, right-aligned on mobile only) */}
-          <div className="text-right lg:text-left">
+          {/* Column 2: Collections (side-by-side with The House on mobile, centered on mobile only) */}
+          <div className="text-center lg:text-left">
             <h4 className="text-[11px] font-medium uppercase tracking-[0.24em] text-[#161412]">
               Collections
             </h4>
