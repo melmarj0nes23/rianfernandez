@@ -107,6 +107,9 @@ export default function AdminPage() {
   // Landing Config Draft
   const [draftLanding, setDraftLanding] = useState(landingConfig);
   const [landingNotice, setLandingNotice] = useState("");
+  const [landingShowcaseTab, setLandingShowcaseTab] = useState<
+    "rtw" | "archive" | "bridal" | "films"
+  >("rtw");
 
   // Films Form State
   const [editingFilmId, setEditingFilmId] = useState<string | null>(null);
@@ -871,11 +874,15 @@ export default function AdminPage() {
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
                   <label className="block text-[10px] uppercase tracking-[0.22em] text-[#4A443E]">
-                    Atelier Eyebrow
+                    Atelier Invitation Headline
                   </label>
                   <input
                     type="text"
-                    value={draftLanding.consultationsTitle}
+                    value={
+                      draftLanding.consultationsTitle === "Alcala · Makati · Worldwide"
+                        ? "By Private Appointment,"
+                        : draftLanding.consultationsTitle
+                    }
                     onChange={(e) =>
                       setDraftLanding({
                         ...draftLanding,
@@ -887,18 +894,22 @@ export default function AdminPage() {
                 </div>
                 <div>
                   <label className="block text-[10px] uppercase tracking-[0.22em] text-[#4A443E]">
-                    Atelier Heading
+                    Atelier Invitation Italic Line
                   </label>
                   <input
                     type="text"
-                    value={draftLanding.consultationsHighlight}
+                    value={
+                      draftLanding.consultationsHighlight === "Enter the Private Atelier"
+                        ? "Step Inside the Atelier."
+                        : draftLanding.consultationsHighlight
+                    }
                     onChange={(e) =>
                       setDraftLanding({
                         ...draftLanding,
                         consultationsHighlight: e.target.value,
                       })
                     }
-                    className="mt-1.5 w-full border-b border-[#161412]/25 bg-transparent py-2 text-sm outline-none"
+                    className="mt-1.5 w-full border-b border-[#161412]/25 bg-transparent py-2 text-sm italic outline-none"
                   />
                 </div>
               </div>
@@ -936,60 +947,165 @@ export default function AdminPage() {
             </div>
           </div>
 
-          {/* Section Cover Images */}
-          <div className="border border-[#161412]/12 bg-[#F3EFEA] p-7 sm:p-9 space-y-6">
-            <div className="border-b border-[#161412]/10 pb-4">
-              <p className="text-[10px] uppercase tracking-[0.26em] text-[#7D633A]">
-                Editorial Section Covers
-              </p>
-              <h3 className="mt-1 font-editorial text-2xl text-[#161412]">
-                Pillar &amp; Feature Photography
-              </h3>
-            </div>
+          {/* Tabbed Showcase Cards (4 Photos per Tab) */}
+          {(() => {
+            const tabLabels = {
+              rtw: {
+                name: "Ready-to-Wear",
+                cards: ["Evening Columns", "Atelier Tailoring", "Civil & Reception", "Made-to-Measure"],
+                defaults: [
+                  draftLanding.rtwCoverImage || "/images/hero-couture.jpg",
+                  "/images/pageant-crown.jpg",
+                  "/images/bridal-editorial.jpg",
+                  "/images/hero-couture.jpg",
+                ],
+              },
+              archive: {
+                name: "The Crown Archive",
+                cards: ["Miss Universe 2022", "Thep Kinnaree 2024", "75th Diamond Edition", "New York & Dubai"],
+                defaults: [
+                  draftLanding.crownCoverImage || "/images/pageant-crown.jpg",
+                  "/images/hero-couture.jpg",
+                  "/images/bridal-editorial.jpg",
+                  "/images/hero-couture.jpg",
+                ],
+              },
+              bridal: {
+                name: "Bridal Couture",
+                cards: ["Ballgown", "Trumpet", "A-Line", "Column"],
+                defaults: [
+                  draftLanding.bridalCoverImage || "/images/bridal-editorial.jpg",
+                  "/images/hero-couture.jpg",
+                  "/images/bridal-editorial.jpg",
+                  "/images/hero-couture.jpg",
+                ],
+              },
+              films: {
+                name: "Atelier Films",
+                cards: ["L’Aurore Sculptée", "Seraphina Bridal", "The Crown Archive", "The House · Est. 2012"],
+                defaults: [
+                  draftLanding.filmsCoverImage || "/images/hero-couture.jpg",
+                  "/images/bridal-editorial.jpg",
+                  "/images/pageant-crown.jpg",
+                  "/images/hero-couture.jpg",
+                ],
+              },
+            } as const;
 
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-              <CdnImageUploader
-                label="Haute Couture Pillar"
-                value={draftLanding.coutureCoverImage}
-                slugHint="landing-couture"
-                onChange={(url) =>
-                  setDraftLanding({ ...draftLanding, coutureCoverImage: url })
-                }
-              />
-              <CdnImageUploader
-                label="Bridal Couture Pillar"
-                value={draftLanding.bridalCoverImage}
-                slugHint="landing-bridal"
-                onChange={(url) =>
-                  setDraftLanding({ ...draftLanding, bridalCoverImage: url })
-                }
-              />
-              <CdnImageUploader
-                label="The Crown & Global Stage"
-                value={draftLanding.crownCoverImage}
-                slugHint="landing-crown"
-                onChange={(url) =>
-                  setDraftLanding({ ...draftLanding, crownCoverImage: url })
-                }
-              />
-              <CdnImageUploader
-                label="Ready-to-Wear Capsule"
-                value={draftLanding.rtwCoverImage}
-                slugHint="landing-rtw"
-                onChange={(url) =>
-                  setDraftLanding({ ...draftLanding, rtwCoverImage: url })
-                }
-              />
-              <CdnImageUploader
-                label="Atelier Films Cover"
-                value={draftLanding.filmsCoverImage}
-                slugHint="landing-films"
-                onChange={(url) =>
-                  setDraftLanding({ ...draftLanding, filmsCoverImage: url })
-                }
-              />
-            </div>
-          </div>
+            const activeMeta = tabLabels[landingShowcaseTab];
+            const currentTabImages =
+              draftLanding.showcaseImages?.[landingShowcaseTab] || [
+                ...activeMeta.defaults,
+              ];
+
+            const updateShowcaseImage = (idx: number, url: string) => {
+              const nextArr = [...currentTabImages];
+              nextArr[idx] = url;
+              setDraftLanding({
+                ...draftLanding,
+                ...(idx === 0 && landingShowcaseTab === "rtw" ? { rtwCoverImage: url } : {}),
+                ...(idx === 0 && landingShowcaseTab === "archive" ? { crownCoverImage: url } : {}),
+                ...(idx === 0 && landingShowcaseTab === "bridal" ? { bridalCoverImage: url } : {}),
+                ...(idx === 0 && landingShowcaseTab === "films" ? { filmsCoverImage: url } : {}),
+                showcaseImages: {
+                  rtw: draftLanding.showcaseImages?.rtw || [...tabLabels.rtw.defaults],
+                  archive: draftLanding.showcaseImages?.archive || [...tabLabels.archive.defaults],
+                  bridal: draftLanding.showcaseImages?.bridal || [...tabLabels.bridal.defaults],
+                  films: draftLanding.showcaseImages?.films || [...tabLabels.films.defaults],
+                  [landingShowcaseTab]: nextArr,
+                },
+              });
+            };
+
+            const stripDefaults = [
+              draftLanding.coutureCoverImage || "/images/hero-couture.jpg",
+              "/images/bridal-editorial.jpg",
+              "/images/pageant-crown.jpg",
+              "/images/hero-couture.jpg",
+              "/images/bridal-editorial.jpg",
+              "/images/pageant-crown.jpg",
+            ];
+            const stripImages = draftLanding.coutureStripImages || stripDefaults;
+
+            const updateStripImage = (idx: number, url: string) => {
+              const nextStrip = [...stripImages];
+              nextStrip[idx] = url;
+              setDraftLanding({
+                ...draftLanding,
+                ...(idx === 0 ? { coutureCoverImage: url } : {}),
+                coutureStripImages: nextStrip,
+              });
+            };
+
+            return (
+              <>
+                <div className="border border-[#161412]/12 bg-[#F3EFEA] p-7 sm:p-9 space-y-6">
+                  <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#161412]/10 pb-4">
+                    <div>
+                      <p className="text-[10px] uppercase tracking-[0.26em] text-[#7D633A]">
+                        Section 2 · Tabbed Showcase (4 Cards per Tab)
+                      </p>
+                      <h3 className="mt-1 font-editorial text-2xl text-[#161412]">
+                        Showcase Card Photography
+                      </h3>
+                    </div>
+
+                    <div className="flex flex-wrap gap-2">
+                      {(["rtw", "archive", "bridal", "films"] as const).map((t) => (
+                        <button
+                          key={t}
+                          type="button"
+                          onClick={() => setLandingShowcaseTab(t)}
+                          className={`border px-3.5 py-1.5 text-[10px] uppercase tracking-[0.2em] transition-colors ${
+                            landingShowcaseTab === t
+                              ? "border-[#161412] bg-[#161412] text-[#FAF8F5]"
+                              : "border-[#161412]/20 text-[#4A443E] hover:border-[#161412]"
+                          }`}
+                        >
+                          {tabLabels[t].name}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                    {activeMeta.cards.map((cardLabel, idx) => (
+                      <CdnImageUploader
+                        key={`${landingShowcaseTab}-${idx}`}
+                        label={`${activeMeta.name} · Card ${idx + 1}: ${cardLabel}`}
+                        value={currentTabImages[idx] || activeMeta.defaults[idx]}
+                        slugHint={`landing-${landingShowcaseTab}-${idx + 1}`}
+                        onChange={(url) => updateShowcaseImage(idx, url)}
+                      />
+                    ))}
+                  </div>
+                </div>
+
+                <div className="border border-[#161412]/12 bg-[#F3EFEA] p-7 sm:p-9 space-y-6">
+                  <div className="border-b border-[#161412]/10 pb-4">
+                    <p className="text-[10px] uppercase tracking-[0.26em] text-[#7D633A]">
+                      Section 4 · Haute Couture Strip (6 Slices)
+                    </p>
+                    <h3 className="mt-1 font-editorial text-2xl text-[#161412]">
+                      Haute Couture Portrait Strip
+                    </h3>
+                  </div>
+
+                  <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+                    {["I", "II", "III", "IV", "V", "VI"].map((roman, idx) => (
+                      <CdnImageUploader
+                        key={roman}
+                        label={`Couture Slice ${roman}`}
+                        value={stripImages[idx] || stripDefaults[idx]}
+                        slugHint={`landing-couture-slice-${idx + 1}`}
+                        onChange={(url) => updateStripImage(idx, url)}
+                      />
+                    ))}
+                  </div>
+                </div>
+              </>
+            );
+          })()}
 
           <div className="flex flex-wrap items-center justify-between gap-4">
             {landingNotice ? (

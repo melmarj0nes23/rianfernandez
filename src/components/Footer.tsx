@@ -18,7 +18,7 @@ export default function Footer() {
 
   return (
     <footer className="border-t border-[#161412]/10 bg-[#FAF8F5] py-16">
-      <div className="w-full px-6 sm:px-10 lg:px-14">
+      <div className="mx-auto w-full max-w-7xl px-6 sm:px-10 lg:px-20">
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4 lg:gap-10">
           {/* Column 1: The House (side-by-side with Collections on mobile) */}
           <div>
@@ -143,7 +143,9 @@ export default function Footer() {
             )}
           </div>
         </div>
+      </div>
 
+      <div className="w-full px-6 sm:px-10 lg:px-14">
         <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-[#161412]/12 pt-8 text-center text-[11px] uppercase tracking-[0.2em] text-[#4A443E] sm:flex-row sm:text-left">
           <div className="flex items-center gap-3">
             <img

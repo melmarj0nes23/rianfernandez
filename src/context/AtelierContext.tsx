@@ -17,6 +17,8 @@ export interface LandingConfig {
   consultationsTitle: string;
   consultationsHighlight: string;
   consultationsBody: string;
+  showcaseImages?: Record<"rtw" | "archive" | "bridal" | "films", string[]>;
+  coutureStripImages?: string[];
 }
 
 export const DEFAULT_LANDING_CONFIG: LandingConfig = {
@@ -30,10 +32,44 @@ export const DEFAULT_LANDING_CONFIG: LandingConfig = {
   crownCoverImage: "/images/pageant-crown.jpg",
   rtwCoverImage: "/images/hero-couture.jpg",
   filmsCoverImage: "/images/bridal-editorial.jpg",
-  consultationsTitle: "Alcala · Makati · Worldwide",
-  consultationsHighlight: "Enter the Private Atelier",
+  consultationsTitle: "By Private Appointment,",
+  consultationsHighlight: "Step Inside the Atelier.",
   consultationsBody:
-    "Every creation begins with a bespoke vision—tailored through private consultations in Makati, Alcala Pangasinan, or virtually.",
+    "Every Rian Fernandez creation begins with an unhurried conversation—exploring silhouette, heirloom embroidery, and silk swatches in Makati, Alcala Pangasinan, or privately from anywhere in the world.",
+  showcaseImages: {
+    rtw: [
+      "/images/hero-couture.jpg",
+      "/images/pageant-crown.jpg",
+      "/images/bridal-editorial.jpg",
+      "/images/hero-couture.jpg",
+    ],
+    archive: [
+      "/images/pageant-crown.jpg",
+      "/images/hero-couture.jpg",
+      "/images/bridal-editorial.jpg",
+      "/images/hero-couture.jpg",
+    ],
+    bridal: [
+      "/images/bridal-editorial.jpg",
+      "/images/hero-couture.jpg",
+      "/images/bridal-editorial.jpg",
+      "/images/hero-couture.jpg",
+    ],
+    films: [
+      "/images/hero-couture.jpg",
+      "/images/bridal-editorial.jpg",
+      "/images/pageant-crown.jpg",
+      "/images/hero-couture.jpg",
+    ],
+  },
+  coutureStripImages: [
+    "/images/hero-couture.jpg",
+    "/images/bridal-editorial.jpg",
+    "/images/pageant-crown.jpg",
+    "/images/hero-couture.jpg",
+    "/images/bridal-editorial.jpg",
+    "/images/pageant-crown.jpg",
+  ],
 };
 
 interface AtelierContextValue {
