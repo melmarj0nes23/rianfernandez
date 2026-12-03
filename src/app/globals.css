@@ -1,26 +1,55 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --alabaster: #faf8f5;
+  --ivory: #f3efea;
+  --champagne-tint: #ede6dc;
+  --obsidian: #161412;
+  --taupe: #6e675f;
+  --champagne-gold: #a6895b;
+  --hairline: rgba(22, 20, 18, 0.12);
+  --font-cormorant: "Cormorant Garamond", Georgia, serif;
+  --font-jakarta: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-alabaster: var(--alabaster);
+  --color-ivory: var(--ivory);
+  --color-champagne-tint: var(--champagne-tint);
+  --color-obsidian: var(--obsidian);
+  --color-taupe: var(--taupe);
+  --color-champagne: var(--champagne-gold);
+  --font-serif: var(--font-cormorant);
+  --font-sans: var(--font-jakarta);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  background-color: var(--alabaster);
+  color: var(--obsidian);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--alabaster);
+  color: var(--obsidian);
+  font-family: var(--font-jakarta);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-editorial {
+  font-family: var(--font-cormorant);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--alabaster);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(22, 20, 18, 0.18);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--champagne-gold);
 }
