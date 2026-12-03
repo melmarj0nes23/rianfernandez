@@ -94,7 +94,7 @@ export default function SelectionDrawer({
 
   return (
     <div className="fixed inset-0 z-50 flex justify-end bg-[#161412]/40 backdrop-blur-xs">
-      <div className="flex h-full w-full max-w-md flex-col bg-[#FFFFFF] shadow-2xl">
+      <div className="flex h-[100dvh] max-h-[100dvh] w-full max-w-md flex-col bg-[#FFFFFF] shadow-2xl">
         {/* Header */}
         <div className="flex items-center justify-between border-b border-[#161412]/10 px-6 py-5">
           <div>

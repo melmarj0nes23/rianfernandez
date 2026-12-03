@@ -202,55 +202,53 @@ export default function Navbar() {
           onClick={() => setDrawerMenuOpen(false)}
         >
           <div
-            className="flex h-full w-full max-w-sm flex-col justify-between bg-[#FFFFFF] p-8 shadow-2xl"
+            className="flex h-[100dvh] max-h-[100dvh] w-full max-w-sm flex-col bg-[#FFFFFF] p-6 shadow-2xl sm:p-8"
             onClick={(e) => e.stopPropagation()}
           >
-            <div>
-              <div className="flex items-center justify-between border-b border-[#161412]/10 pb-5">
-                <span className="text-[10px] uppercase tracking-[0.28em] text-[#A6895B]">
-                  Rian Fernandez Atelier
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setDrawerMenuOpen(false)}
-                  className="text-[10px] uppercase tracking-[0.22em] text-[#6E675F] hover:text-[#161412]"
-                >
-                  Close ✕
-                </button>
-              </div>
-
-              <nav className="mt-8 space-y-5">
-                {NAV_ROUTES.map((route) => (
-                  <Link
-                    key={route.to}
-                    to={route.to}
-                    onClick={() => setDrawerMenuOpen(false)}
-                    className="group block border-b border-[#161412]/8 pb-3.5"
-                  >
-                    <span className="font-editorial text-2xl text-[#161412] transition-colors group-hover:text-[#7D633A]">
-                      {route.label}
-                    </span>
-                    <span className="mt-0.5 block text-[10px] uppercase tracking-[0.2em] text-[#4A443E]">
-                      {route.sub}
-                    </span>
-                  </Link>
-                ))}
-                <Link
-                  to="/search"
-                  onClick={() => setDrawerMenuOpen(false)}
-                  className="group block border-b border-[#161412]/8 pb-3.5"
-                >
-                  <span className="font-editorial text-2xl text-[#161412] transition-colors group-hover:text-[#7D633A]">
-                    Search
-                  </span>
-                  <span className="mt-0.5 block text-[10px] uppercase tracking-[0.2em] text-[#4A443E]">
-                    Discover Creations &amp; Films
-                  </span>
-                </Link>
-              </nav>
+            <div className="flex shrink-0 items-center justify-between border-b border-[#161412]/10 pb-4">
+              <span className="text-[10px] uppercase tracking-[0.28em] text-[#A6895B]">
+                Rian Fernandez Atelier
+              </span>
+              <button
+                type="button"
+                onClick={() => setDrawerMenuOpen(false)}
+                className="text-[10px] uppercase tracking-[0.22em] text-[#6E675F] hover:text-[#161412]"
+              >
+                Close ✕
+              </button>
             </div>
 
-            <div className="flex items-center justify-between border-t border-[#161412]/10 pt-5">
+            <nav className="my-5 flex-1 space-y-3 overflow-y-auto pr-1">
+              {NAV_ROUTES.map((route) => (
+                <Link
+                  key={route.to}
+                  to={route.to}
+                  onClick={() => setDrawerMenuOpen(false)}
+                  className="group block border-b border-[#161412]/8 pb-2.5"
+                >
+                  <span className="font-editorial text-xl text-[#161412] transition-colors group-hover:text-[#7D633A] sm:text-2xl">
+                    {route.label}
+                  </span>
+                  <span className="mt-0.5 block text-[9px] uppercase tracking-[0.2em] text-[#4A443E] sm:text-[10px]">
+                    {route.sub}
+                  </span>
+                </Link>
+              ))}
+              <Link
+                to="/search"
+                onClick={() => setDrawerMenuOpen(false)}
+                className="group block border-b border-[#161412]/8 pb-2.5"
+              >
+                <span className="font-editorial text-xl text-[#161412] transition-colors group-hover:text-[#7D633A] sm:text-2xl">
+                  Search
+                </span>
+                <span className="mt-0.5 block text-[9px] uppercase tracking-[0.2em] text-[#4A443E] sm:text-[10px]">
+                  Discover Creations &amp; Films
+                </span>
+              </Link>
+            </nav>
+
+            <div className="flex shrink-0 items-center justify-between border-t border-[#161412]/10 pt-4">
               <span className="text-[10px] uppercase tracking-[0.2em] text-[#6E675F]">
                 Philippines · {currency}
               </span>
