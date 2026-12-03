@@ -165,7 +165,7 @@ export default function LandingPage() {
   return (
     <main className="bg-[#FAF8F5] text-[#161412]">
       {/* 1. FULL-BLEED CAMPAIGN HERO (Michael Cinco + Paolo Sebastian Restraint) */}
-      <section className="relative flex min-h-[82vh] items-end justify-center overflow-hidden bg-[#F3EFEA]">
+      <section className="relative flex min-h-[74vh] items-end justify-center overflow-hidden bg-[#F3EFEA] sm:min-h-[82vh]">
         <img
           src="/images/hero-couture.jpg"
           alt="Rian Fernandez Atelier 2026–2027 Haute Couture"
@@ -190,8 +190,8 @@ export default function LandingPage() {
       </section>
 
       {/* 2. TABBED CATEGORY SHOWCASE (Michael Cinco 4-Card Editorial Preview) */}
-      <section className="mx-auto max-w-[1440px] px-4 py-16 sm:px-8 lg:py-24">
-        <div className="flex flex-wrap items-center justify-center gap-6 sm:gap-12 border-b border-[#161412]/10 pb-6">
+      <section className="mx-auto max-w-[1440px] px-4 py-14 sm:px-8 lg:py-24">
+        <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2.5 border-b border-[#161412]/10 pb-6 sm:gap-12">
           {(
             [
               { id: "rtw", label: "Ready-To-Wear" },
@@ -204,7 +204,7 @@ export default function LandingPage() {
               key={tab.id}
               type="button"
               onClick={() => setActiveTab(tab.id)}
-              className={`font-editorial text-2xl transition-colors sm:text-3xl ${
+              className={`font-editorial text-xl transition-colors sm:text-3xl ${
                 activeTab === tab.id
                   ? "italic text-[#161412] underline decoration-[#A6895B] underline-offset-8"
                   : "text-[#6E675F]/70 hover:text-[#161412]"
@@ -282,12 +282,12 @@ export default function LandingPage() {
 
       {/* 4. HAUTE COUTURE PORTRAIT STRIP PREVIEW (Michael Cinco Pattern) */}
       <section className="pt-4">
-        <div className="grid grid-cols-3 gap-1.5 sm:grid-cols-6">
+        <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3 lg:grid-cols-6">
           {COUTURE_STRIP_SLICES.map((slice, idx) => (
             <Link
               key={idx}
               to="/haute-couture"
-              className="group relative aspect-[1/2] overflow-hidden bg-[#F3EFEA]"
+              className="group relative aspect-[2/3] overflow-hidden bg-[#F3EFEA] lg:aspect-[1/2]"
             >
               <img
                 src={slice.image}

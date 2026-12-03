@@ -124,7 +124,7 @@ export default function SignInPage() {
         </div>
 
         {/* Right Bespoke Editorial Sign-In Form */}
-        <div className="flex flex-col justify-center bg-[#FAF8F5] px-8 py-14 sm:px-16 lg:col-span-7 lg:py-20">
+        <div className="flex flex-col justify-center bg-[#FAF8F5] px-5 py-10 sm:px-16 lg:col-span-7 lg:py-20">
           <div className="mx-auto w-full max-w-md">
             <div className="flex flex-col items-center text-center">
               <img

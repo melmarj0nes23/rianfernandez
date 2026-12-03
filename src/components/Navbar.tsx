@@ -27,20 +27,20 @@ export default function Navbar() {
   return (
     <>
       <header className="sticky top-0 z-40 border-b border-[#161412]/10 bg-[#FAF8F5]/95 backdrop-blur-md">
-        <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6 lg:px-12">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:h-20 sm:px-6 lg:px-12">
           {/* Left: Slide-out Menu Drawer Trigger + Subtle Quick Links */}
-          <div className="flex items-center gap-7">
+          <div className="flex items-center gap-5 lg:gap-7">
             <button
               type="button"
               onClick={() => setDrawerMenuOpen(true)}
-              className="flex items-center gap-2.5 text-xs uppercase tracking-[0.2em] text-[#161412] transition-colors hover:text-[#A6895B]"
+              className="flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#161412] transition-colors hover:text-[#A6895B]"
               aria-label="Open navigation menu"
             >
               <span className="flex flex-col gap-1">
                 <span className="block h-[1px] w-4 bg-current" />
                 <span className="block h-[1px] w-4 bg-current" />
               </span>
-              <span>Menu</span>
+              <span className="hidden sm:inline">Menu</span>
             </button>
 
             <nav className="hidden items-center gap-6 lg:flex">
@@ -78,17 +78,17 @@ export default function Navbar() {
           </div>
 
           {/* Center Wordmark + Transparent RF Monogram */}
-          <Link to="/" className="flex items-center gap-3 text-center">
+          <Link to="/" className="flex items-center gap-2 text-center sm:gap-3">
             <img
               src="/images/rf-logo.png"
               alt="RF Monogram"
-              className="h-8 w-auto object-contain"
+              className="h-6 w-auto object-contain sm:h-8"
             />
             <div className="flex flex-col items-center text-center">
-              <span className="font-editorial text-xl tracking-[0.22em] text-[#161412] sm:text-2xl">
+              <span className="font-editorial text-base tracking-[0.16em] text-[#161412] sm:text-2xl sm:tracking-[0.22em]">
                 RIAN FERNANDEZ
               </span>
-              <span className="text-[10px] uppercase tracking-[0.38em] text-[#A6895B]">
+              <span className="text-[8px] uppercase tracking-[0.3em] text-[#A6895B] sm:text-[10px] sm:tracking-[0.38em]">
                 Atelier
               </span>
             </div>
