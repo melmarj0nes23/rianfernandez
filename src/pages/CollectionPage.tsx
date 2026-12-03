@@ -1,5 +1,5 @@
 import React, { useMemo, useState, useEffect } from "react";
-import { useNavigate, useParams, useSearchParams } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import {
   LineCategory,
   SilhouetteMood,
@@ -24,12 +24,11 @@ export default function CollectionPage({
   title,
   description,
 }: CollectionPageProps) {
-  const { slug } = useParams<{ slug?: string }>();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const initialCut = searchParams.get("cut") as BridalCut | null;
 
-  const { currency, creations, setActiveCreation } = useAtelier();
+  const { currency, creations, fittingItems, toggleFitting } = useAtelier();
   const [moodFilter, setMoodFilter] = useState<"all" | SilhouetteMood>("all");
   const [bridalCut, setBridalCut] = useState<"all" | BridalCut>(
     initialCut || "all"
@@ -39,16 +38,6 @@ export default function CollectionPage({
     setMoodFilter("all");
     setBridalCut(initialCut || "all");
   }, [line, initialCut]);
-
-  useEffect(() => {
-    if (!slug) return;
-    const match = creations.find(
-      (c) => c.line === line && getCreationSlug(c) === slug
-    );
-    if (match) {
-      setActiveCreation(match);
-    }
-  }, [slug, line, creations, setActiveCreation]);
 
   const items = useMemo(() => {
     return creations.filter((c) => {
@@ -61,7 +50,7 @@ export default function CollectionPage({
   }, [creations, line, moodFilter, bridalCut]);
 
   return (
-    <main className="mx-auto max-w-7xl px-6 py-16 lg:px-12 lg:py-24">
+    <main className="w-full px-5 py-14 sm:px-8 lg:px-12 lg:py-20">
       <div className="border-b border-[#161412]/10 pb-10">
         <p className="text-[11px] font-medium uppercase tracking-[0.3em] text-[#7D633A]">
           {eyebrow}
@@ -76,8 +65,8 @@ export default function CollectionPage({
 
       {/* Filters */}
       <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
-        <div className="flex flex-wrap items-center gap-4">
-          <span className="text-[11px] uppercase tracking-[0.2em] text-[#4A443E]">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+          <span className="mr-1 text-[11px] uppercase tracking-[0.2em] text-[#4A443E]">
             Silhouette:
           </span>
           {(["all", "Architectural", "Romantic", "Beaded", "Minimalist"] as const).map(
@@ -86,7 +75,7 @@ export default function CollectionPage({
                 key={m}
                 type="button"
                 onClick={() => setMoodFilter(m)}
-                className={`text-xs tracking-[0.14em] transition-colors ${
+                className={`min-h-[40px] px-2.5 py-2 text-xs tracking-[0.14em] transition-colors ${
                   moodFilter === m
                     ? "font-medium text-[#161412] underline decoration-[#7D633A] underline-offset-8"
                     : "text-[#4A443E] hover:text-[#161412]"
@@ -106,10 +95,10 @@ export default function CollectionPage({
                   key={cut}
                   type="button"
                   onClick={() => setBridalCut(cut)}
-                  className={`border px-3.5 py-1.5 text-[10px] uppercase tracking-[0.2em] transition-colors ${
+                  className={`min-h-[40px] border px-3.5 py-2 text-[10px] uppercase tracking-[0.2em] transition-colors ${
                     bridalCut === cut
                       ? "border-[#161412] bg-[#161412] text-[#FAF8F5]"
-                      : "border-[#161412]/20 text-[#6E675F] hover:border-[#161412]"
+                      : "border-[#161412]/25 text-[#4A443E] hover:border-[#161412]"
                   }`}
                 >
                   {cut === "all" ? "All Cuts" : cut}
@@ -120,12 +109,33 @@ export default function CollectionPage({
         )}
       </div>
 
-      {/* Grid */}
-      <div
-        className={`mt-12 grid grid-cols-1 gap-x-8 gap-y-14 sm:grid-cols-2 ${
-          items.length === 2 ? "lg:grid-cols-2" : "lg:grid-cols-3"
-        }`}
-      >
+      {/* Grid or Empty State */}
+      {items.length === 0 ? (
+        <div className="mt-16 border border-[#161412]/10 bg-[#F3EFEA] px-6 py-16 text-center">
+          <p className="font-editorial text-3xl italic text-[#161412]">
+            No creations currently match this silhouette.
+          </p>
+          <p className="mt-2 text-xs text-[#4A443E]">
+            Reset your filters to view the full {title} collection, or request a
+            bespoke commission.
+          </p>
+          <button
+            type="button"
+            onClick={() => {
+              setMoodFilter("all");
+              setBridalCut("all");
+            }}
+            className="mt-6 bg-[#161412] px-6 py-3 text-[11px] uppercase tracking-[0.22em] text-[#FAF8F5] hover:bg-[#7D633A]"
+          >
+            View All {title}
+          </button>
+        </div>
+      ) : (
+        <div
+          className={`mt-12 grid grid-cols-1 gap-x-8 gap-y-14 sm:grid-cols-2 ${
+            items.length === 2 ? "lg:grid-cols-2" : "lg:grid-cols-3"
+          }`}
+        >
         {items.map((item) => (
           <article
             key={item.id}
@@ -140,10 +150,34 @@ export default function CollectionPage({
                   item.imagePosition || "object-center"
                 }`}
               />
+              {(item.sideImage || item.backImage) && (
+                <img
+                  src={item.sideImage || item.backImage}
+                  alt={`${item.title} alternate angle`}
+                  className="absolute inset-0 h-full w-full object-cover object-top opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                />
+              )}
               {item.featuredBadge && (
                 <span className="absolute left-4 top-4 bg-[#FAF8F5] px-3 py-1 text-[10px] font-medium uppercase tracking-[0.2em] text-[#161412]">
                   {item.featuredBadge}
                 </span>
+              )}
+              {line !== "rtw" && (
+                <button
+                  type="button"
+                  aria-label={
+                    fittingItems.some((f) => f.id === item.id)
+                      ? "Remove from Fitting Selection"
+                      : "Save to Fitting Selection"
+                  }
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    toggleFitting(item);
+                  }}
+                  className="absolute right-3 top-3 flex h-10 w-10 items-center justify-center bg-[#FAF8F5]/92 text-sm text-[#161412] transition-colors hover:bg-[#161412] hover:text-[#FAF8F5]"
+                >
+                  {fittingItems.some((f) => f.id === item.id) ? "♥" : "♡"}
+                </button>
               )}
             </div>
 
@@ -165,7 +199,8 @@ export default function CollectionPage({
             <p className="mt-1 text-xs text-[#4A443E]">{item.subtitle}</p>
           </article>
         ))}
-      </div>
+        </div>
+      )}
     </main>
   );
 }

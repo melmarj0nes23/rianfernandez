@@ -31,12 +31,12 @@ export default function SalonBooking({ fittingItems }: SalonBookingProps) {
         <div className="grid grid-cols-1 gap-16 lg:grid-cols-12">
           {/* Left Column: Salon Coordinates */}
           <div className="lg:col-span-5">
-            <p className="text-[10px] uppercase tracking-[0.32em] text-[#A6895B]">
+            <p className="text-[11px] font-medium uppercase tracking-[0.3em] text-[#7D633A]">
               Private Appointments
             </p>
-            <h2 className="mt-3 font-editorial text-4xl font-normal leading-tight text-[#161412] sm:text-5xl">
+            <h1 className="mt-3 font-editorial text-4xl font-normal leading-tight text-[#161412] sm:text-5xl">
               Enter the Private Salon
-            </h2>
+            </h1>
             <p className="mt-4 text-sm leading-relaxed text-[#6E675F]">
               Every Rian Fernandez bridal and couture piece begins with an
               intimate dialogue—discussing silhouette, heritage motifs, fabric
@@ -86,6 +86,32 @@ export default function SalonBooking({ fittingItems }: SalonBookingProps) {
               <p className="mt-2 text-[11px] text-[#6E675F]">
                 20 Namtan Bldg., National Road, Alcala, 2425 Pangasinan, Philippines
               </p>
+              <div className="mt-3 flex flex-wrap gap-4 border-t border-[#161412]/10 pt-3 text-[10px] uppercase tracking-[0.2em]">
+                <a
+                  href="https://www.instagram.com/rianfernandez888"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#161412] underline underline-offset-4 hover:text-[#7D633A]"
+                >
+                  Instagram
+                </a>
+                <a
+                  href="https://www.tiktok.com/@rianfernandez888"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#161412] underline underline-offset-4 hover:text-[#7D633A]"
+                >
+                  TikTok
+                </a>
+                <a
+                  href="https://web.facebook.com/rian.fernandez"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#161412] underline underline-offset-4 hover:text-[#7D633A]"
+                >
+                  Facebook
+                </a>
+              </div>
             </div>
           </div>
 

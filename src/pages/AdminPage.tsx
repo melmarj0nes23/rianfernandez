@@ -61,6 +61,9 @@ export default function AdminPage() {
   const [mood, setMood] = useState<SilhouetteMood>("Architectural");
   const [bridalCut, setBridalCut] = useState<BridalCut>("Ballgown");
   const [image, setImage] = useState("/images/hero-couture.jpg");
+  const [sideImage, setSideImage] = useState("");
+  const [backImage, setBackImage] = useState("");
+  const [detailImage, setDetailImage] = useState("");
   const [subtitle, setSubtitle] = useState("");
   const [craftsmanship, setCraftsmanship] = useState("");
   const [fabrication, setFabrication] = useState("Silk gazar, Swarovski crystal lattice");
@@ -199,6 +202,9 @@ export default function AdminPage() {
     setCraftsmanship("");
     setPriceUSD("");
     setImage("/images/hero-couture.jpg");
+    setSideImage("");
+    setBackImage("");
+    setDetailImage("");
   };
 
   const handleStartEditCreation = (item: Creation) => {
@@ -210,6 +216,9 @@ export default function AdminPage() {
     setMood(item.mood);
     if (item.bridalCut) setBridalCut(item.bridalCut);
     setImage(item.image);
+    setSideImage(item.sideImage || "");
+    setBackImage(item.backImage || "");
+    setDetailImage(item.detailImage || "");
     setSubtitle(item.subtitle);
     setCraftsmanship(item.craftsmanship);
     setFabrication(item.fabrication);
@@ -230,6 +239,9 @@ export default function AdminPage() {
       mood,
       ...(line === "bridal" ? { bridalCut } : {}),
       image,
+      ...(sideImage.trim() ? { sideImage: sideImage.trim() } : {}),
+      ...(backImage.trim() ? { backImage: backImage.trim() } : {}),
+      ...(detailImage.trim() ? { detailImage: detailImage.trim() } : {}),
       imagePosition: "object-top",
       subtitle: subtitle.trim(),
       craftsmanship: craftsmanship.trim(),
@@ -504,12 +516,30 @@ export default function AdminPage() {
                   className="mt-1.5 w-full border-b border-[#161412]/25 bg-transparent py-2 text-xs outline-none"
                 />
               </div>
-              <div className="col-span-2">
+              <div className="col-span-2 space-y-3">
                 <CdnImageUploader
-                  label="Creation Editorial Photo"
+                  label="Front View (Primary Cover)"
                   value={image}
                   onChange={setImage}
-                  slugHint={title || line}
+                  slugHint={`${title || line}-front`}
+                />
+                <CdnImageUploader
+                  label="Side View (Optional)"
+                  value={sideImage}
+                  onChange={setSideImage}
+                  slugHint={`${title || line}-side`}
+                />
+                <CdnImageUploader
+                  label="Back View (Optional)"
+                  value={backImage}
+                  onChange={setBackImage}
+                  slugHint={`${title || line}-back`}
+                />
+                <CdnImageUploader
+                  label="Beadwork Detail (Optional)"
+                  value={detailImage}
+                  onChange={setDetailImage}
+                  slugHint={`${title || line}-detail`}
                 />
               </div>
             </div>

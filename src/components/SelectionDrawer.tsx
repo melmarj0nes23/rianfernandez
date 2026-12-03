@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
 import { Creation, CurrencyCode, formatPrice } from "@/data/collections";
 
 export interface BagItem {
@@ -39,6 +40,15 @@ export default function SelectionDrawer({
   const [orderSubmitted, setOrderSubmitted] = useState(false);
   const [clientEmail, setClientEmail] = useState("");
   const [clientName, setClientName] = useState("");
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [isOpen, onClose]);
 
   if (!isOpen) return null;
 
@@ -117,11 +127,18 @@ export default function SelectionDrawer({
                 <p className="font-editorial text-2xl italic text-[#161412]">
                   Your Fitting Dossier is Empty
                 </p>
-                <p className="mt-2 max-w-xs text-xs leading-relaxed text-[#6E675F]">
+                <p className="mt-2 max-w-xs text-xs leading-relaxed text-[#4A443E]">
                   Curate Haute Couture and Bridal silhouettes to present during
                   your private salon consultation in Makati, Pangasinan, or
                   virtually.
                 </p>
+                <Link
+                  to="/haute-couture"
+                  onClick={onClose}
+                  className="mt-6 border-b border-[#161412] pb-1 text-[11px] uppercase tracking-[0.24em] text-[#161412] hover:text-[#7D633A]"
+                >
+                  Explore Haute Couture
+                </Link>
               </div>
             ) : (
               <div className="space-y-5">
@@ -183,10 +200,17 @@ export default function SelectionDrawer({
               <p className="font-editorial text-2xl italic text-[#161412]">
                 Your Atelier Bag is Empty
               </p>
-              <p className="mt-2 max-w-xs text-xs leading-relaxed text-[#6E675F]">
+              <p className="mt-2 max-w-xs text-xs leading-relaxed text-[#4A443E]">
                 Explore our Ready-to-Wear Capsule to acquire signature silk-crepe
                 and evening tailoring pieces directly from the house.
               </p>
+              <Link
+                to="/ready-to-wear"
+                onClick={onClose}
+                className="mt-6 border-b border-[#161412] pb-1 text-[11px] uppercase tracking-[0.24em] text-[#161412] hover:text-[#7D633A]"
+              >
+                Browse Ready-to-Wear
+              </Link>
             </div>
           ) : (
             <div className="space-y-6">
@@ -214,25 +238,40 @@ export default function SelectionDrawer({
                           : "Upon Request"}
                       </p>
                     </div>
-                    <div className="flex items-center gap-3">
+                    <div className="flex items-center justify-between gap-3">
+                      <div className="flex items-center gap-3">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            onUpdateBagQty(item.creation.id, item.size, -1)
+                          }
+                          className="h-7 w-7 border border-[#161412]/20 text-xs hover:border-[#161412]"
+                        >
+                          −
+                        </button>
+                        <span className="text-xs">{item.quantity}</span>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            onUpdateBagQty(item.creation.id, item.size, 1)
+                          }
+                          className="h-7 w-7 border border-[#161412]/20 text-xs hover:border-[#161412]"
+                        >
+                          +
+                        </button>
+                      </div>
                       <button
                         type="button"
                         onClick={() =>
-                          onUpdateBagQty(item.creation.id, item.size, -1)
+                          onUpdateBagQty(
+                            item.creation.id,
+                            item.size,
+                            -item.quantity
+                          )
                         }
-                        className="h-6 w-6 border border-[#161412]/20 text-xs hover:border-[#161412]"
+                        className="text-[10px] uppercase tracking-[0.18em] text-[#4A443E] underline underline-offset-4 hover:text-[#9E3B33]"
                       >
-                        −
-                      </button>
-                      <span className="text-xs">{item.quantity}</span>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          onUpdateBagQty(item.creation.id, item.size, 1)
-                        }
-                        className="h-6 w-6 border border-[#161412]/20 text-xs hover:border-[#161412]"
-                      >
-                        +
+                        Remove
                       </button>
                     </div>
                   </div>

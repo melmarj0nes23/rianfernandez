@@ -191,8 +191,8 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* 2. TABBED CATEGORY SHOWCASE (Michael Cinco 4-Card Editorial Preview) */}
-      <section className="mx-auto max-w-[1440px] px-4 py-14 sm:px-8 lg:py-24">
+      {/* 2. TABBED CATEGORY SHOWCASE (Edge-to-Edge 4-Card Editorial Preview) */}
+      <section className="w-full px-3 py-14 sm:px-6 lg:px-8 lg:py-24">
         <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2.5 border-b border-[#161412]/10 pb-6 sm:gap-12">
           {(
             [
@@ -256,7 +256,7 @@ export default function LandingPage() {
 
       {/* 3. PRIVATE CONSULTATIONS EDITORIAL BAND */}
       <section className="bg-[#F3EFEA] py-20 lg:py-24">
-        <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-6 md:grid-cols-12 lg:px-12">
+        <div className="grid w-full grid-cols-1 items-center gap-10 px-6 md:grid-cols-12 sm:px-10 lg:px-16">
           <div className="md:col-span-6">
             <h2 className="font-editorial text-4xl font-normal leading-tight text-[#161412] sm:text-5xl">
               {landingConfig.consultationsTitle}{" "}

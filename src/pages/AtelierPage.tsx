@@ -73,12 +73,36 @@ export default function AtelierPage() {
 
           <Link
             to="/book-an-appointment"
-            className="mt-8 inline-block bg-[#161412] px-8 py-4 text-[11px] uppercase tracking-[0.24em] text-[#FAF8F5] transition-colors hover:bg-[#A6895B]"
+            className="mt-8 inline-block bg-[#161412] px-8 py-4 text-[11px] uppercase tracking-[0.24em] text-[#FAF8F5] transition-colors hover:bg-[#7D633A]"
           >
             Request a Private Salon Consultation
           </Link>
         </div>
       </div>
+
+      {/* Press & Global Runway Recognition */}
+      <section className="mt-24 border-t border-[#161412]/10 pt-16">
+        <p className="text-center text-[11px] font-medium uppercase tracking-[0.3em] text-[#7D633A]">
+          Global Runways &amp; Editorial Recognition
+        </p>
+        <div className="mt-8 grid grid-cols-2 gap-6 text-center sm:grid-cols-3 lg:grid-cols-6">
+          {[
+            "Miss Universe",
+            "New York Fashion Week",
+            "Arab Fashion Week",
+            "ASEAN Fashion Council",
+            "Tatler Asia",
+            "Mega & Metro",
+          ].map((outlet) => (
+            <div
+              key={outlet}
+              className="border border-[#161412]/10 bg-[#F3EFEA] px-4 py-6 font-editorial text-xl text-[#161412]"
+            >
+              {outlet}
+            </div>
+          ))}
+        </div>
+      </section>
     </main>
   );
 }

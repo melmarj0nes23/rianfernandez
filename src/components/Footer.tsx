@@ -18,7 +18,7 @@ export default function Footer() {
 
   return (
     <footer className="border-t border-[#161412]/10 bg-[#FAF8F5] py-16">
-      <div className="mx-auto max-w-7xl px-6 lg:px-12">
+      <div className="w-full px-6 sm:px-10 lg:px-14">
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4 lg:gap-10">
           {/* Column 1: The House (side-by-side with Collections on mobile) */}
           <div>
@@ -47,6 +47,11 @@ export default function Footer() {
                   className="hover:text-[#161412]"
                 >
                   Request an Appointment
+                </Link>
+              </li>
+              <li>
+                <Link to="/policies" className="hover:text-[#161412]">
+                  Client Care &amp; Policies
                 </Link>
               </li>
             </ul>
@@ -148,7 +153,33 @@ export default function Footer() {
             />
             <p>© {new Date().getFullYear()} Rian Fernandez Atelier</p>
           </div>
-          <p>Alcala · Makati · New York · Dubai · @rianfernandez888</p>
+          <div className="flex flex-wrap items-center justify-center gap-5">
+            <span className="hidden md:inline">Alcala · Makati · New York · Dubai</span>
+            <a
+              href="https://www.instagram.com/rianfernandez888"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#161412] underline underline-offset-4 hover:text-[#7D633A]"
+            >
+              Instagram
+            </a>
+            <a
+              href="https://www.tiktok.com/@rianfernandez888"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#161412] underline underline-offset-4 hover:text-[#7D633A]"
+            >
+              TikTok
+            </a>
+            <a
+              href="https://web.facebook.com/rian.fernandez"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#161412] underline underline-offset-4 hover:text-[#7D633A]"
+            >
+              Facebook
+            </a>
+          </div>
         </div>
       </div>
     </footer>

@@ -12,6 +12,9 @@ export interface Creation {
   mood: SilhouetteMood;
   bridalCut?: BridalCut;
   image: string;
+  sideImage?: string;
+  backImage?: string;
+  detailImage?: string;
   imagePosition?: string;
   subtitle: string;
   craftsmanship: string;
@@ -98,7 +101,7 @@ export const CREATIONS: Creation[] = [
   {
     id: "rf-couture-lumiere",
     title: "L’Aurore Sculptée",
-    collection: "Atelier Haute Couture — Manila & Paris",
+    collection: "Atelier Haute Couture — Alcala & Manila",
     seasonYear: "2026–2027",
     line: "couture",
     mood: "Architectural",

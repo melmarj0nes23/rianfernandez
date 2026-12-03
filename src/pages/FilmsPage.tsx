@@ -1,10 +1,20 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
 import { AtelierFilm, getEmbedVideoUrl } from "@/data/collections";
 import { useAtelier } from "@/context/AtelierContext";
 
 export default function FilmsPage() {
   const { films } = useAtelier();
   const [activeFilm, setActiveFilm] = useState<AtelierFilm | null>(null);
+
+  useEffect(() => {
+    if (!activeFilm) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setActiveFilm(null);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [activeFilm]);
 
   const embed = activeFilm ? getEmbedVideoUrl(activeFilm.videoUrl) : null;
 
@@ -34,7 +44,7 @@ export default function FilmsPage() {
               <img
                 src={film.posterImage}
                 alt={film.title}
-                className="h-full w-full object-cover opacity-90 transition-transform duration-700 group-hover:scale-105"
+                className="h-full w-full object-cover object-top opacity-90 transition-transform duration-700 group-hover:scale-105"
               />
               <div className="absolute inset-0 flex items-center justify-center bg-[#161412]/30">
                 <span className="flex h-12 w-12 items-center justify-center rounded-full border border-[#FAF8F5]/85 bg-[#161412]/50 text-xs text-[#FAF8F5] backdrop-blur-xs transition-transform group-hover:scale-110">
@@ -120,15 +130,22 @@ export default function FilmsPage() {
                   />
                   <div className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center text-[#FAF8F5]">
                     <p className="text-[11px] uppercase tracking-[0.28em] text-[#EDE6DC]">
-                      Monograph Preview
+                      Atelier Monograph
                     </p>
                     <p className="mt-2 font-editorial text-3xl">
-                      Video Link Pending in Admin
+                      Private Screening Upon Request
                     </p>
-                    <p className="mt-2 max-w-md text-xs text-[#FAF8F5]/85">
-                      Attach a Vimeo, YouTube, or MP4 URL in{" "}
-                      <span className="underline">/admin/films</span> to stream
-                      this presentation.
+                    <p className="mt-2 max-w-md text-xs text-[#FAF8F5]/90">
+                      This runway monograph is currently being prepared for
+                      public digital release.{" "}
+                      <Link
+                        to="/book-an-appointment"
+                        onClick={() => setActiveFilm(null)}
+                        className="underline underline-offset-4"
+                      >
+                        Request a private salon preview
+                      </Link>
+                      .
                     </p>
                   </div>
                 </div>

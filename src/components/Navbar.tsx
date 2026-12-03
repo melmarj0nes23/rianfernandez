@@ -1,5 +1,5 @@
-import React, { useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import React, { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
 import { Show } from "@clerk/react";
 import { CurrencyCode } from "@/data/collections";
 import { useAtelier } from "@/context/AtelierContext";
@@ -16,7 +16,6 @@ const NAV_ROUTES = [
 
 export default function Navbar() {
   const [drawerMenuOpen, setDrawerMenuOpen] = useState(false);
-  const location = useLocation();
   const { currency, setCurrency, bagItems, fittingItems, openDrawer } =
     useAtelier();
 
@@ -24,57 +23,33 @@ export default function Navbar() {
   const fittingCount = fittingItems.length;
   const totalSelections = bagCount + fittingCount;
 
+  useEffect(() => {
+    if (!drawerMenuOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setDrawerMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [drawerMenuOpen]);
+
   return (
     <>
       <header className="sticky top-0 z-40 border-b border-[#161412]/10 bg-[#FAF8F5]/95 backdrop-blur-md">
-        <div className="mx-auto grid h-16 max-w-7xl grid-cols-[1fr_auto_1fr] items-center px-4 sm:h-20 sm:px-6 lg:px-12">
-          {/* Left: Slide-out Menu Drawer Trigger + Subtle Quick Links */}
-          <div className="flex items-center justify-self-start gap-5 lg:gap-7">
+        <div className="grid h-16 w-full grid-cols-[1fr_auto_1fr] items-center px-4 sm:h-20 sm:px-8 lg:px-12">
+          {/* Left: Slide-out Menu Drawer Trigger */}
+          <div className="flex items-center justify-self-start">
             <button
               type="button"
               onClick={() => setDrawerMenuOpen(true)}
-              className="flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#161412] transition-colors hover:text-[#A6895B]"
+              className="-ml-2 flex min-h-[44px] min-w-[44px] items-center justify-center gap-2.5 px-2 text-xs uppercase tracking-[0.22em] text-[#161412] transition-colors hover:text-[#7D633A] sm:justify-start"
               aria-label="Open navigation menu"
             >
-              <span className="flex flex-col gap-1">
+              <span className="flex flex-col gap-1.5">
                 <span className="block h-[1px] w-4 bg-current" />
                 <span className="block h-[1px] w-4 bg-current" />
               </span>
               <span className="hidden sm:inline">Menu</span>
             </button>
-
-            <nav className="hidden items-center gap-6 lg:flex">
-              <Link
-                to="/haute-couture"
-                className={`text-xs uppercase tracking-[0.18em] transition-colors hover:text-[#A6895B] ${
-                  location.pathname === "/haute-couture"
-                    ? "text-[#A6895B]"
-                    : "text-[#161412]/80"
-                }`}
-              >
-                Couture
-              </Link>
-              <Link
-                to="/bridal"
-                className={`text-xs uppercase tracking-[0.18em] transition-colors hover:text-[#A6895B] ${
-                  location.pathname === "/bridal"
-                    ? "text-[#A6895B]"
-                    : "text-[#161412]/80"
-                }`}
-              >
-                Bridal
-              </Link>
-              <Link
-                to="/ready-to-wear"
-                className={`text-xs uppercase tracking-[0.18em] transition-colors hover:text-[#A6895B] ${
-                  location.pathname === "/ready-to-wear"
-                    ? "text-[#A6895B]"
-                    : "text-[#161412]/80"
-                }`}
-              >
-                Ready-to-Wear
-              </Link>
-            </nav>
           </div>
 
           {/* Center Wordmark + Transparent RF Monogram */}
@@ -95,40 +70,51 @@ export default function Navbar() {
           </Link>
 
           {/* Right Utilities */}
-          <div className="flex items-center justify-self-end gap-4 lg:gap-7">
-            <Link
-              to="/films"
-              className={`hidden text-xs uppercase tracking-[0.18em] transition-colors hover:text-[#A6895B] lg:inline-block ${
-                location.pathname === "/films"
-                  ? "text-[#A6895B]"
-                  : "text-[#161412]/80"
-              }`}
-            >
-              Films
-            </Link>
-            <Link
-              to="/book-an-appointment"
-              className={`hidden text-xs uppercase tracking-[0.18em] transition-colors hover:text-[#A6895B] sm:inline-block ${
-                location.pathname === "/book-an-appointment"
-                  ? "text-[#A6895B]"
-                  : "text-[#161412]/80"
-              }`}
-            >
-              Appointment
-            </Link>
-
-            <select
-              aria-label="Select currency"
-              value={currency}
-              onChange={(e) => setCurrency(e.target.value as CurrencyCode)}
-              className="hidden shrink-0 whitespace-nowrap cursor-pointer bg-transparent text-xs uppercase tracking-[0.14em] text-[#4A443E] outline-none hover:text-[#161412] sm:block"
-            >
-              <option value="USD">USD $</option>
-              <option value="PHP">PHP ₱</option>
-              <option value="EUR">EUR €</option>
-            </select>
+          <div className="flex items-center justify-self-end gap-4">
+            <div className="relative hidden items-center sm:flex">
+              <select
+                aria-label="Select currency"
+                value={currency}
+                onChange={(e) => setCurrency(e.target.value as CurrencyCode)}
+                className="cursor-pointer appearance-none bg-transparent pr-4 text-xs uppercase tracking-[0.14em] text-[#4A443E] outline-none hover:text-[#161412]"
+              >
+                <option value="USD">USD $</option>
+                <option value="PHP">PHP ₱</option>
+                <option value="EUR">EUR €</option>
+              </select>
+              <svg
+                className="pointer-events-none absolute right-0 h-3 w-3 text-[#4A443E]"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                aria-hidden="true"
+              >
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </div>
 
             <div className="flex items-center gap-0.5">
+              <Link
+                to="/search"
+                aria-label="Search Atelier"
+                className="hidden min-h-[40px] min-w-[36px] items-center justify-center p-1 text-[#161412] transition-colors hover:text-[#7D633A] sm:flex"
+              >
+                <svg
+                  width="19"
+                  height="19"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.25"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="11" cy="11" r="7" />
+                  <path d="m20 20-3.5-3.5" />
+                </svg>
+              </Link>
               <button
                 type="button"
                 onClick={() =>
@@ -240,14 +226,26 @@ export default function Navbar() {
                     onClick={() => setDrawerMenuOpen(false)}
                     className="group block border-b border-[#161412]/8 pb-3.5"
                   >
-                    <span className="font-editorial text-2xl text-[#161412] transition-colors group-hover:text-[#A6895B]">
+                    <span className="font-editorial text-2xl text-[#161412] transition-colors group-hover:text-[#7D633A]">
                       {route.label}
                     </span>
-                    <span className="mt-0.5 block text-[10px] uppercase tracking-[0.2em] text-[#6E675F]">
+                    <span className="mt-0.5 block text-[10px] uppercase tracking-[0.2em] text-[#4A443E]">
                       {route.sub}
                     </span>
                   </Link>
                 ))}
+                <Link
+                  to="/search"
+                  onClick={() => setDrawerMenuOpen(false)}
+                  className="group block border-b border-[#161412]/8 pb-3.5"
+                >
+                  <span className="font-editorial text-2xl text-[#161412] transition-colors group-hover:text-[#7D633A]">
+                    Search
+                  </span>
+                  <span className="mt-0.5 block text-[10px] uppercase tracking-[0.2em] text-[#4A443E]">
+                    Discover Creations &amp; Films
+                  </span>
+                </Link>
               </nav>
             </div>
 

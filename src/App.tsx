@@ -10,14 +10,19 @@ import { AuthenticateWithRedirectCallback } from "@clerk/react";
 import { AtelierProvider, useAtelier } from "@/context/AtelierContext";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import ConciergeFloat from "@/components/ConciergeFloat";
 import SelectionDrawer from "@/components/SelectionDrawer";
 import CreationModal from "@/components/CreationModal";
 import LandingPage from "@/pages/LandingPage";
 import CollectionPage from "@/pages/CollectionPage";
+import ProductDetailPage from "@/pages/ProductDetailPage";
 import ArchivePage from "@/pages/ArchivePage";
 import AtelierPage from "@/pages/AtelierPage";
 import FilmsPage from "@/pages/FilmsPage";
 import AppointmentPage from "@/pages/AppointmentPage";
+import PoliciesPage from "@/pages/PoliciesPage";
+import SearchPage from "@/pages/SearchPage";
+import NotFoundPage from "@/pages/NotFoundPage";
 import SignInPage from "@/pages/SignInPage";
 import SignUpPage from "@/pages/SignUpPage";
 import ProfilePage from "@/pages/ProfilePage";
@@ -82,7 +87,7 @@ function AppShell() {
         <Routes>
           <Route path="/" element={<LandingPage />} />
           <Route
-            path="/haute-couture/:slug?"
+            path="/haute-couture"
             element={
               <CollectionPage
                 line="couture"
@@ -94,7 +99,17 @@ function AppShell() {
             }
           />
           <Route
-            path="/bridal/:slug?"
+            path="/haute-couture/:slug"
+            element={
+              <ProductDetailPage
+                line="couture"
+                basePath="/haute-couture"
+                sectionLabel="Haute Couture"
+              />
+            }
+          />
+          <Route
+            path="/bridal"
             element={
               <CollectionPage
                 line="bridal"
@@ -106,7 +121,17 @@ function AppShell() {
             }
           />
           <Route
-            path="/ready-to-wear/:slug?"
+            path="/bridal/:slug"
+            element={
+              <ProductDetailPage
+                line="bridal"
+                basePath="/bridal"
+                sectionLabel="Bridal"
+              />
+            }
+          />
+          <Route
+            path="/ready-to-wear"
             element={
               <CollectionPage
                 line="rtw"
@@ -117,10 +142,32 @@ function AppShell() {
               />
             }
           />
-          <Route path="/couture-archive/:slug?" element={<ArchivePage />} />
+          <Route
+            path="/ready-to-wear/:slug"
+            element={
+              <ProductDetailPage
+                line="rtw"
+                basePath="/ready-to-wear"
+                sectionLabel="Ready-to-Wear"
+              />
+            }
+          />
+          <Route path="/couture-archive" element={<ArchivePage />} />
+          <Route
+            path="/couture-archive/:slug"
+            element={
+              <ProductDetailPage
+                line="archive"
+                basePath="/couture-archive"
+                sectionLabel="Couture Archive"
+              />
+            }
+          />
           <Route path="/atelier" element={<AtelierPage />} />
           <Route path="/films" element={<FilmsPage />} />
           <Route path="/book-an-appointment" element={<AppointmentPage />} />
+          <Route path="/policies" element={<PoliciesPage />} />
+          <Route path="/search" element={<SearchPage />} />
           <Route path="/sign-in/*" element={<SignInPage />} />
           <Route path="/sign-up/*" element={<SignUpPage />} />
           <Route path="/profile" element={<ProfilePage />} />
@@ -129,11 +176,12 @@ function AppShell() {
             path="/sso-callback"
             element={<AuthenticateWithRedirectCallback />}
           />
-          <Route path="*" element={<LandingPage />} />
+          <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </div>
 
       <Footer />
+      <ConciergeFloat />
 
       <CreationModal
         creation={activeCreation}
