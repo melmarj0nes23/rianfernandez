@@ -209,46 +209,42 @@ export default function CollectionPage({
                   className="absolute inset-0 h-full w-full object-cover object-top opacity-0 transition-opacity duration-500 group-hover:opacity-100"
                 />
               )}
-              {item.featuredBadge && (
-                <span className="absolute left-4 top-4 bg-[#FAF8F5] px-3 py-1 text-[10px] font-medium uppercase tracking-[0.2em] text-[#161412]">
-                  {item.featuredBadge}
-                </span>
-              )}
-              {line !== "rtw" && (
-                <button
-                  type="button"
-                  aria-label={
-                    fittingItems.some((f) => f.id === item.id)
-                      ? "Remove from Fitting Selection"
-                      : "Save to Fitting Selection"
-                  }
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    toggleFitting(item);
-                  }}
-                  className="absolute right-3 top-3 flex h-10 w-10 items-center justify-center bg-[#FAF8F5]/92 text-sm text-[#161412] transition-colors hover:bg-[#161412] hover:text-[#FAF8F5]"
-                >
-                  {fittingItems.some((f) => f.id === item.id) ? "♥" : "♡"}
-                </button>
-              )}
             </div>
 
-            <div className="mt-4 flex items-baseline justify-between gap-4">
-              <div>
-                <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#7D633A]">
+            <div className="mt-4">
+              <div className="flex items-center justify-between gap-3">
+                <p className="truncate text-[10px] font-medium uppercase tracking-[0.22em] text-[#7D633A]">
                   {item.seasonYear}
+                  {item.featuredBadge ? ` · ${item.featuredBadge}` : ""}
                 </p>
-                <h2 className="mt-1 font-editorial text-2xl text-[#161412]">
-                  {item.title}
-                </h2>
+                <div className="flex shrink-0 items-center gap-3">
+                  <span className="text-xs font-medium text-[#4A443E]">
+                    {item.priceUSD && item.priceUSD > 0
+                      ? formatPrice(item.priceUSD, currency)
+                      : "By Inquiry"}
+                  </span>
+                  <button
+                    type="button"
+                    aria-label={
+                      fittingItems.some((f) => f.id === item.id)
+                        ? "Remove from Fitting Selection"
+                        : "Save to Fitting Selection"
+                    }
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      toggleFitting(item);
+                    }}
+                    className="flex h-7 w-7 items-center justify-center text-sm text-[#4A443E] transition-colors hover:text-[#7D633A]"
+                  >
+                    {fittingItems.some((f) => f.id === item.id) ? "♥" : "♡"}
+                  </button>
+                </div>
               </div>
-              <span className="shrink-0 text-xs font-medium text-[#4A443E]">
-                {item.priceUSD && item.priceUSD > 0
-                  ? formatPrice(item.priceUSD, currency)
-                  : "By Inquiry"}
-              </span>
+              <h2 className="mt-1 font-editorial text-2xl text-[#161412]">
+                {item.title}
+              </h2>
+              <p className="mt-1 text-xs text-[#4A443E]">{item.subtitle}</p>
             </div>
-            <p className="mt-1 text-xs text-[#4A443E]">{item.subtitle}</p>
           </article>
         ))}
         </div>
