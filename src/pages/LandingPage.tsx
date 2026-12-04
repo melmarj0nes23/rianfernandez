@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { formatPrice, getCreationSlug } from "@/data/collections";
+import { MILESTONES, formatPrice, getCreationSlug } from "@/data/collections";
 import { useAtelier } from "@/context/AtelierContext";
 
 export default function LandingPage() {
@@ -369,66 +369,131 @@ export default function LandingPage() {
               </div>
             </section>
 
-            {/* 3D. ATELIER ARCHIVE — Viewport-Fitted Dark Archival Vault Band */}
+            {/* 3D. ATELIER COUTURE — Mirrored Asymmetric Split on Warm Stone (Text Right) */}
             <section
               id="landing-archive"
-              className="scroll-mt-20 bg-[#161412] px-4 py-12 text-[#FFFFFF] sm:px-8 md:flex md:min-h-[calc(100svh-5rem)] md:flex-col md:justify-center md:py-6 lg:px-10 lg:py-8"
+              className="scroll-mt-20 border-t border-[#161412]/10 bg-[#F6F5F3] px-4 py-12 sm:px-8 md:flex md:min-h-[calc(100svh-5rem)] md:flex-col md:justify-center md:py-6 lg:px-10 lg:py-8"
             >
-              <div className="mx-auto w-full max-w-[1600px] md:max-w-[min(1600px,calc((100svh-17.75rem)*2))]">
-                <div className="mb-6 flex flex-col justify-between gap-3 border-b border-[#FFFFFF]/15 pb-4 sm:flex-row sm:items-end">
-                  <div>
-                    <p className="text-[10px] font-medium uppercase tracking-[0.3em] text-[#C9B28A]">
-                      Past Collections &amp; Archival Studies
-                    </p>
-                    <h2 className="mt-1.5 font-editorial text-3xl font-normal text-[#FFFFFF] sm:text-4xl lg:text-5xl">
-                      Atelier Archive
-                    </h2>
-                    <p className="mt-2 max-w-xl text-xs text-[#FFFFFF]/75 sm:text-sm">
-                      Past-season couture, bespoke bridal studies, and rare
-                      atelier pieces preserved from earlier presentations.
-                    </p>
-                  </div>
+              <div className="mx-auto grid w-full max-w-[1600px] grid-cols-1 items-center gap-8 lg:max-w-[min(1600px,calc((100svh-10.75rem)*2.66))] lg:grid-cols-12 lg:gap-10">
+                <div className="lg:order-2 lg:col-span-3">
+                  <p className="text-[10px] font-medium uppercase tracking-[0.3em] text-[#7D633A]">
+                    Past Collections &amp; Archival Studies
+                  </p>
+                  <h2 className="mt-2.5 font-editorial text-3xl font-normal text-[#161412] sm:text-4xl lg:text-5xl">
+                    Atelier Couture
+                  </h2>
+                  <p className="mt-3 text-xs leading-relaxed text-[#4A443E] sm:text-sm">
+                    Past-season couture, bespoke bridal studies, and rare
+                    atelier pieces preserved from earlier presentations.
+                  </p>
                   <Link
                     to="/atelier-archive"
-                    className="self-start border-b border-[#FFFFFF]/70 pb-1 text-[10px] uppercase tracking-[0.26em] text-[#FFFFFF] transition-colors hover:border-[#C9B28A] hover:text-[#C9B28A] sm:self-auto"
+                    className="mt-6 inline-block border-b border-[#161412] pb-1 text-[10px] uppercase tracking-[0.26em] text-[#161412] transition-colors hover:border-[#7D633A] hover:text-[#7D633A]"
                   >
                     {archiveItems.length > 0
-                      ? `View All ${archiveItems.length} Atelier Archive ${
+                      ? `View All ${archiveItems.length} Atelier Couture ${
                           archiveItems.length === 1 ? "Look" : "Looks"
                         }`
                       : "Explore Atelier Archive"}
                   </Link>
                 </div>
 
-                <div className="grid grid-cols-1 gap-6 md:grid-cols-3 md:gap-5">
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 lg:order-1 lg:col-span-9">
                   {archiveCards.map((item) => (
                     <Link
                       key={item.key}
                       to={item.to}
-                      className="group block"
+                      className="group relative block aspect-[2/3] overflow-hidden bg-[#EAE7E1]"
                     >
-                      <div className="aspect-[2/3] overflow-hidden bg-[#221F1C]">
-                        <img
-                          src={item.image}
-                          alt={item.title}
-                          className={`h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 ${item.pos}`}
-                        />
-                      </div>
-                      <div className="mt-3 flex items-baseline justify-between gap-4">
-                        <div>
-                          <h3 className="font-editorial text-lg text-[#FFFFFF] transition-colors group-hover:text-[#C9B28A] lg:text-xl">
-                            {item.title}
-                          </h3>
-                          <p className="mt-0.5 line-clamp-1 text-xs text-[#FFFFFF]/70">
-                            {item.subtitle}
-                          </p>
-                        </div>
-                        <span className="shrink-0 text-[10px] uppercase tracking-[0.2em] text-[#C9B28A]">
-                          {item.meta}
-                        </span>
+                      <img
+                        src={item.image}
+                        alt={item.title}
+                        className={`h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 ${item.pos}`}
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#161412]/80 via-[#161412]/15 to-transparent" />
+                      <div className="absolute inset-x-0 bottom-0 p-4 text-[#FFFFFF] lg:p-5">
+                        <p className="font-editorial text-lg font-normal lg:text-xl">
+                          {item.title}
+                        </p>
+                        <p className="mt-0.5 line-clamp-2 text-[11px] text-[#EDE6DC]">
+                          {item.subtitle}
+                        </p>
                       </div>
                     </Link>
                   ))}
+                </div>
+              </div>
+            </section>
+
+            {/* 3E. CROWNED ATELIER — Dark Heritage & Milestones Contrast Band */}
+            <section
+              id="landing-crowned"
+              className="scroll-mt-20 bg-[#161412] px-4 py-12 text-[#FFFFFF] sm:px-8 md:flex md:min-h-[calc(100svh-5rem)] md:flex-col md:justify-center md:py-6 lg:px-10 lg:py-8"
+            >
+              <div className="mx-auto w-full max-w-[1600px]">
+                <div className="mb-6 flex flex-col justify-between gap-3 border-b border-[#FFFFFF]/15 pb-4 sm:flex-row sm:items-end lg:mb-8">
+                  <div>
+                    <p className="text-[10px] font-medium uppercase tracking-[0.3em] text-[#C9B28A]">
+                      House Heritage · Since 2012
+                    </p>
+                    <h2 className="mt-1.5 font-editorial text-3xl font-normal text-[#FFFFFF] sm:text-4xl lg:text-5xl">
+                      Crowned Atelier
+                    </h2>
+                  </div>
+                  <Link
+                    to="/crowned-couture"
+                    className="self-start border-b border-[#FFFFFF]/70 pb-1 text-[10px] uppercase tracking-[0.26em] text-[#FFFFFF] transition-colors hover:border-[#C9B28A] hover:text-[#C9B28A] sm:self-auto"
+                  >
+                    Explore Crowned Atelier
+                  </Link>
+                </div>
+
+                <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
+                  <div className="grid grid-cols-3 gap-3 lg:col-span-7 lg:items-start">
+                    {[
+                      landingConfig.crownCoverImage || "/images/pageant-crown.jpg",
+                      landingConfig.heroImage || "/images/hero-couture.jpg",
+                      landingConfig.bridalCoverImage || "/images/bridal-editorial.jpg",
+                    ].map((src, idx) => (
+                      <Link
+                        key={`crowned-visual-${idx}`}
+                        to="/crowned-couture"
+                        className={`group block aspect-[2/3] overflow-hidden bg-[#221F1C] ${
+                          idx === 1 ? "mt-6" : ""
+                        }`}
+                      >
+                        <img
+                          src={src}
+                          alt={`Rian Fernandez Crowned Atelier ${idx + 1}`}
+                          className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                        />
+                      </Link>
+                    ))}
+                  </div>
+
+                  <div className="divide-y divide-[#FFFFFF]/15 lg:col-span-5">
+                    {MILESTONES.map((milestone) => (
+                      <div key={milestone.year} className="py-4 first:pt-0 last:pb-0">
+                        <div className="flex items-baseline justify-between gap-4">
+                          <span className="text-[11px] font-medium uppercase tracking-[0.24em] text-[#C9B28A]">
+                            {milestone.year}
+                          </span>
+                          <span className="text-[10px] uppercase tracking-[0.2em] text-[#FFFFFF]/60">
+                            {milestone.location}
+                          </span>
+                        </div>
+                        <h3 className="mt-1 font-editorial text-xl font-normal text-[#FFFFFF] lg:text-2xl">
+                          {milestone.title}
+                        </h3>
+                        <p className="mt-0.5 text-xs font-medium text-[#EDE6DC]">
+                          {milestone.subtitle}
+                        </p>
+                        <p className="mt-1.5 text-xs leading-relaxed text-[#FFFFFF]/75">
+                          {milestone.description}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               </div>
             </section>
