@@ -34,6 +34,8 @@ export default function LandingPage() {
         <img
           src={landingConfig.heroImage}
           alt="Rian Fernandez Atelier Haute Couture"
+          fetchPriority="high"
+          decoding="sync"
           className="absolute inset-0 h-full w-full object-cover object-center"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#161412]/85 via-[#161412]/35 to-transparent" />
@@ -201,6 +203,8 @@ export default function LandingPage() {
                         <img
                           src={item.image}
                           alt={item.alt}
+                          loading="lazy"
+                          decoding="async"
                           className={`h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 ${item.pos}`}
                         />
                       </div>
@@ -265,6 +269,8 @@ export default function LandingPage() {
                       <img
                         src={item.image}
                         alt={item.alt}
+                        loading="lazy"
+                        decoding="async"
                         className={`h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 ${item.pos}`}
                       />
                     </Link>
@@ -307,6 +313,8 @@ export default function LandingPage() {
                         <img
                           src={item.image}
                           alt={item.alt}
+                          loading="lazy"
+                          decoding="async"
                           className={`h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 ${item.pos}`}
                         />
                       </div>
@@ -370,6 +378,8 @@ export default function LandingPage() {
                       <img
                         src={item.image}
                         alt={item.alt}
+                        loading="lazy"
+                        decoding="async"
                         className={`h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 ${item.pos}`}
                       />
                     </Link>
@@ -422,6 +432,8 @@ export default function LandingPage() {
                         <img
                           src={src}
                           alt={`Rian Fernandez Crowned Atelier ${idx + 1}`}
+                          loading="lazy"
+                          decoding="async"
                           className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
                         />
                       </Link>

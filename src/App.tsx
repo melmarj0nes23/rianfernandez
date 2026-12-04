@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { Suspense, lazy, useEffect } from "react";
 import {
   BrowserRouter,
   Routes,
@@ -13,20 +13,21 @@ import Footer from "@/components/Footer";
 import SelectionDrawer from "@/components/SelectionDrawer";
 import CreationModal from "@/components/CreationModal";
 import LandingPage from "@/pages/LandingPage";
-import CollectionPage from "@/pages/CollectionPage";
-import BridalPage from "@/pages/BridalPage";
-import ProductDetailPage from "@/pages/ProductDetailPage";
-import ArchivePage from "@/pages/ArchivePage";
-import AtelierPage from "@/pages/AtelierPage";
-import FilmsPage from "@/pages/FilmsPage";
-import AppointmentPage from "@/pages/AppointmentPage";
-import PoliciesPage from "@/pages/PoliciesPage";
-import SearchPage from "@/pages/SearchPage";
-import NotFoundPage from "@/pages/NotFoundPage";
-import SignInPage from "@/pages/SignInPage";
-import SignUpPage from "@/pages/SignUpPage";
-import ProfilePage from "@/pages/ProfilePage";
-import AdminPage from "@/pages/AdminPage";
+
+const CollectionPage = lazy(() => import("@/pages/CollectionPage"));
+const BridalPage = lazy(() => import("@/pages/BridalPage"));
+const ProductDetailPage = lazy(() => import("@/pages/ProductDetailPage"));
+const ArchivePage = lazy(() => import("@/pages/ArchivePage"));
+const AtelierPage = lazy(() => import("@/pages/AtelierPage"));
+const FilmsPage = lazy(() => import("@/pages/FilmsPage"));
+const AppointmentPage = lazy(() => import("@/pages/AppointmentPage"));
+const PoliciesPage = lazy(() => import("@/pages/PoliciesPage"));
+const SearchPage = lazy(() => import("@/pages/SearchPage"));
+const NotFoundPage = lazy(() => import("@/pages/NotFoundPage"));
+const SignInPage = lazy(() => import("@/pages/SignInPage"));
+const SignUpPage = lazy(() => import("@/pages/SignUpPage"));
+const ProfilePage = lazy(() => import("@/pages/ProfilePage"));
+const AdminPage = lazy(() => import("@/pages/AdminPage"));
 import { Creation } from "@/data/collections";
 
 function ScrollToTop() {
@@ -94,7 +95,8 @@ function AppShell() {
       {!isAdminRoute && <Navbar />}
 
       <div className="flex-1">
-        <Routes>
+        <Suspense fallback={<div className="min-h-[60vh]" />}>
+          <Routes>
           <Route path="/" element={<LandingPage />} />
           <Route
             path="/haute-couture"
@@ -198,7 +200,8 @@ function AppShell() {
             element={<AuthenticateWithRedirectCallback />}
           />
           <Route path="*" element={<NotFoundPage />} />
-        </Routes>
+          </Routes>
+        </Suspense>
       </div>
 
       {!isAdminRoute && <Footer />}
