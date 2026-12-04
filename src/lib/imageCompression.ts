@@ -6,8 +6,8 @@ export interface CompressedImageResult {
   compressedSize: number;
 }
 
-const MAX_DIMENSION = 1440;
-const TARGET_MAX_BYTES = 280 * 1024;
+const MAX_DIMENSION = 1200;
+const TARGET_MAX_BYTES = 220 * 1024;
 
 async function loadDrawable(
   file: File
@@ -106,8 +106,8 @@ export async function compressImageForCDN(
 
     if (!blob) throw new Error("Image compression failed.");
 
-    // Step down quality until under ~280 KB (or floor at 0.58 to preserve beadwork detail)
-    for (const q of [0.68, 0.58]) {
+    // Step down quality until under ~220 KB (or floor at 0.54 to preserve beadwork detail)
+    for (const q of [0.65, 0.54]) {
       if (blob.size <= TARGET_MAX_BYTES) break;
       const next = await canvasToBlob(canvas, mimeType, q);
       if (next && next.type === mimeType && next.size < blob.size) {
