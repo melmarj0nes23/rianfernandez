@@ -229,14 +229,14 @@ export default function LandingPage() {
               className="scroll-mt-20 border-t border-[#161412]/10 bg-[#F6F5F3] px-4 py-12 sm:px-8 md:flex md:min-h-[calc(100svh-5rem)] md:flex-col md:justify-center md:py-6 lg:px-10 lg:py-8"
             >
               <div className="mx-auto grid w-full max-w-[1600px] grid-cols-1 items-center gap-8 lg:max-w-[min(1600px,calc((100svh-10.75rem)*2.66))] lg:grid-cols-12 lg:gap-10">
-                <div className="lg:col-span-3">
+                <div className="text-center lg:col-span-3 lg:text-left">
                   <p className="text-[10px] font-medium uppercase tracking-[0.3em] text-[#7D633A]">
                     Flagship Salon · By Commission
                   </p>
                   <h2 className="mt-2.5 font-editorial text-3xl font-normal text-[#161412] sm:text-4xl lg:text-5xl">
                     Haute Couture
                   </h2>
-                  <p className="mt-3 text-xs leading-relaxed text-[#4A443E] sm:text-sm">
+                  <p className="mx-auto mt-3 max-w-md text-xs leading-relaxed text-[#4A443E] sm:text-sm lg:mx-0">
                     One-of-one sculptural eveningwear draped, hand-beaded, and
                     finished over hundreds of atelier hours in Manila and
                     Alcala.
@@ -335,14 +335,14 @@ export default function LandingPage() {
               className="scroll-mt-20 border-t border-[#161412]/10 bg-[#F6F5F3] px-4 py-12 sm:px-8 md:flex md:min-h-[calc(100svh-5rem)] md:flex-col md:justify-center md:py-6 lg:px-10 lg:py-8"
             >
               <div className="mx-auto grid w-full max-w-[1600px] grid-cols-1 items-center gap-8 lg:max-w-[min(1600px,calc((100svh-10.75rem)*2.66))] lg:grid-cols-12 lg:gap-10">
-                <div className="lg:order-2 lg:col-span-3">
+                <div className="text-center lg:order-2 lg:col-span-3 lg:text-left">
                   <p className="text-[10px] font-medium uppercase tracking-[0.3em] text-[#7D633A]">
                     Past Collections &amp; Archival Studies
                   </p>
                   <h2 className="mt-2.5 font-editorial text-3xl font-normal text-[#161412] sm:text-4xl lg:text-5xl">
                     Atelier Archive
                   </h2>
-                  <p className="mt-3 text-xs leading-relaxed text-[#4A443E] sm:text-sm">
+                  <p className="mx-auto mt-3 max-w-md text-xs leading-relaxed text-[#4A443E] sm:text-sm lg:mx-0">
                     Past-season couture, bespoke bridal studies, and rare
                     atelier pieces preserved from earlier presentations.
                   </p>
@@ -384,7 +384,7 @@ export default function LandingPage() {
               className="scroll-mt-20 bg-[#161412] px-4 py-12 text-[#FFFFFF] sm:px-8 md:flex md:min-h-[calc(100svh-5rem)] md:flex-col md:justify-center md:py-6 lg:px-10 lg:py-8"
             >
               <div className="mx-auto w-full max-w-[1600px]">
-                <div className="mb-6 flex flex-col justify-between gap-3 border-b border-[#FFFFFF]/15 pb-4 sm:flex-row sm:items-end lg:mb-8">
+                <div className="mb-6 flex flex-col items-center justify-between gap-3 border-b border-[#FFFFFF]/15 pb-4 text-center sm:flex-row sm:items-end sm:text-left lg:mb-8">
                   <div>
                     <p className="text-[10px] font-medium uppercase tracking-[0.3em] text-[#C9B28A]">
                       House Heritage · Since 2012
@@ -395,7 +395,7 @@ export default function LandingPage() {
                   </div>
                   <Link
                     to="/crowned-couture"
-                    className="self-start border-b border-[#FFFFFF]/70 pb-1 text-[10px] uppercase tracking-[0.26em] text-[#FFFFFF] transition-colors hover:border-[#C9B28A] hover:text-[#C9B28A] sm:self-auto"
+                    className="self-center border-b border-[#FFFFFF]/70 pb-1 text-[10px] uppercase tracking-[0.26em] text-[#FFFFFF] transition-colors hover:border-[#C9B28A] hover:text-[#C9B28A] sm:self-auto"
                   >
                     Explore Crowned Atelier
                   </Link>
