@@ -944,15 +944,18 @@ export default function AdminPage() {
         </div>
       )}
 
-      {/* TAB 2: LANDING PAGE EDITOR (COPY + EVERY LANDING IMAGE) */}
+      {/* TAB 2: LANDING PAGE EDITOR (HERO, CATEGORY SHOWCASES, INVITATION) */}
       {activeTab === "landing" && (
         <form onSubmit={handleSaveLanding} className="mt-10 space-y-10">
-          {/* Editorial Copy + Hero Cover */}
+          {/* 1. Hero Section */}
           <div className="grid grid-cols-1 gap-8 border border-[#161412]/12 bg-[#FFFFFF] p-7 sm:p-9 lg:grid-cols-12">
             <div className="space-y-6 lg:col-span-7">
               <div className="border-b border-[#161412]/10 pb-4">
-                <h2 className="font-editorial text-3xl text-[#161412]">
-                  Hero &amp; Atelier Copy
+                <p className="text-[10px] uppercase tracking-[0.26em] text-[#7D633A]">
+                  Above the Fold
+                </p>
+                <h2 className="mt-1 font-editorial text-3xl text-[#161412]">
+                  Hero Section
                 </h2>
               </div>
 
@@ -1001,66 +1004,6 @@ export default function AdminPage() {
                   />
                 </div>
               </div>
-
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <div>
-                  <label className="block text-[10px] uppercase tracking-[0.22em] text-[#4A443E]">
-                    Atelier Invitation Headline
-                  </label>
-                  <input
-                    type="text"
-                    value={
-                      draftLanding.consultationsTitle === "Alcala · Makati · Worldwide"
-                        ? "By Private Appointment,"
-                        : draftLanding.consultationsTitle
-                    }
-                    onChange={(e) =>
-                      setDraftLanding({
-                        ...draftLanding,
-                        consultationsTitle: e.target.value,
-                      })
-                    }
-                    className="mt-1.5 w-full border-b border-[#161412]/25 bg-transparent py-2 text-sm outline-none"
-                  />
-                </div>
-                <div>
-                  <label className="block text-[10px] uppercase tracking-[0.22em] text-[#4A443E]">
-                    Atelier Invitation Italic Line
-                  </label>
-                  <input
-                    type="text"
-                    value={
-                      draftLanding.consultationsHighlight === "Enter the Private Atelier"
-                        ? "Step Inside the Atelier."
-                        : draftLanding.consultationsHighlight
-                    }
-                    onChange={(e) =>
-                      setDraftLanding({
-                        ...draftLanding,
-                        consultationsHighlight: e.target.value,
-                      })
-                    }
-                    className="mt-1.5 w-full border-b border-[#161412]/25 bg-transparent py-2 text-sm italic outline-none"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-[10px] uppercase tracking-[0.22em] text-[#4A443E]">
-                  Atelier Invitation Copy
-                </label>
-                <textarea
-                  rows={2}
-                  value={draftLanding.consultationsBody}
-                  onChange={(e) =>
-                    setDraftLanding({
-                      ...draftLanding,
-                      consultationsBody: e.target.value,
-                    })
-                  }
-                  className="mt-1.5 w-full border border-[#161412]/20 bg-transparent p-3 text-xs outline-none"
-                />
-              </div>
             </div>
 
             <div className="space-y-4 lg:col-span-5">
@@ -1078,7 +1021,7 @@ export default function AdminPage() {
             </div>
           </div>
 
-          {/* Tabbed Showcase Cards (3 Frames per Tab) */}
+          {/* 2. Tabbed Showcase Cards (3 Frames per Tab) */}
           {(() => {
             const tabLabels = {
               rtw: {
@@ -1204,6 +1147,78 @@ export default function AdminPage() {
               </div>
             );
           })()}
+
+          {/* 3. Private Atelier Invitation Section */}
+          <div className="space-y-6 border border-[#161412]/12 bg-[#FFFFFF] p-7 sm:p-9">
+            <div className="border-b border-[#161412]/10 pb-4">
+              <p className="text-[10px] uppercase tracking-[0.26em] text-[#7D633A]">
+                Bottom Consultation Band
+              </p>
+              <h2 className="mt-1 font-editorial text-3xl text-[#161412]">
+                Atelier Invitation
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+              <div>
+                <label className="block text-[10px] uppercase tracking-[0.22em] text-[#4A443E]">
+                  Atelier Invitation Headline
+                </label>
+                <input
+                  type="text"
+                  value={
+                    draftLanding.consultationsTitle === "Alcala · Makati · Worldwide"
+                      ? "By Private Appointment,"
+                      : draftLanding.consultationsTitle
+                  }
+                  onChange={(e) =>
+                    setDraftLanding({
+                      ...draftLanding,
+                      consultationsTitle: e.target.value,
+                    })
+                  }
+                  className="mt-1.5 w-full border-b border-[#161412]/25 bg-transparent py-2 text-sm outline-none"
+                />
+              </div>
+              <div>
+                <label className="block text-[10px] uppercase tracking-[0.22em] text-[#4A443E]">
+                  Atelier Invitation Italic Line
+                </label>
+                <input
+                  type="text"
+                  value={
+                    draftLanding.consultationsHighlight === "Enter the Private Atelier"
+                      ? "Step Inside the Atelier."
+                      : draftLanding.consultationsHighlight
+                  }
+                  onChange={(e) =>
+                    setDraftLanding({
+                      ...draftLanding,
+                      consultationsHighlight: e.target.value,
+                    })
+                  }
+                  className="mt-1.5 w-full border-b border-[#161412]/25 bg-transparent py-2 text-sm italic outline-none"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-[10px] uppercase tracking-[0.22em] text-[#4A443E]">
+                Atelier Invitation Copy
+              </label>
+              <textarea
+                rows={3}
+                value={draftLanding.consultationsBody}
+                onChange={(e) =>
+                  setDraftLanding({
+                    ...draftLanding,
+                    consultationsBody: e.target.value,
+                  })
+                }
+                className="mt-1.5 w-full border border-[#161412]/20 bg-transparent p-3 text-xs outline-none"
+              />
+            </div>
+          </div>
 
           <div className="flex flex-wrap items-center justify-between gap-4">
             {landingNotice ? (
