@@ -31,6 +31,10 @@ export const onRequestPost = async ({
     return Response.json({ ok: true, persisted: false });
   }
 
+  await env.DB.prepare(
+    "CREATE TABLE IF NOT EXISTS subscribers (email TEXT PRIMARY KEY, created_at INTEGER NOT NULL)"
+  ).run();
+
   const result = await env.DB.prepare(
     "INSERT OR IGNORE INTO subscribers (email, created_at) VALUES (?, ?)"
   )

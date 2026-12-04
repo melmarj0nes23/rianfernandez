@@ -459,6 +459,29 @@ export function AtelierProvider({ children }: { children: React.ReactNode }) {
     if (hasHydratedFromClerk.current) return;
     hasHydratedFromClerk.current = true;
 
+    const primaryEmail = user.primaryEmailAddress?.emailAddress;
+    const createdMs = user.createdAt ? new Date(user.createdAt).getTime() : 0;
+    const isBrandNewAccount =
+      createdMs > 0 && Date.now() - createdMs < 15 * 60 * 1000;
+    if (primaryEmail && isBrandNewAccount) {
+      const welcomeKey = `rf_welcomed_${user.id}`;
+      try {
+        if (!localStorage.getItem(welcomeKey)) {
+          localStorage.setItem(welcomeKey, "1");
+          void fetch("/api/public/welcome", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              email: primaryEmail,
+              firstName: user.firstName || "",
+            }),
+          }).catch(() => {});
+        }
+      } catch {
+        // ignore storage errors
+      }
+    }
+
     const meta = (user.unsafeMetadata || {}) as {
       bag?: CompactBagItem[];
       fittingIds?: string[];
