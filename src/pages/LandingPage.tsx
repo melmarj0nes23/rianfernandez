@@ -200,12 +200,12 @@ export default function LandingPage() {
                   </p>
                 </div>
 
-                <div className="grid grid-cols-1 gap-6 md:grid-cols-3 md:gap-5">
+                <div className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:grid md:grid-cols-3 md:gap-5 md:overflow-visible md:pb-0">
                   {rtwCards.map((item) => (
                     <Link
                       key={item.key}
                       to={item.to}
-                      className="group block"
+                      className="group block w-[74vw] shrink-0 snap-start sm:w-[46vw] md:w-auto"
                     >
                       <div className="aspect-[2/3] overflow-hidden bg-[#F6F5F3]">
                         <img
@@ -278,12 +278,14 @@ export default function LandingPage() {
                   </Link>
                 </div>
 
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 lg:col-span-9">
-                  {coutureCards.map((item) => (
+                <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-4 lg:col-span-9">
+                  {coutureCards.map((item, idx) => (
                     <Link
                       key={item.key}
                       to={item.to}
-                      className="group relative block aspect-[2/3] overflow-hidden bg-[#EAE7E1]"
+                      className={`group relative block aspect-[2/3] overflow-hidden bg-[#EAE7E1] ${
+                        idx === 0 ? "col-span-2 aspect-[4/5] sm:col-span-1 sm:aspect-[2/3]" : ""
+                      }`}
                     >
                       <img
                         src={item.image}
@@ -323,12 +325,14 @@ export default function LandingPage() {
                   </p>
                 </div>
 
-                <div className="grid grid-cols-1 gap-6 md:grid-cols-3 md:items-start md:gap-5">
+                <div className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:grid md:grid-cols-3 md:items-start md:gap-5 md:overflow-visible md:pb-0">
                   {bridalCards.map((item, idx) => (
                     <Link
                       key={item.key}
                       to={item.to}
-                      className={`group block ${idx === 1 ? "md:mt-6" : ""}`}
+                      className={`group block w-[74vw] shrink-0 snap-start sm:w-[46vw] md:w-auto ${
+                        idx === 1 ? "md:mt-6" : ""
+                      }`}
                     >
                       <div className="aspect-[2/3] overflow-hidden bg-[#F6F5F3]">
                         <img
@@ -398,12 +402,14 @@ export default function LandingPage() {
                   </Link>
                 </div>
 
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 lg:order-1 lg:col-span-9">
-                  {archiveCards.map((item) => (
+                <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-4 lg:order-1 lg:col-span-9">
+                  {archiveCards.map((item, idx) => (
                     <Link
                       key={item.key}
                       to={item.to}
-                      className="group relative block aspect-[2/3] overflow-hidden bg-[#EAE7E1]"
+                      className={`group relative block aspect-[2/3] overflow-hidden bg-[#EAE7E1] ${
+                        idx === 0 ? "col-span-2 aspect-[4/5] sm:col-span-1 sm:aspect-[2/3]" : ""
+                      }`}
                     >
                       <img
                         src={item.image}
@@ -449,7 +455,7 @@ export default function LandingPage() {
                 </div>
 
                 <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
-                  <div className="grid grid-cols-3 gap-3 lg:col-span-7 lg:items-start">
+                  <div className="grid grid-cols-3 gap-2 sm:gap-3 lg:col-span-7 lg:items-start">
                     {[
                       landingConfig.showcaseImages?.crowned?.[0] ||
                         landingConfig.crownCoverImage ||
@@ -463,7 +469,7 @@ export default function LandingPage() {
                         key={`crowned-visual-${idx}`}
                         to="/crowned-couture"
                         className={`group block aspect-[2/3] overflow-hidden bg-[#221F1C] ${
-                          idx === 1 ? "mt-6" : ""
+                          idx === 1 ? "mt-3 sm:mt-6" : ""
                         }`}
                       >
                         <img
