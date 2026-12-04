@@ -6,7 +6,8 @@ export interface CompressedImageResult {
   compressedSize: number;
 }
 
-const MAX_DIMENSION = 1600;
+const MAX_DIMENSION = 1440;
+const TARGET_MAX_BYTES = 280 * 1024;
 
 async function loadDrawable(
   file: File
@@ -93,24 +94,24 @@ export async function compressImageForCDN(
     ctx.imageSmoothingQuality = "high";
     ctx.drawImage(source, 0, 0, targetW, targetH);
 
-    // Prefer WebP for superior quality-to-size ratio; fallback to JPEG for older iOS Safari
-    let blob = await canvasToBlob(canvas, "image/webp", 0.78);
-    let mimeType = "image/webp";
-    let ext = "webp";
+    // Prefer WebP for superior quality-to-size ratio; fallback to JPEG for iOS Safari
+    const webpTest = await canvasToBlob(canvas, "image/webp", 0.78);
+    const useWebp = Boolean(webpTest && webpTest.type === "image/webp");
+    const mimeType = useWebp ? "image/webp" : "image/jpeg";
+    const ext = useWebp ? "webp" : "jpg";
 
-    if (!blob || blob.type !== "image/webp") {
-      blob = await canvasToBlob(canvas, "image/jpeg", 0.8);
-      mimeType = "image/jpeg";
-      ext = "jpg";
-    }
+    let blob = useWebp
+      ? webpTest
+      : await canvasToBlob(canvas, "image/jpeg", 0.78);
 
     if (!blob) throw new Error("Image compression failed.");
 
-    // If still larger than the original file, step down quality once
-    if (blob.size >= file.size) {
-      const tighter = await canvasToBlob(canvas, mimeType, 0.68);
-      if (tighter && tighter.type === mimeType && tighter.size < blob.size) {
-        blob = tighter;
+    // Step down quality until under ~280 KB (or floor at 0.58 to preserve beadwork detail)
+    for (const q of [0.68, 0.58]) {
+      if (blob.size <= TARGET_MAX_BYTES) break;
+      const next = await canvasToBlob(canvas, mimeType, q);
+      if (next && next.type === mimeType && next.size < blob.size) {
+        blob = next;
       }
     }
 
