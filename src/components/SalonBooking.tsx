@@ -7,6 +7,99 @@ interface SalonBookingProps {
   fittingItems: Creation[];
 }
 
+const TIME_WINDOWS = [
+  { id: "flexible", label: "Flexible / Concierge to Advise" },
+  {
+    id: "morning",
+    label: "Morning (10:00 AM – 12:00 PM)",
+    startHour: 10,
+    startMin: 0,
+    endHour: 12,
+    endMin: 0,
+  },
+  {
+    id: "afternoon",
+    label: "Afternoon (1:00 PM – 3:00 PM)",
+    startHour: 13,
+    startMin: 0,
+    endHour: 15,
+    endMin: 0,
+  },
+  {
+    id: "late_afternoon",
+    label: "Late Afternoon (3:00 PM – 5:30 PM)",
+    startHour: 15,
+    startMin: 0,
+    endHour: 17,
+    endMin: 30,
+  },
+] as const;
+
+type TimeWindowId = (typeof TIME_WINDOWS)[number]["id"];
+
+function getTimeZoneOffsetMinutes(date: Date, timeZone: string): number {
+  try {
+    const parts = new Intl.DateTimeFormat("en-US", {
+      timeZone,
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hour12: false,
+    }).formatToParts(date);
+    const get = (type: string) =>
+      Number(parts.find((p) => p.type === type)?.value || 0);
+    const asUtc = Date.UTC(
+      get("year"),
+      get("month") - 1,
+      get("day"),
+      get("hour") === 24 ? 0 : get("hour"),
+      get("minute"),
+      get("second")
+    );
+    return Math.round((asUtc - date.getTime()) / 60000);
+  } catch {
+    return 480; // fallback to PHT (UTC+8)
+  }
+}
+
+function formatPhtEquivalent(
+  windowId: TimeWindowId,
+  dateStr: string,
+  visitorTz: string,
+  isVirtual: boolean
+): string {
+  const win = TIME_WINDOWS.find((w) => w.id === windowId) || TIME_WINDOWS[0];
+  if (win.id === "flexible") return win.label;
+  if (!isVirtual || visitorTz === "Asia/Manila") {
+    return `${win.label.replace(")", " PHT)")}`;
+  }
+
+  try {
+    const [y, m, d] = (dateStr || new Date().toISOString().slice(0, 10))
+      .split("-")
+      .map(Number);
+    const startApprox = Date.UTC(y, m - 1, d, win.startHour, win.startMin);
+    const endApprox = Date.UTC(y, m - 1, d, win.endHour, win.endMin);
+    const startOffset = getTimeZoneOffsetMinutes(new Date(startApprox), visitorTz);
+    const endOffset = getTimeZoneOffsetMinutes(new Date(endApprox), visitorTz);
+    const phtFmt = new Intl.DateTimeFormat("en-US", {
+      timeZone: "Asia/Manila",
+      hour: "numeric",
+      minute: "2-digit",
+      hour12: true,
+    });
+    const phtStart = phtFmt.format(new Date(startApprox - startOffset * 60000));
+    const phtEnd = phtFmt.format(new Date(endApprox - endOffset * 60000));
+    const shortTz = visitorTz.replace(/_/g, " ");
+    return `${win.label.replace(")", ` ${shortTz})`)} · ${phtStart} – ${phtEnd} PHT`;
+  } catch {
+    return win.label;
+  }
+}
+
 export default function SalonBooking({ fittingItems }: SalonBookingProps) {
   const [selectedSalon, setSelectedSalon] = useState("makati");
   const [inquiryType, setInquiryType] = useState("Bridal Couture");
@@ -14,12 +107,23 @@ export default function SalonBooking({ fittingItems }: SalonBookingProps) {
   const [clientEmail, setClientEmail] = useState("");
   const [clientPhone, setClientPhone] = useState("");
   const [preferredDate, setPreferredDate] = useState("");
-  const [preferredTime, setPreferredTime] = useState(
-    "Flexible / Concierge to Advise"
-  );
+  const [preferredTimeId, setPreferredTimeId] =
+    useState<TimeWindowId>("flexible");
   const [notes, setNotes] = useState("");
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+
+  const visitorTz =
+    typeof Intl !== "undefined"
+      ? Intl.DateTimeFormat().resolvedOptions().timeZone || "Asia/Manila"
+      : "Asia/Manila";
+  const isVirtual = selectedSalon === "virtual";
+  const formattedPreferredTime = formatPhtEquivalent(
+    preferredTimeId,
+    preferredDate,
+    visitorTz,
+    isVirtual
+  );
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -36,7 +140,7 @@ export default function SalonBooking({ fittingItems }: SalonBookingProps) {
           salon: selectedSalon,
           inquiryType,
           preferredDate,
-          preferredTime,
+          preferredTime: formattedPreferredTime,
           notes,
           items: fittingItems.map((item) => ({
             id: item.id,
@@ -304,18 +408,30 @@ export default function SalonBooking({ fittingItems }: SalonBookingProps) {
                   </div>
                   <div>
                     <label className="block text-[10px] uppercase tracking-[0.22em] text-[#6E675F]">
-                      Preferred Time Window
+                      {isVirtual
+                        ? `Preferred Time (${visitorTz.replace(/_/g, " ")})`
+                        : "Preferred Time (Philippine Time · PHT)"}
                     </label>
                     <select
-                      value={preferredTime}
-                      onChange={(e) => setPreferredTime(e.target.value)}
+                      value={preferredTimeId}
+                      onChange={(e) =>
+                        setPreferredTimeId(e.target.value as TimeWindowId)
+                      }
                       className="mt-2 w-full border border-[#161412]/20 bg-transparent px-3.5 py-3 text-xs text-[#161412] outline-none focus:border-[#A6895B]"
                     >
-                      <option>Flexible / Concierge to Advise</option>
-                      <option>Morning (10:00 AM – 12:00 PM)</option>
-                      <option>Afternoon (1:00 PM – 3:00 PM)</option>
-                      <option>Late Afternoon (3:00 PM – 5:30 PM)</option>
+                      {TIME_WINDOWS.map((w) => (
+                        <option key={w.id} value={w.id}>
+                          {w.label}
+                        </option>
+                      ))}
                     </select>
+                    {isVirtual &&
+                      preferredTimeId !== "flexible" &&
+                      visitorTz !== "Asia/Manila" && (
+                        <p className="mt-1.5 text-[11px] text-[#7D633A]">
+                          Atelier Time: {formattedPreferredTime.split(" · ")[1]}
+                        </p>
+                      )}
                   </div>
                 </div>
 
