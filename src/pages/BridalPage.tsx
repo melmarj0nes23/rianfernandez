@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { SilhouetteCut, getCreationCut, getCreationSlug } from "@/data/collections";
 import { useAtelier } from "@/context/AtelierContext";
@@ -61,6 +61,26 @@ export default function BridalPage() {
   const activeCutParam = searchParams.get("cut");
   const showAllParam = searchParams.get("all");
   const { creations, bridalConfig } = useAtelier();
+  const [subheaderPinned, setSubheaderPinned] = useState(false);
+
+  useEffect(() => {
+    if (activeCutParam || showAllParam) {
+      setSubheaderPinned(false);
+      return;
+    }
+    const heroEl = document.getElementById("bridal-hero");
+    if (!heroEl) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setSubheaderPinned(!entry.isIntersecting);
+      },
+      { threshold: 0, rootMargin: "-80px 0px 0px 0px" }
+    );
+
+    observer.observe(heroEl);
+    return () => observer.disconnect();
+  }, [activeCutParam, showAllParam]);
 
   if (activeCutParam || showAllParam) {
     return (
@@ -117,7 +137,32 @@ export default function BridalPage() {
         </div>
       </section>
 
-      {/* 2. EDGE-TO-EDGE 4-COLUMN LOOKBOOK BANDS */}
+      {/* 2. DESKTOP-ONLY SILHOUETTE JUMP BAR (hidden on mobile) */}
+      <div className="hidden h-[52px] md:block">
+        <nav
+          aria-label="Bridal silhouettes"
+          className={`border-b border-[#161412]/10 bg-[#FFFFFF] [transform:translate3d(0,0,0)] ${
+            subheaderPinned
+              ? "fixed inset-x-0 top-20 z-30"
+              : "relative z-30"
+          }`}
+        >
+          <div className="flex items-center justify-center gap-12 px-4 py-4">
+            {BRIDAL_SECTIONS.map((sec) => (
+              <button
+                key={sec.id}
+                type="button"
+                onClick={() => scrollToSection(sec.id)}
+                className="text-[11px] uppercase tracking-[0.24em] text-[#4A443E] transition-colors hover:text-[#161412]"
+              >
+                {sec.label}
+              </button>
+            ))}
+          </div>
+        </nav>
+      </div>
+
+      {/* 3. EDGE-TO-EDGE 4-COLUMN LOOKBOOK BANDS */}
       <div className="divide-y divide-[#161412]/8">
         {BRIDAL_SECTIONS.map((sec) => {
           const cutMatches = bridalCreations.filter(

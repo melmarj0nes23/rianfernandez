@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { LineCategory, getCreationSlug } from "@/data/collections";
 import { useAtelier } from "@/context/AtelierContext";
@@ -74,8 +74,48 @@ const LANDING_SECTIONS: {
 
 export default function LandingPage() {
   const { creations, landingConfig } = useAtelier();
+  const [activeSection, setActiveSection] = useState<string>("landing-rtw");
+  const [subheaderPinned, setSubheaderPinned] = useState(false);
+
+  useEffect(() => {
+    const heroEl = document.getElementById("landing-hero");
+    if (!heroEl) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setSubheaderPinned(!entry.isIntersecting);
+      },
+      { threshold: 0, rootMargin: "-80px 0px 0px 0px" }
+    );
+
+    observer.observe(heroEl);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const els = LANDING_SECTIONS.map((s) =>
+      document.getElementById(s.id)
+    ).filter((el): el is HTMLElement => Boolean(el));
+    if (els.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (visible?.target.id) {
+          setActiveSection(visible.target.id);
+        }
+      },
+      { rootMargin: "-25% 0px -45% 0px", threshold: [0.1, 0.35, 0.6] }
+    );
+
+    els.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
 
   const scrollToSection = (id: string) => {
+    setActiveSection(id);
     const el = document.getElementById(id);
     if (el) {
       el.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -116,7 +156,36 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* 2. EDGE-TO-EDGE 4-COLUMN SHOWCASE BANDS */}
+      {/* 2. DESKTOP-ONLY SUBHEADER JUMP BAR (hidden on mobile) */}
+      <div className="hidden h-[52px] md:block">
+        <nav
+          aria-label="Atelier collections"
+          className={`border-b border-[#161412]/10 bg-[#FFFFFF] [transform:translate3d(0,0,0)] ${
+            subheaderPinned
+              ? "fixed inset-x-0 top-20 z-30"
+              : "relative z-30"
+          }`}
+        >
+          <div className="flex items-center justify-center gap-12 px-4 py-4">
+            {LANDING_SECTIONS.map((sec) => (
+              <button
+                key={sec.id}
+                type="button"
+                onClick={() => scrollToSection(sec.id)}
+                className={`whitespace-nowrap pb-0.5 text-[11px] uppercase tracking-[0.24em] transition-colors ${
+                  activeSection === sec.id
+                    ? "border-b border-[#161412] text-[#161412]"
+                    : "text-[#4A443E] hover:text-[#161412]"
+                }`}
+              >
+                {sec.label}
+              </button>
+            ))}
+          </div>
+        </nav>
+      </div>
+
+      {/* 3. EDGE-TO-EDGE 4-COLUMN SHOWCASE BANDS */}
       <div className="divide-y divide-[#161412]/8">
         {LANDING_SECTIONS.map((sec) => {
           const lineMatches = creations.filter((c) => c.line === sec.line);
