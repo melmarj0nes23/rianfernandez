@@ -183,7 +183,7 @@ export default function LandingPage() {
 
                 <div
                   ref={rtwScrollRef}
-                  className="-mx-4 flex snap-x snap-mandatory gap-2 overflow-x-auto px-[16vw] pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:-mx-8 md:mx-0 md:grid md:grid-cols-3 md:gap-2 md:overflow-visible md:px-0 md:pb-0"
+                  className="-mx-4 flex snap-x snap-mandatory gap-1 overflow-x-auto px-[16vw] pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:-mx-8 md:mx-0 md:grid md:grid-cols-3 md:gap-1 md:overflow-visible md:px-0 md:pb-0"
                 >
                   {rtwCards.map((item) => (
                     <Link
@@ -247,7 +247,7 @@ export default function LandingPage() {
                   </Link>
                 </div>
 
-                <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3 sm:gap-2 lg:col-span-9">
+                <div className="grid grid-cols-2 gap-1 sm:grid-cols-3 sm:gap-1 lg:col-span-9">
                   {coutureCards.map((item, idx) => (
                     <Link
                       key={item.key}
@@ -287,7 +287,7 @@ export default function LandingPage() {
 
                 <div
                   ref={bridalScrollRef}
-                  className="-mx-4 flex snap-x snap-mandatory gap-2 overflow-x-auto px-[16vw] pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:-mx-8 md:mx-0 md:grid md:grid-cols-3 md:items-start md:gap-2 md:overflow-visible md:px-0 md:pb-0"
+                  className="-mx-4 flex snap-x snap-mandatory gap-1 overflow-x-auto px-[16vw] pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:-mx-8 md:mx-0 md:grid md:grid-cols-3 md:items-start md:gap-1 md:overflow-visible md:px-0 md:pb-0"
                 >
                   {bridalCards.map((item, idx) => (
                     <Link
@@ -352,7 +352,7 @@ export default function LandingPage() {
                   </Link>
                 </div>
 
-                <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3 sm:gap-2 lg:order-1 lg:col-span-9">
+                <div className="grid grid-cols-2 gap-1 sm:grid-cols-3 sm:gap-1 lg:order-1 lg:col-span-9">
                   {archiveCards.map((item, idx) => (
                     <Link
                       key={item.key}
@@ -396,7 +396,7 @@ export default function LandingPage() {
                 </div>
 
                 <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
-                  <div className="grid grid-cols-3 gap-1.5 sm:gap-2 lg:col-span-7 lg:items-start">
+                  <div className="grid grid-cols-3 gap-1 sm:gap-1 lg:col-span-7 lg:items-start">
                     {[
                       landingConfig.showcaseImages?.crowned?.[0] ||
                         landingConfig.crownCoverImage ||
