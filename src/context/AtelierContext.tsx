@@ -26,7 +26,10 @@ export interface LandingConfig {
   consultationsHighlight: string;
   consultationsBody: string;
   showcaseImages?: Partial<
-    Record<"rtw" | "couture" | "bridal" | "archive" | "films", string[]>
+    Record<
+      "rtw" | "couture" | "bridal" | "archive" | "crowned" | "films",
+      string[]
+    >
   >;
   coutureStripImages?: string[];
 }
@@ -63,6 +66,11 @@ export const DEFAULT_LANDING_CONFIG: LandingConfig = {
       "/images/pageant-crown.jpg",
     ],
     archive: [
+      "/images/hero-couture.jpg",
+      "/images/bridal-editorial.jpg",
+      "/images/pageant-crown.jpg",
+    ],
+    crowned: [
       "/images/pageant-crown.jpg",
       "/images/hero-couture.jpg",
       "/images/bridal-editorial.jpg",

@@ -451,9 +451,13 @@ export default function LandingPage() {
                 <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
                   <div className="grid grid-cols-3 gap-3 lg:col-span-7 lg:items-start">
                     {[
-                      landingConfig.crownCoverImage || "/images/pageant-crown.jpg",
-                      landingConfig.heroImage || "/images/hero-couture.jpg",
-                      landingConfig.bridalCoverImage || "/images/bridal-editorial.jpg",
+                      landingConfig.showcaseImages?.crowned?.[0] ||
+                        landingConfig.crownCoverImage ||
+                        "/images/pageant-crown.jpg",
+                      landingConfig.showcaseImages?.crowned?.[1] ||
+                        "/images/hero-couture.jpg",
+                      landingConfig.showcaseImages?.crowned?.[2] ||
+                        "/images/bridal-editorial.jpg",
                     ].map((src, idx) => (
                       <Link
                         key={`crowned-visual-${idx}`}

@@ -118,7 +118,7 @@ export default function AdminPage() {
   const [draftLanding, setDraftLanding] = useState(landingConfig);
   const [landingNotice, setLandingNotice] = useState("");
   const [landingShowcaseTab, setLandingShowcaseTab] = useState<
-    "rtw" | "couture" | "bridal" | "archive"
+    "rtw" | "couture" | "bridal" | "archive" | "crowned"
   >("rtw");
 
   // Atelier & Archive Draft
@@ -707,7 +707,7 @@ export default function AdminPage() {
                       <option value="couture">Haute Couture</option>
                       <option value="bridal">Bridal Couture</option>
                       <option value="rtw">Ready-to-Wear</option>
-                      <option value="archive">Atelier Archive</option>
+                      <option value="archive">Atelier Couture (Archive)</option>
                     </select>
                   </div>
                   <div>
@@ -1109,8 +1109,17 @@ export default function AdminPage() {
                 ],
               },
               archive: {
-                name: "Atelier Archive",
-                cards: ["Past Couture", "Archival Bridal", "The House · Est. 2012"],
+                name: "Atelier Couture",
+                cards: ["Past Couture Study", "Archival Bridal Edition", "Capsule Presentation"],
+                defaults: [
+                  "/images/hero-couture.jpg",
+                  "/images/bridal-editorial.jpg",
+                  "/images/pageant-crown.jpg",
+                ],
+              },
+              crowned: {
+                name: "Crowned Atelier",
+                cards: ["Crowned Highlight", "Stage Heritage", "Editorial Portrait"],
                 defaults: [
                   draftLanding.crownCoverImage || "/images/pageant-crown.jpg",
                   "/images/hero-couture.jpg",
@@ -1136,12 +1145,13 @@ export default function AdminPage() {
                 ...(idx === 0 && landingShowcaseTab === "rtw" ? { rtwCoverImage: url } : {}),
                 ...(idx === 0 && landingShowcaseTab === "couture" ? { coutureCoverImage: url } : {}),
                 ...(idx === 0 && landingShowcaseTab === "bridal" ? { bridalCoverImage: url } : {}),
-                ...(idx === 0 && landingShowcaseTab === "archive" ? { crownCoverImage: url } : {}),
+                ...(idx === 0 && landingShowcaseTab === "crowned" ? { crownCoverImage: url } : {}),
                 showcaseImages: {
                   rtw: (draftLanding.showcaseImages?.rtw || [...tabLabels.rtw.defaults]).slice(0, 3),
                   couture: (draftLanding.showcaseImages?.couture || [...tabLabels.couture.defaults]).slice(0, 3),
                   bridal: (draftLanding.showcaseImages?.bridal || [...tabLabels.bridal.defaults]).slice(0, 3),
                   archive: (draftLanding.showcaseImages?.archive || [...tabLabels.archive.defaults]).slice(0, 3),
+                  crowned: (draftLanding.showcaseImages?.crowned || [...tabLabels.crowned.defaults]).slice(0, 3),
                   [landingShowcaseTab]: nextArr,
                 },
               });
@@ -1158,12 +1168,12 @@ export default function AdminPage() {
                       Category Lookbook Fallbacks
                     </h3>
                     <p className="mt-1 text-xs text-[#6E675F]">
-                      Published catalog creations for each category appear first on the Landing Page; these 3 frames fill any remaining slots.
+                      Published catalog creations for each category appear first on the Landing Page; these 3 frames fill any remaining slots (or drive Crowned Atelier directly).
                     </p>
                   </div>
 
                   <div className="flex flex-wrap gap-2">
-                    {(["rtw", "couture", "bridal", "archive"] as const).map((t) => (
+                    {(["rtw", "couture", "bridal", "archive", "crowned"] as const).map((t) => (
                       <button
                         key={t}
                         type="button"
