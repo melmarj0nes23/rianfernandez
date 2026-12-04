@@ -110,8 +110,8 @@ export default function AdminPage() {
   const [detailImage, setDetailImage] = useState("");
   const [subtitle, setSubtitle] = useState("");
   const [craftsmanship, setCraftsmanship] = useState("");
-  const [fabrication, setFabrication] = useState("Silk gazar, Swarovski crystal lattice");
-  const [atelierHours, setAtelierHours] = useState("380 Atelier Hours");
+  const [fabrication, setFabrication] = useState("");
+  const [atelierHours, setAtelierHours] = useState("");
   const [priceUSD, setPriceUSD] = useState("");
   const [catalogNotice, setCatalogNotice] = useState("");
   const [catalogLineFilter, setCatalogLineFilter] = useState<
@@ -298,6 +298,8 @@ export default function AdminPage() {
     setTitle("");
     setSubtitle("");
     setCraftsmanship("");
+    setFabrication("");
+    setAtelierHours("");
     setSilhouetteCut("");
     setPriceUSD("");
     setImage("/images/hero-couture.jpg");
@@ -795,6 +797,35 @@ export default function AdminPage() {
                     placeholder="Describe embroidery, draping, and Swarovski lattice..."
                     className="mt-1.5 w-full rounded-md border border-[#161412]/20 bg-[#FAFAFA] p-3 text-sm text-[#161412] leading-relaxed outline-none focus:border-[#A6895B]"
                   />
+                </div>
+
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <div>
+                    <label className="block text-xs font-medium tracking-wide text-[#4A443E]">
+                      Fabrication{" "}
+                      <span className="font-normal text-[#4A443E]/75">(Optional)</span>
+                    </label>
+                    <input
+                      type="text"
+                      value={fabrication}
+                      onChange={(e) => setFabrication(e.target.value)}
+                      placeholder="e.g. Silk gazar, hand-sewn beadwork"
+                      className="mt-1.5 w-full rounded-md border border-[#161412]/20 bg-[#FAFAFA] px-3 py-2 text-sm text-[#161412] outline-none focus:border-[#7D633A]"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-medium tracking-wide text-[#4A443E]">
+                      Atelier Hours{" "}
+                      <span className="font-normal text-[#4A443E]/75">(Optional)</span>
+                    </label>
+                    <input
+                      type="text"
+                      value={atelierHours}
+                      onChange={(e) => setAtelierHours(e.target.value)}
+                      placeholder="e.g. 240 Atelier Hours"
+                      className="mt-1.5 w-full rounded-md border border-[#161412]/20 bg-[#FAFAFA] px-3 py-2 text-sm text-[#161412] outline-none focus:border-[#7D633A]"
+                    />
+                  </div>
                 </div>
               </div>
 

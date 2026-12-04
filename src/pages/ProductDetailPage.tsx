@@ -252,54 +252,8 @@ export default function ProductDetailPage({
             </div>
           )}
 
-          {/* Primary CTA */}
-          <div className="mt-6 space-y-3">
-            {isRTW ? (
-              <button
-                type="button"
-                onClick={() => acquireRTW(creation, selectedSize)}
-                className="w-full bg-[#161412] py-4 text-[11px] uppercase tracking-[0.24em] text-[#FFFFFF] transition-colors hover:bg-[#7D633A]"
-              >
-                Acquire Piece — Add to Atelier Bag
-              </button>
-            ) : (
-              <button
-                type="button"
-                onClick={handleBookConsultation}
-                className="w-full bg-[#161412] py-4 text-[11px] uppercase tracking-[0.24em] text-[#FFFFFF] transition-colors hover:bg-[#7D633A]"
-              >
-                Request Private Consultation
-              </button>
-            )}
-
-            <p className="text-center text-[11px] text-[#6E675F]">
-              Can be tailored to your bespoke measurements in our Atelier.
-            </p>
-
-            {/* Secondary Underlined Actions */}
-            <div className="flex flex-wrap items-center justify-center gap-6 pt-1 text-[10px] uppercase tracking-[0.22em]">
-              <a
-                href={`https://wa.me/639275642888?text=${encodeURIComponent(
-                  `Hello Rian Fernandez Atelier, I would like to inquire about "${creation.title}".`
-                )}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="uppercase text-[#161412] underline underline-offset-4 hover:text-[#7D633A]"
-              >
-                SPEAK TO THE ATELIER
-              </a>
-              <button
-                type="button"
-                onClick={() => toggleFitting(creation)}
-                className="uppercase text-[#161412] underline underline-offset-4 hover:text-[#7D633A]"
-              >
-                {isSavedToFitting ? "SAVED IN FITTING ✓" : "SAVE TO FITTING"}
-              </button>
-            </div>
-          </div>
-
-          {/* Collapsible Accordions */}
-          <div className="mt-8 divide-y divide-[#161412]/12 border-y border-[#161412]/12">
+          {/* Collapsible Accordions (Product Info First) */}
+          <div className="mt-7 divide-y divide-[#161412]/12 border-y border-[#161412]/12">
             {/* Accordion 1: Description & Craftsmanship */}
             <div>
               <button
@@ -317,14 +271,18 @@ export default function ProductDetailPage({
                   </p>
                   <p>{creation.craftsmanship}</p>
                   <ul className="space-y-1.5 pt-1">
-                    <li>
-                      <span className="text-[#161412] font-medium">Fabrication:</span>{" "}
-                      {creation.fabrication}
-                    </li>
-                    <li>
-                      <span className="text-[#161412] font-medium">Atelier Hours:</span>{" "}
-                      {creation.atelierHours}
-                    </li>
+                    {creation.fabrication?.trim() && (
+                      <li>
+                        <span className="text-[#161412] font-medium">Fabrication:</span>{" "}
+                        {creation.fabrication}
+                      </li>
+                    )}
+                    {creation.atelierHours?.trim() && (
+                      <li>
+                        <span className="text-[#161412] font-medium">Atelier Hours:</span>{" "}
+                        {creation.atelierHours}
+                      </li>
+                    )}
                     <li>
                       <span className="text-[#161412] font-medium">Mood:</span>{" "}
                       {creation.mood}
@@ -375,6 +333,52 @@ export default function ProductDetailPage({
                   )}
                 </div>
               )}
+            </div>
+          </div>
+
+          {/* Primary CTA (Below Product Info) */}
+          <div className="mt-7 space-y-3">
+            {isRTW ? (
+              <button
+                type="button"
+                onClick={() => acquireRTW(creation, selectedSize)}
+                className="w-full bg-[#161412] py-4 text-[11px] uppercase tracking-[0.24em] text-[#FFFFFF] transition-colors hover:bg-[#7D633A]"
+              >
+                Acquire Piece — Add to Atelier Bag
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={handleBookConsultation}
+                className="w-full bg-[#161412] py-4 text-[11px] uppercase tracking-[0.24em] text-[#FFFFFF] transition-colors hover:bg-[#7D633A]"
+              >
+                Request Private Consultation
+              </button>
+            )}
+
+            <p className="text-center text-[11px] text-[#6E675F]">
+              Can be tailored to your bespoke measurements in our Atelier.
+            </p>
+
+            {/* Secondary Underlined Actions */}
+            <div className="flex flex-wrap items-center justify-center gap-6 pt-1 text-[10px] uppercase tracking-[0.22em]">
+              <a
+                href={`https://wa.me/639275642888?text=${encodeURIComponent(
+                  `Hello Rian Fernandez Atelier, I would like to inquire about "${creation.title}".`
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="uppercase text-[#161412] underline underline-offset-4 hover:text-[#7D633A]"
+              >
+                SPEAK TO THE ATELIER
+              </a>
+              <button
+                type="button"
+                onClick={() => toggleFitting(creation)}
+                className="uppercase text-[#161412] underline underline-offset-4 hover:text-[#7D633A]"
+              >
+                {isSavedToFitting ? "SAVED IN FITTING ✓" : "SAVE TO FITTING"}
+              </button>
             </div>
           </div>
           </div>
