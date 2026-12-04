@@ -119,10 +119,10 @@ export default function ProductDetailPage({
 
   return (
     <main className="w-full px-3 pt-4 pb-16 sm:px-6 lg:px-8 lg:pb-24">
-      {/* Asymmetric Editorial 2-Column PDP (65% 2x2 Gallery / 35% Sticky Details) */}
-      <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
-        {/* Left (~65%): 2x2 Editorial Photo Grid on Desktop, Single + Thumbs on Mobile */}
-        <div className="lg:col-span-8">
+      {/* Editorial 2-Column PDP (58% 2x2 Gallery / 42% Sticky Details) */}
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-8 xl:gap-12">
+        {/* Left (~58%): 2x2 Editorial Photo Grid on Desktop, Single + Thumbs on Mobile */}
+        <div className="lg:col-span-7">
           {/* Desktop / Tablet 2x2 Grid */}
           <div
             className={`hidden sm:grid gap-1.5 ${
@@ -201,9 +201,10 @@ export default function ProductDetailPage({
           </div>
         </div>
 
-        {/* Right (~35%): Sticky Editorial Details Column */}
-        <div className="lg:col-span-4 lg:sticky lg:top-24 lg:self-start lg:px-4 lg:pt-4">
-          <div className="text-center">
+        {/* Right (~42%): Sticky Editorial Details Column */}
+        <div className="lg:col-span-5 lg:sticky lg:top-28 lg:self-start lg:px-8 lg:py-8 xl:px-12">
+          <div className="mx-auto max-w-lg">
+            <div className="text-center">
             <p className="text-[10px] font-medium uppercase tracking-[0.26em] text-[#7D633A]">
               {creation.collection} · {creation.seasonYear}
             </p>
@@ -375,6 +376,7 @@ export default function ProductDetailPage({
                 </div>
               )}
             </div>
+          </div>
           </div>
         </div>
       </div>
