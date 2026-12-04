@@ -113,6 +113,9 @@ export default function AdminPage() {
   const [atelierHours, setAtelierHours] = useState("380 Atelier Hours");
   const [priceUSD, setPriceUSD] = useState("");
   const [catalogNotice, setCatalogNotice] = useState("");
+  const [catalogLineFilter, setCatalogLineFilter] = useState<
+    "all" | LineCategory
+  >("all");
 
   // Landing Config Draft
   const [draftLanding, setDraftLanding] = useState(landingConfig);
@@ -867,70 +870,120 @@ export default function AdminPage() {
             </Link>
           </div>
 
-          {catalogNotice && (
-            <p className="border border-[#7D633A]/30 bg-[#FFFFFF] px-4 py-3 text-xs text-[#4A443E]">
-              {catalogNotice}
-            </p>
-          )}
+          {/* Category Filter Tabs (1-tap scrollable on mobile) */}
+          {(() => {
+            const lineTabs: { id: "all" | LineCategory; label: string }[] = [
+              { id: "all", label: "All" },
+              { id: "couture", label: "Haute Couture" },
+              { id: "bridal", label: "Bridal Couture" },
+              { id: "rtw", label: "Ready-to-Wear" },
+              { id: "archive", label: "Atelier Archive" },
+            ];
+            const filteredCreations =
+              catalogLineFilter === "all"
+                ? creations
+                : creations.filter((c) => c.line === catalogLineFilter);
 
-          <div className="divide-y divide-[#161412]/10 border-y border-[#161412]/10">
-              {creations.map((item) => (
-                <div
-                  key={item.id}
-                  className="flex flex-col justify-between gap-3 py-4 sm:flex-row sm:items-center sm:gap-4"
-                >
-                  <div className="flex min-w-0 items-center gap-4">
-                    <img
-                      src={item.image}
-                      alt={item.title}
-                      className="h-16 w-12 shrink-0 object-cover bg-[#FFFFFF]"
-                    />
-                    <div className="min-w-0">
-                      <p className="text-xs font-medium tracking-wide text-[#7D633A]">
-                        {item.line.toUpperCase()} · {item.seasonYear}
-                      </p>
-                      <h3 className="truncate text-base font-semibold text-[#161412]">
-                        {item.title}
-                      </h3>
-                      <p className="truncate text-xs text-[#4A443E]">{item.subtitle}</p>
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-4 self-start sm:self-center">
-                    <button
-                      type="button"
-                      onClick={() => handleStartEditCreation(item)}
-                      className="text-xs font-medium tracking-wide text-[#161412] underline underline-offset-4 hover:text-[#7D633A]"
-                    >
-                      Edit
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setConfirmDialog({
-                          eyebrow: "Confirm Removal",
-                          title: `Remove "${item.title}"?`,
-                          message:
-                            "This creation will be permanently removed from the live catalog and Cloudflare D1.",
-                          confirmLabel: "Remove Creation",
-                          destructive: true,
-                          onConfirm: () => {
-                            deleteCreation(item.id);
-                            if (editingCreationId === item.id) {
-                              resetCreationForm();
-                            }
-                            setCatalogNotice(`"${item.title}" removed.`);
-                            setConfirmDialog(null);
-                          },
-                        })
-                      }
-                      className="text-xs font-medium tracking-wide text-[#9E3B33] hover:underline"
-                    >
-                      Remove
-                    </button>
-                  </div>
+            return (
+              <>
+                <div className="-mx-4 flex items-center gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
+                  {lineTabs.map((lt) => {
+                    const count =
+                      lt.id === "all"
+                        ? creations.length
+                        : creations.filter((c) => c.line === lt.id).length;
+                    return (
+                      <button
+                        key={lt.id}
+                        type="button"
+                        onClick={() => setCatalogLineFilter(lt.id)}
+                        className={`shrink-0 whitespace-nowrap rounded border px-3.5 py-1.5 text-xs font-medium transition-colors ${
+                          catalogLineFilter === lt.id
+                            ? "border-[#161412] bg-[#161412] text-[#FFFFFF]"
+                            : "border-[#161412]/20 bg-[#FFFFFF] text-[#4A443E] hover:border-[#161412] hover:text-[#161412]"
+                        }`}
+                      >
+                        {lt.label} ({count})
+                      </button>
+                    );
+                  })}
                 </div>
-              ))}
-          </div>
+
+                {catalogNotice && (
+                  <p className="border border-[#7D633A]/30 bg-[#FFFFFF] px-4 py-3 text-xs text-[#4A443E]">
+                    {catalogNotice}
+                  </p>
+                )}
+
+                {filteredCreations.length === 0 ? (
+                  <div className="-mx-4 border-y border-[#161412]/10 bg-[#FFFFFF] px-4 py-12 text-center sm:mx-0 sm:rounded-md sm:border">
+                    <p className="text-sm text-[#4A443E]">
+                      No creations in this category yet.
+                    </p>
+                  </div>
+                ) : (
+                  <div className="divide-y divide-[#161412]/10 border-y border-[#161412]/10 bg-[#FFFFFF] sm:rounded-md sm:border">
+                    {filteredCreations.map((item) => (
+                      <div
+                        key={item.id}
+                        className="flex flex-col justify-between gap-3 px-4 py-4 sm:flex-row sm:items-center sm:gap-4"
+                      >
+                        <div className="flex min-w-0 items-center gap-4">
+                          <img
+                            src={item.image}
+                            alt={item.title}
+                            className="h-16 w-12 shrink-0 rounded bg-[#F6F5F3] object-cover"
+                          />
+                          <div className="min-w-0">
+                            <p className="text-xs font-medium tracking-wide text-[#7D633A]">
+                              {item.line.toUpperCase()} · {item.seasonYear}
+                            </p>
+                            <h3 className="truncate text-base font-semibold text-[#161412]">
+                              {item.title}
+                            </h3>
+                            <p className="truncate text-xs text-[#4A443E]">{item.subtitle}</p>
+                          </div>
+                        </div>
+                        <div className="flex items-center gap-4 self-start sm:self-center">
+                          <button
+                            type="button"
+                            onClick={() => handleStartEditCreation(item)}
+                            className="text-xs font-medium tracking-wide text-[#161412] underline underline-offset-4 hover:text-[#7D633A]"
+                          >
+                            Edit
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setConfirmDialog({
+                                eyebrow: "Confirm Removal",
+                                title: `Remove "${item.title}"?`,
+                                message:
+                                  "This creation will be permanently removed from the live catalog and Cloudflare D1.",
+                                confirmLabel: "Remove Creation",
+                                destructive: true,
+                                onConfirm: () => {
+                                  deleteCreation(item.id);
+                                  if (editingCreationId === item.id) {
+                                    resetCreationForm();
+                                  }
+                                  setCatalogNotice(`"${item.title}" removed.`);
+                                  setConfirmDialog(null);
+                                },
+                              })
+                            }
+                            className="text-xs font-medium tracking-wide text-[#9E3B33] hover:underline"
+                          >
+                            Remove
+                          </button>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </>
+            );
+          })()}
         </div>
       )}
 
