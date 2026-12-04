@@ -32,6 +32,7 @@ interface AdminInquiry {
   salon?: string;
   inquiryType?: string;
   preferredDate?: string;
+  preferredTime?: string;
   notes?: string;
   currency?: string;
   subtotalUSD?: number;
@@ -2315,13 +2316,15 @@ export default function AdminPage() {
                           </span>
                         </div>
                       )}
-                      {inq.preferredDate && (
+                      {(inq.preferredDate || inq.preferredTime) && (
                         <div>
                           <span className="block text-xs font-medium tracking-wide text-[#4A443E]">
-                            Preferred Date
+                            Preferred Schedule
                           </span>
                           <span className="mt-1 block text-[#161412]">
-                            {inq.preferredDate}
+                            {[inq.preferredDate, inq.preferredTime]
+                              .filter(Boolean)
+                              .join(" · ")}
                           </span>
                         </div>
                       )}

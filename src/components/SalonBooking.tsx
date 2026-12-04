@@ -14,6 +14,9 @@ export default function SalonBooking({ fittingItems }: SalonBookingProps) {
   const [clientEmail, setClientEmail] = useState("");
   const [clientPhone, setClientPhone] = useState("");
   const [preferredDate, setPreferredDate] = useState("");
+  const [preferredTime, setPreferredTime] = useState(
+    "Flexible / Concierge to Advise"
+  );
   const [notes, setNotes] = useState("");
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -33,6 +36,7 @@ export default function SalonBooking({ fittingItems }: SalonBookingProps) {
           salon: selectedSalon,
           inquiryType,
           preferredDate,
+          preferredTime,
           notes,
           items: fittingItems.map((item) => ({
             id: item.id,
@@ -272,23 +276,24 @@ export default function SalonBooking({ fittingItems }: SalonBookingProps) {
                   </div>
                 </div>
 
+                <div>
+                  <label className="block text-[10px] uppercase tracking-[0.22em] text-[#6E675F]">
+                    Mobile / WhatsApp
+                  </label>
+                  <input
+                    type="tel"
+                    required
+                    value={clientPhone}
+                    onChange={(e) => setClientPhone(e.target.value)}
+                    placeholder="+63 9XX XXX XXXX"
+                    className="mt-2 w-full border border-[#161412]/20 bg-transparent px-3.5 py-3 text-xs outline-none focus:border-[#A6895B]"
+                  />
+                </div>
+
                 <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                   <div>
                     <label className="block text-[10px] uppercase tracking-[0.22em] text-[#6E675F]">
-                      Mobile / WhatsApp
-                    </label>
-                    <input
-                      type="tel"
-                      required
-                      value={clientPhone}
-                      onChange={(e) => setClientPhone(e.target.value)}
-                      placeholder="+63 9XX XXX XXXX"
-                      className="mt-2 w-full border border-[#161412]/20 bg-transparent px-3.5 py-3 text-xs outline-none focus:border-[#A6895B]"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-[10px] uppercase tracking-[0.22em] text-[#6E675F]">
-                      Event / Ceremony Date
+                      Preferred Date
                     </label>
                     <input
                       type="date"
@@ -296,6 +301,21 @@ export default function SalonBooking({ fittingItems }: SalonBookingProps) {
                       onChange={(e) => setPreferredDate(e.target.value)}
                       className="mt-2 w-full border border-[#161412]/20 bg-transparent px-3.5 py-3 text-xs outline-none focus:border-[#A6895B]"
                     />
+                  </div>
+                  <div>
+                    <label className="block text-[10px] uppercase tracking-[0.22em] text-[#6E675F]">
+                      Preferred Time Window
+                    </label>
+                    <select
+                      value={preferredTime}
+                      onChange={(e) => setPreferredTime(e.target.value)}
+                      className="mt-2 w-full border border-[#161412]/20 bg-transparent px-3.5 py-3 text-xs text-[#161412] outline-none focus:border-[#A6895B]"
+                    >
+                      <option>Flexible / Concierge to Advise</option>
+                      <option>Morning (10:00 AM – 12:00 PM)</option>
+                      <option>Afternoon (1:00 PM – 3:00 PM)</option>
+                      <option>Late Afternoon (3:00 PM – 5:30 PM)</option>
+                    </select>
                   </div>
                 </div>
 

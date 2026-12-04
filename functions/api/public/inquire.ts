@@ -53,6 +53,7 @@ export const onRequestPost = async ({
     salon?: string;
     inquiryType?: string;
     preferredDate?: string;
+    preferredTime?: string;
     notes?: string;
     items?: Array<{ id: string; title: string; line?: string; size?: string; quantity?: number; priceUSD?: number }>;
     currency?: string;
@@ -91,6 +92,7 @@ export const onRequestPost = async ({
     salon: formatAtelierLabel(body.salon),
     inquiryType: body.inquiryType || "",
     preferredDate: body.preferredDate || "",
+    preferredTime: body.preferredTime || "",
     notes: (body.notes || "").trim(),
     items: body.items || [],
     currency: body.currency || "USD",
@@ -133,9 +135,11 @@ export const onRequestPost = async ({
             [payload.salon, payload.inquiryType].filter(Boolean).join(" · ")
           )}</p>`
         : "",
-      payload.preferredDate
-        ? `<p style="margin:0 0 6px;"><strong>Preferred Date:</strong> ${escapeHtml(
-            payload.preferredDate
+      payload.preferredDate || payload.preferredTime
+        ? `<p style="margin:0 0 6px;"><strong>Preferred Schedule:</strong> ${escapeHtml(
+            [payload.preferredDate, payload.preferredTime]
+              .filter(Boolean)
+              .join(" · ")
           )}</p>`
         : "",
     ]
