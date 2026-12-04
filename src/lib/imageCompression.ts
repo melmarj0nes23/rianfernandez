@@ -6,7 +6,7 @@ export interface CompressedImageResult {
   compressedSize: number;
 }
 
-const MAX_DIMENSION = 1920;
+const MAX_DIMENSION = 1600;
 
 async function loadDrawable(
   file: File
@@ -94,17 +94,47 @@ export async function compressImageForCDN(
     ctx.drawImage(source, 0, 0, targetW, targetH);
 
     // Prefer WebP for superior quality-to-size ratio; fallback to JPEG for older iOS Safari
-    let blob = await canvasToBlob(canvas, "image/webp", 0.84);
+    let blob = await canvasToBlob(canvas, "image/webp", 0.78);
     let mimeType = "image/webp";
     let ext = "webp";
 
     if (!blob || blob.type !== "image/webp") {
-      blob = await canvasToBlob(canvas, "image/jpeg", 0.85);
+      blob = await canvasToBlob(canvas, "image/jpeg", 0.8);
       mimeType = "image/jpeg";
       ext = "jpg";
     }
 
     if (!blob) throw new Error("Image compression failed.");
+
+    // If still larger than the original file, step down quality once
+    if (blob.size >= file.size) {
+      const tighter = await canvasToBlob(canvas, mimeType, 0.68);
+      if (tighter && tighter.type === mimeType && tighter.size < blob.size) {
+        blob = tighter;
+      }
+    }
+
+    // Never upload a larger file than the original if it's already web-safe
+    const isWebSafeOriginal =
+      file.type === "image/jpeg" ||
+      file.type === "image/webp" ||
+      file.type === "image/png";
+    if (blob.size >= file.size && isWebSafeOriginal) {
+      const originalExt =
+        file.type === "image/webp"
+          ? "webp"
+          : file.type === "image/png"
+          ? "png"
+          : "jpg";
+      const base64 = await blobToBase64(file);
+      return {
+        base64,
+        mimeType: file.type,
+        ext: originalExt,
+        originalSize: file.size,
+        compressedSize: file.size,
+      };
+    }
 
     const base64 = await blobToBase64(blob);
     return {
