@@ -323,26 +323,26 @@ export default function LandingPage() {
 
         return (
           <div>
-            {/* 3A. READY-TO-WEAR — Wide 3-Column Curated Lookbook */}
+            {/* 3A. READY-TO-WEAR — Viewport-Fitted 3-Column Curated Lookbook */}
             <section
               id="landing-rtw"
-              className="scroll-mt-32 bg-[#FFFFFF] px-4 py-16 sm:px-8 sm:py-20 lg:px-10 lg:py-24"
+              className="scroll-mt-[8.25rem] bg-[#FFFFFF] px-4 py-12 sm:px-8 md:flex md:min-h-[calc(100svh-8.25rem)] md:flex-col md:justify-center md:py-6 lg:px-10 lg:py-8"
             >
-              <div className="mx-auto max-w-[1600px]">
-                <div className="mb-10 flex flex-col items-center text-center sm:mb-12">
+              <div className="mx-auto w-full max-w-[1600px] md:max-w-[min(1600px,calc((100svh-21rem)*2))]">
+                <div className="mb-6 flex flex-col items-center text-center md:mb-6">
                   <p className="text-[10px] font-medium uppercase tracking-[0.3em] text-[#7D633A]">
                     Seasonal Capsule
                   </p>
-                  <h2 className="mt-2 font-editorial text-4xl font-normal text-[#161412] sm:text-5xl">
+                  <h2 className="mt-1.5 font-editorial text-3xl font-normal text-[#161412] sm:text-4xl lg:text-5xl">
                     Ready-to-Wear
                   </h2>
-                  <p className="mt-3 max-w-md text-sm text-[#4A443E]">
+                  <p className="mt-2 max-w-md text-xs text-[#4A443E] sm:text-sm">
                     Architectural day-to-evening silhouettes crafted in limited
                     atelier runs for immediate acquisition.
                   </p>
                 </div>
 
-                <div className="grid grid-cols-1 gap-8 md:grid-cols-3 md:gap-5">
+                <div className="grid grid-cols-1 gap-6 md:grid-cols-3 md:gap-5">
                   {rtwCards.map((item) => (
                     <Link
                       key={item.key}
@@ -356,12 +356,12 @@ export default function LandingPage() {
                           className={`h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 ${item.pos}`}
                         />
                       </div>
-                      <div className="mt-4 flex items-baseline justify-between gap-4">
+                      <div className="mt-3 flex items-baseline justify-between gap-4">
                         <div>
-                          <h3 className="font-editorial text-xl text-[#161412] transition-colors group-hover:text-[#7D633A]">
+                          <h3 className="font-editorial text-lg text-[#161412] transition-colors group-hover:text-[#7D633A] lg:text-xl">
                             {item.title}
                           </h3>
-                          <p className="mt-1 text-xs text-[#4A443E]">
+                          <p className="mt-0.5 line-clamp-1 text-xs text-[#4A443E]">
                             {item.subtitle}
                           </p>
                         </div>
@@ -375,7 +375,7 @@ export default function LandingPage() {
                   ))}
                 </div>
 
-                <div className="mt-12 text-center">
+                <div className="mt-6 text-center md:mt-7">
                   <Link
                     to="/ready-to-wear"
                     className="inline-block border-b border-[#161412] pb-1 text-[10px] uppercase tracking-[0.26em] text-[#161412] transition-colors hover:border-[#7D633A] hover:text-[#7D633A]"
@@ -390,27 +390,27 @@ export default function LandingPage() {
               </div>
             </section>
 
-            {/* 3B. HAUTE COUTURE — Wide Asymmetric Flagship Split on Warm Stone */}
+            {/* 3B. HAUTE COUTURE — Viewport-Fitted Asymmetric Flagship Split on Warm Stone */}
             <section
               id="landing-couture"
-              className="scroll-mt-32 border-t border-[#161412]/10 bg-[#F6F5F3] px-4 py-16 sm:px-8 sm:py-20 lg:px-10 lg:py-24"
+              className="scroll-mt-[8.25rem] border-t border-[#161412]/10 bg-[#F6F5F3] px-4 py-12 sm:px-8 md:flex md:min-h-[calc(100svh-8.25rem)] md:flex-col md:justify-center md:py-6 lg:px-10 lg:py-8"
             >
-              <div className="mx-auto grid max-w-[1600px] grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
+              <div className="mx-auto grid w-full max-w-[1600px] grid-cols-1 items-center gap-8 lg:max-w-[min(1600px,calc((100svh-14rem)*2.66))] lg:grid-cols-12 lg:gap-10">
                 <div className="lg:col-span-3">
                   <p className="text-[10px] font-medium uppercase tracking-[0.3em] text-[#7D633A]">
                     Flagship Salon · By Commission
                   </p>
-                  <h2 className="mt-3 font-editorial text-4xl font-normal text-[#161412] sm:text-5xl">
+                  <h2 className="mt-2.5 font-editorial text-3xl font-normal text-[#161412] sm:text-4xl lg:text-5xl">
                     Haute Couture
                   </h2>
-                  <p className="mt-4 text-sm leading-relaxed text-[#4A443E]">
+                  <p className="mt-3 text-xs leading-relaxed text-[#4A443E] sm:text-sm">
                     One-of-one sculptural eveningwear draped, hand-beaded, and
                     finished over hundreds of atelier hours in Manila and
                     Alcala.
                   </p>
                   <Link
                     to="/haute-couture"
-                    className="mt-8 inline-block border-b border-[#161412] pb-1 text-[10px] uppercase tracking-[0.26em] text-[#161412] transition-colors hover:border-[#7D633A] hover:text-[#7D633A]"
+                    className="mt-6 inline-block border-b border-[#161412] pb-1 text-[10px] uppercase tracking-[0.26em] text-[#161412] transition-colors hover:border-[#7D633A] hover:text-[#7D633A]"
                   >
                     {coutureItems.length > 0
                       ? `View All ${coutureItems.length} Haute Couture ${
@@ -433,11 +433,11 @@ export default function LandingPage() {
                         className={`h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 ${item.pos}`}
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#161412]/80 via-[#161412]/15 to-transparent" />
-                      <div className="absolute inset-x-0 bottom-0 p-5 text-[#FFFFFF]">
-                        <p className="font-editorial text-xl font-normal">
+                      <div className="absolute inset-x-0 bottom-0 p-4 text-[#FFFFFF] lg:p-5">
+                        <p className="font-editorial text-lg font-normal lg:text-xl">
                           {item.title}
                         </p>
-                        <p className="mt-1 line-clamp-2 text-[11px] text-[#EDE6DC]">
+                        <p className="mt-0.5 line-clamp-2 text-[11px] text-[#EDE6DC]">
                           {item.subtitle}
                         </p>
                       </div>
@@ -447,30 +447,30 @@ export default function LandingPage() {
               </div>
             </section>
 
-            {/* 3C. BRIDAL COUTURE — Wide Staggered 3-Column Editorial Triptych */}
+            {/* 3C. BRIDAL COUTURE — Viewport-Fitted Staggered 3-Column Triptych */}
             <section
               id="landing-bridal"
-              className="scroll-mt-32 border-t border-[#161412]/10 bg-[#FFFFFF] px-4 py-16 sm:px-8 sm:py-20 lg:px-10 lg:py-24"
+              className="scroll-mt-[8.25rem] border-t border-[#161412]/10 bg-[#FFFFFF] px-4 py-12 sm:px-8 md:flex md:min-h-[calc(100svh-8.25rem)] md:flex-col md:justify-center md:py-6 lg:px-10 lg:py-8"
             >
-              <div className="mx-auto max-w-[1600px]">
-                <div className="mb-10 flex flex-col items-center text-center sm:mb-12">
+              <div className="mx-auto w-full max-w-[1600px] md:max-w-[min(1600px,calc((100svh-22.5rem)*2))]">
+                <div className="mb-6 flex flex-col items-center text-center md:mb-6">
                   <p className="text-[10px] font-medium uppercase tracking-[0.3em] text-[#7D633A]">
                     Bespoke Bridal
                   </p>
-                  <h2 className="mt-2 font-editorial text-4xl font-normal text-[#161412] sm:text-5xl">
+                  <h2 className="mt-1.5 font-editorial text-3xl font-normal text-[#161412] sm:text-4xl lg:text-5xl">
                     Bridal Couture
                   </h2>
-                  <p className="mt-3 max-w-md font-editorial text-base italic text-[#4A443E]">
+                  <p className="mt-2 max-w-md font-editorial text-sm italic text-[#4A443E] sm:text-base">
                     Sculpted silhouettes, cathedral trains, and heirloom lace.
                   </p>
                 </div>
 
-                <div className="grid grid-cols-1 gap-8 md:grid-cols-3 md:items-start md:gap-5">
+                <div className="grid grid-cols-1 gap-6 md:grid-cols-3 md:items-start md:gap-5">
                   {bridalCards.map((item, idx) => (
                     <Link
                       key={item.key}
                       to={item.to}
-                      className={`group block ${idx === 1 ? "md:mt-10" : ""}`}
+                      className={`group block ${idx === 1 ? "md:mt-6" : ""}`}
                     >
                       <div className="aspect-[2/3] overflow-hidden bg-[#F6F5F3]">
                         <img
@@ -479,12 +479,12 @@ export default function LandingPage() {
                           className={`h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 ${item.pos}`}
                         />
                       </div>
-                      <div className="mt-4 flex items-baseline justify-between gap-4">
+                      <div className="mt-3 flex items-baseline justify-between gap-4">
                         <div>
-                          <h3 className="font-editorial text-xl text-[#161412] transition-colors group-hover:text-[#7D633A]">
+                          <h3 className="font-editorial text-lg text-[#161412] transition-colors group-hover:text-[#7D633A] lg:text-xl">
                             {item.title}
                           </h3>
-                          <p className="mt-1 text-xs text-[#4A443E]">
+                          <p className="mt-0.5 line-clamp-1 text-xs text-[#4A443E]">
                             {item.subtitle}
                           </p>
                         </div>
@@ -496,7 +496,7 @@ export default function LandingPage() {
                   ))}
                 </div>
 
-                <div className="mt-12 text-center">
+                <div className="mt-6 text-center md:mt-7">
                   <Link
                     to="/bridal"
                     className="inline-block border-b border-[#161412] pb-1 text-[10px] uppercase tracking-[0.26em] text-[#161412] transition-colors hover:border-[#7D633A] hover:text-[#7D633A]"
@@ -511,21 +511,21 @@ export default function LandingPage() {
               </div>
             </section>
 
-            {/* 3D. ATELIER ARCHIVE — Dark Archival Vault Band */}
+            {/* 3D. ATELIER ARCHIVE — Viewport-Fitted Dark Archival Vault Band */}
             <section
               id="landing-archive"
-              className="scroll-mt-32 bg-[#161412] px-4 py-16 text-[#FFFFFF] sm:px-8 sm:py-20 lg:px-10 lg:py-24"
+              className="scroll-mt-[8.25rem] bg-[#161412] px-4 py-12 text-[#FFFFFF] sm:px-8 md:flex md:min-h-[calc(100svh-8.25rem)] md:flex-col md:justify-center md:py-6 lg:px-10 lg:py-8"
             >
-              <div className="mx-auto max-w-[1600px]">
-                <div className="mb-10 flex flex-col justify-between gap-4 border-b border-[#FFFFFF]/15 pb-6 sm:flex-row sm:items-end">
+              <div className="mx-auto w-full max-w-[1600px] md:max-w-[min(1600px,calc((100svh-21rem)*2))]">
+                <div className="mb-6 flex flex-col justify-between gap-3 border-b border-[#FFFFFF]/15 pb-4 sm:flex-row sm:items-end">
                   <div>
                     <p className="text-[10px] font-medium uppercase tracking-[0.3em] text-[#C9B28A]">
                       Past Collections &amp; Archival Studies
                     </p>
-                    <h2 className="mt-2 font-editorial text-4xl font-normal text-[#FFFFFF] sm:text-5xl">
+                    <h2 className="mt-1.5 font-editorial text-3xl font-normal text-[#FFFFFF] sm:text-4xl lg:text-5xl">
                       Atelier Archive
                     </h2>
-                    <p className="mt-3 max-w-xl text-sm text-[#FFFFFF]/75">
+                    <p className="mt-2 max-w-xl text-xs text-[#FFFFFF]/75 sm:text-sm">
                       Past-season couture, bespoke bridal studies, and rare
                       atelier pieces preserved from earlier presentations.
                     </p>
@@ -542,7 +542,7 @@ export default function LandingPage() {
                   </Link>
                 </div>
 
-                <div className="grid grid-cols-1 gap-8 md:grid-cols-3 md:gap-5">
+                <div className="grid grid-cols-1 gap-6 md:grid-cols-3 md:gap-5">
                   {archiveCards.map((item) => (
                     <Link
                       key={item.key}
@@ -556,12 +556,12 @@ export default function LandingPage() {
                           className={`h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 ${item.pos}`}
                         />
                       </div>
-                      <div className="mt-4 flex items-baseline justify-between gap-4">
+                      <div className="mt-3 flex items-baseline justify-between gap-4">
                         <div>
-                          <h3 className="font-editorial text-xl text-[#FFFFFF] transition-colors group-hover:text-[#C9B28A]">
+                          <h3 className="font-editorial text-lg text-[#FFFFFF] transition-colors group-hover:text-[#C9B28A] lg:text-xl">
                             {item.title}
                           </h3>
-                          <p className="mt-1 text-xs text-[#FFFFFF]/70">
+                          <p className="mt-0.5 line-clamp-1 text-xs text-[#FFFFFF]/70">
                             {item.subtitle}
                           </p>
                         </div>
