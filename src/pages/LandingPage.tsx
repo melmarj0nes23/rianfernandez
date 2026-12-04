@@ -2,7 +2,6 @@ import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   LineCategory,
-  MILESTONES,
   formatPrice,
   getCreationSlug,
 } from "@/data/collections";
@@ -195,6 +194,7 @@ export default function LandingPage() {
         const rtwItems = creations.filter((c) => c.line === "rtw");
         const coutureItems = creations.filter((c) => c.line === "couture");
         const bridalItems = creations.filter((c) => c.line === "bridal");
+        const archiveItems = creations.filter((c) => c.line === "archive");
 
         const rtwCards = [0, 1, 2].map((idx) => {
           const match = rtwItems[idx];
@@ -273,14 +273,53 @@ export default function LandingPage() {
           };
         });
 
-        const archiveImages = [
-          landingConfig.showcaseImages?.archive?.[0] ||
-            "/images/pageant-crown.jpg",
-          landingConfig.showcaseImages?.archive?.[1] ||
+        const archiveCards = [0, 1, 2].map((idx) => {
+          const match = archiveItems[idx];
+          if (match) {
+            return {
+              key: match.id,
+              image: match.image,
+              title: match.title,
+              subtitle: match.subtitle,
+              meta: match.collection || "Archival Piece",
+              to: `/atelier-archive/${getCreationSlug(match)}`,
+              pos: match.imagePosition || "object-top",
+            };
+          }
+          const fallbackLabels = [
+            {
+              title: "Past Couture Study",
+              subtitle: "Preserved silhouette from earlier salon presentations",
+              meta: "Atelier Vault",
+            },
+            {
+              title: "Archival Bridal Edition",
+              subtitle: "Heirloom lace & hand-beaded gown study",
+              meta: "Bridal Archive",
+            },
+            {
+              title: "Capsule Presentation",
+              subtitle: "Rare studio piece from the house collection",
+              meta: "House Archive",
+            },
+          ];
+          const fallback = fallbackLabels[idx];
+          const defaultImgs = [
             "/images/hero-couture.jpg",
-          landingConfig.showcaseImages?.archive?.[2] ||
             "/images/bridal-editorial.jpg",
-        ];
+            "/images/pageant-crown.jpg",
+          ];
+          return {
+            key: `archive-fallback-${idx}`,
+            image:
+              landingConfig.showcaseImages?.archive?.[idx] || defaultImgs[idx],
+            title: fallback.title,
+            subtitle: fallback.subtitle,
+            meta: fallback.meta,
+            to: "/atelier-archive",
+            pos: "object-top",
+          };
+        });
 
         return (
           <div>
@@ -472,7 +511,7 @@ export default function LandingPage() {
               </div>
             </section>
 
-            {/* 3D. ATELIER ARCHIVE — Wide Dark Heritage & Milestones Contrast Band */}
+            {/* 3D. ATELIER ARCHIVE — Dark Archival Vault Band */}
             <section
               id="landing-archive"
               className="scroll-mt-32 bg-[#161412] px-4 py-16 text-[#FFFFFF] sm:px-8 sm:py-20 lg:px-10 lg:py-24"
@@ -481,62 +520,57 @@ export default function LandingPage() {
                 <div className="mb-10 flex flex-col justify-between gap-4 border-b border-[#FFFFFF]/15 pb-6 sm:flex-row sm:items-end">
                   <div>
                     <p className="text-[10px] font-medium uppercase tracking-[0.3em] text-[#C9B28A]">
-                      House Heritage · Since 2012
+                      Past Collections &amp; Archival Studies
                     </p>
                     <h2 className="mt-2 font-editorial text-4xl font-normal text-[#FFFFFF] sm:text-5xl">
                       Atelier Archive
                     </h2>
+                    <p className="mt-3 max-w-xl text-sm text-[#FFFFFF]/75">
+                      Past-season couture, bespoke bridal studies, and rare
+                      atelier pieces preserved from earlier presentations.
+                    </p>
                   </div>
                   <Link
                     to="/atelier-archive"
                     className="self-start border-b border-[#FFFFFF]/70 pb-1 text-[10px] uppercase tracking-[0.26em] text-[#FFFFFF] transition-colors hover:border-[#C9B28A] hover:text-[#C9B28A] sm:self-auto"
                   >
-                    Explore Atelier Archive
+                    {archiveItems.length > 0
+                      ? `View All ${archiveItems.length} Atelier Archive ${
+                          archiveItems.length === 1 ? "Look" : "Looks"
+                        }`
+                      : "Explore Atelier Archive"}
                   </Link>
                 </div>
 
-                <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
-                  <div className="grid grid-cols-3 gap-3 lg:col-span-7 lg:items-start">
-                    {archiveImages.map((src, idx) => (
-                      <Link
-                        key={`archive-visual-${idx}`}
-                        to="/atelier-archive"
-                        className={`group block aspect-[2/3] overflow-hidden bg-[#221F1C] ${
-                          idx === 1 ? "mt-6" : ""
-                        }`}
-                      >
+                <div className="grid grid-cols-1 gap-8 md:grid-cols-3 md:gap-5">
+                  {archiveCards.map((item) => (
+                    <Link
+                      key={item.key}
+                      to={item.to}
+                      className="group block"
+                    >
+                      <div className="aspect-[2/3] overflow-hidden bg-[#221F1C]">
                         <img
-                          src={src}
-                          alt={`Rian Fernandez Atelier Archive ${idx + 1}`}
-                          className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                          src={item.image}
+                          alt={item.title}
+                          className={`h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 ${item.pos}`}
                         />
-                      </Link>
-                    ))}
-                  </div>
-
-                  <div className="divide-y divide-[#FFFFFF]/15 lg:col-span-5">
-                    {MILESTONES.map((milestone) => (
-                      <div key={milestone.year} className="py-5 first:pt-0 last:pb-0">
-                        <div className="flex items-baseline justify-between gap-4">
-                          <span className="text-[11px] font-medium uppercase tracking-[0.24em] text-[#C9B28A]">
-                            {milestone.year}
-                          </span>
-                          <span className="text-[10px] uppercase tracking-[0.2em] text-[#FFFFFF]/60">
-                            {milestone.location}
-                          </span>
-                        </div>
-                        <h3 className="mt-1.5 font-editorial text-2xl font-normal text-[#FFFFFF]">
-                          {milestone.title}
-                        </h3>
-                        <p className="mt-1 text-xs font-medium text-[#EDE6DC]">
-                          {milestone.subtitle}
-                        </p>
-                        <p className="mt-2 text-xs leading-relaxed text-[#FFFFFF]/75">
-                          {milestone.description}
-                        </p>
                       </div>
-                    ))}
-                  </div>
+                      <div className="mt-4 flex items-baseline justify-between gap-4">
+                        <div>
+                          <h3 className="font-editorial text-xl text-[#FFFFFF] transition-colors group-hover:text-[#C9B28A]">
+                            {item.title}
+                          </h3>
+                          <p className="mt-1 text-xs text-[#FFFFFF]/70">
+                            {item.subtitle}
+                          </p>
+                        </div>
+                        <span className="shrink-0 text-[10px] uppercase tracking-[0.2em] text-[#C9B28A]">
+                          {item.meta}
+                        </span>
+                      </div>
+                    </Link>
+                  ))}
                 </div>
               </div>
             </section>
