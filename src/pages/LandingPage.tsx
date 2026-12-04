@@ -195,9 +195,62 @@ export default function LandingPage() {
         const rtwItems = creations.filter((c) => c.line === "rtw");
         const coutureItems = creations.filter((c) => c.line === "couture");
         const bridalItems = creations.filter((c) => c.line === "bridal");
+
+        const coutureCards = [0, 1, 2].map((idx) => {
+          const match = coutureItems[idx];
+          if (match) {
+            return {
+              key: match.id,
+              image: match.image,
+              title: match.title,
+              subtitle: match.subtitle,
+              to: `/haute-couture/${getCreationSlug(match)}`,
+              pos: match.imagePosition || "object-top",
+            };
+          }
+          return {
+            key: `couture-fallback-${idx}`,
+            image:
+              landingConfig.showcaseImages?.couture?.[idx] ||
+              "/images/bridal-editorial.jpg",
+            title: "Atelier Silhouette Study",
+            subtitle: "Bespoke hand-draped couture commission",
+            to: "/haute-couture",
+            pos: "object-center",
+          };
+        });
+
+        const bridalCards = [0, 1, 2].map((idx) => {
+          const match = bridalItems[idx];
+          if (match) {
+            return {
+              key: match.id,
+              image: match.image,
+              title: match.title,
+              subtitle: match.subtitle,
+              to: `/bridal/${getCreationSlug(match)}`,
+              pos: match.imagePosition || "object-top",
+            };
+          }
+          return {
+            key: `bridal-fallback-${idx}`,
+            image:
+              landingConfig.showcaseImages?.bridal?.[idx] ||
+              "/images/pageant-crown.jpg",
+            title: "Bespoke Bridal Fittings",
+            subtitle: "Custom cathedral veil & silhouette study",
+            to: "/bridal",
+            pos: "object-top",
+          };
+        });
+
         const archiveImages = [
-          landingConfig.showcaseImages?.archive?.[0] || "/images/pageant-crown.jpg",
-          landingConfig.showcaseImages?.archive?.[1] || "/images/hero-couture.jpg",
+          landingConfig.showcaseImages?.archive?.[0] ||
+            "/images/pageant-crown.jpg",
+          landingConfig.showcaseImages?.archive?.[1] ||
+            "/images/hero-couture.jpg",
+          landingConfig.showcaseImages?.archive?.[2] ||
+            "/images/bridal-editorial.jpg",
         ];
 
         return (
@@ -301,31 +354,52 @@ export default function LandingPage() {
                   </Link>
                 </div>
 
-                <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:col-span-8">
-                  {coutureItems.slice(0, 2).map((item) => (
-                    <Link
-                      key={item.id}
-                      to={`/haute-couture/${getCreationSlug(item)}`}
-                      className="group relative block aspect-[3/4] overflow-hidden bg-[#EAE7E1]"
-                    >
-                      <img
-                        src={item.image}
-                        alt={item.title}
-                        className={`h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 ${
-                          item.imagePosition || "object-top"
-                        }`}
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#161412]/75 via-[#161412]/10 to-transparent" />
-                      <div className="absolute inset-x-0 bottom-0 p-6 text-[#FFFFFF]">
-                        <p className="font-editorial text-2xl font-normal">
-                          {item.title}
-                        </p>
-                        <p className="mt-1 text-xs text-[#EDE6DC]">
-                          {item.subtitle}
-                        </p>
-                      </div>
-                    </Link>
-                  ))}
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-12 lg:col-span-8">
+                  <Link
+                    key={coutureCards[0].key}
+                    to={coutureCards[0].to}
+                    className="group relative block aspect-[3/4] overflow-hidden bg-[#EAE7E1] sm:col-span-7 sm:aspect-auto sm:min-h-[540px]"
+                  >
+                    <img
+                      src={coutureCards[0].image}
+                      alt={coutureCards[0].title}
+                      className={`h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 ${coutureCards[0].pos}`}
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#161412]/75 via-[#161412]/10 to-transparent" />
+                    <div className="absolute inset-x-0 bottom-0 p-6 text-[#FFFFFF]">
+                      <p className="font-editorial text-2xl font-normal">
+                        {coutureCards[0].title}
+                      </p>
+                      <p className="mt-1 text-xs text-[#EDE6DC]">
+                        {coutureCards[0].subtitle}
+                      </p>
+                    </div>
+                  </Link>
+
+                  <div className="grid grid-cols-2 gap-4 sm:col-span-5 sm:grid-cols-1">
+                    {coutureCards.slice(1, 3).map((item) => (
+                      <Link
+                        key={item.key}
+                        to={item.to}
+                        className="group relative block aspect-[4/5] overflow-hidden bg-[#EAE7E1] sm:aspect-auto sm:h-[262px]"
+                      >
+                        <img
+                          src={item.image}
+                          alt={item.title}
+                          className={`h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 ${item.pos}`}
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#161412]/75 via-[#161412]/10 to-transparent" />
+                        <div className="absolute inset-x-0 bottom-0 p-4 text-[#FFFFFF]">
+                          <p className="font-editorial text-lg font-normal">
+                            {item.title}
+                          </p>
+                          <p className="mt-0.5 line-clamp-1 text-[11px] text-[#EDE6DC]">
+                            {item.subtitle}
+                          </p>
+                        </div>
+                      </Link>
+                    ))}
+                  </div>
                 </div>
               </div>
             </section>
@@ -348,25 +422,23 @@ export default function LandingPage() {
                   </p>
                 </div>
 
-                <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
-                  {bridalItems.slice(0, 2).map((item) => (
+                <div className="grid grid-cols-1 gap-8 md:grid-cols-3 md:items-start">
+                  {bridalCards.map((item, idx) => (
                     <Link
-                      key={item.id}
-                      to={`/bridal/${getCreationSlug(item)}`}
-                      className="group block"
+                      key={item.key}
+                      to={item.to}
+                      className={`group block ${idx === 1 ? "md:mt-10" : ""}`}
                     >
-                      <div className="aspect-[4/5] overflow-hidden bg-[#F6F5F3]">
+                      <div className="aspect-[3/4] overflow-hidden bg-[#F6F5F3]">
                         <img
                           src={item.image}
                           alt={item.title}
-                          className={`h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 ${
-                            item.imagePosition || "object-top"
-                          }`}
+                          className={`h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 ${item.pos}`}
                         />
                       </div>
                       <div className="mt-4 flex items-baseline justify-between gap-4">
                         <div>
-                          <h3 className="font-editorial text-2xl text-[#161412] transition-colors group-hover:text-[#7D633A]">
+                          <h3 className="font-editorial text-xl text-[#161412] transition-colors group-hover:text-[#7D633A]">
                             {item.title}
                           </h3>
                           <p className="mt-1 text-xs text-[#4A443E]">
@@ -421,17 +493,25 @@ export default function LandingPage() {
 
                 <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
                   <div className="grid grid-cols-2 gap-4 lg:col-span-6">
-                    {archiveImages.map((src, idx) => (
+                    <Link
+                      to="/atelier-archive"
+                      className="group col-span-2 block aspect-[16/10] overflow-hidden bg-[#221F1C]"
+                    >
+                      <img
+                        src={archiveImages[0]}
+                        alt="Rian Fernandez Atelier Archive 1"
+                        className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                      />
+                    </Link>
+                    {archiveImages.slice(1, 3).map((src, idx) => (
                       <Link
-                        key={`archive-visual-${idx}`}
+                        key={`archive-visual-${idx + 1}`}
                         to="/atelier-archive"
-                        className={`group block overflow-hidden bg-[#221F1C] ${
-                          idx === 0 ? "aspect-[3/4]" : "mt-8 aspect-[3/4]"
-                        }`}
+                        className="group block aspect-[3/4] overflow-hidden bg-[#221F1C]"
                       >
                         <img
                           src={src}
-                          alt={`Rian Fernandez Atelier Archive ${idx + 1}`}
+                          alt={`Rian Fernandez Atelier Archive ${idx + 2}`}
                           className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
                         />
                       </Link>
