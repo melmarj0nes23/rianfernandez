@@ -78,7 +78,7 @@ export default function CdnImageUploader({
             type="text"
             value={value}
             onChange={(e) => onChange(e.target.value)}
-            placeholder="https://cdn.jsdelivr.net/..."
+            placeholder="https://cdn.rian-fernandez.com/..."
             className="w-full rounded border border-[#161412]/20 bg-[#FAFAFA] px-2.5 py-1.5 text-xs text-[#161412] outline-none focus:border-[#161412] focus:bg-[#FFFFFF]"
           />
 

@@ -800,7 +800,7 @@ export default function AdminPage() {
 
               <div className="space-y-3 lg:col-span-6">
                 <p className="text-xs font-medium tracking-wide text-[#4A443E]">
-                  Creation Photography (GitHub CDN)
+                  Creation Photography (Atelier CDN)
                 </p>
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
                   <CdnImageUploader

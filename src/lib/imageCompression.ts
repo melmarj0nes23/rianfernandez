@@ -177,7 +177,7 @@ export async function uploadImageToGitHubCDN(
 
   if (!res.ok) {
     const errText = await res.text();
-    throw new Error(errText || "Upload to GitHub CDN failed.");
+    throw new Error(errText || "Upload to Atelier CDN failed.");
   }
 
   const data = (await res.json()) as { url: string };
