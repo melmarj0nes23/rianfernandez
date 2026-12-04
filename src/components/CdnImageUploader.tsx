@@ -51,24 +51,24 @@ export default function CdnImageUploader({
   };
 
   return (
-    <div className="border border-[#161412]/12 bg-[#FFFFFF] p-3.5">
+    <div className="rounded-md border border-[#161412]/15 bg-[#FFFFFF] p-3.5">
       <div className="flex items-start gap-3.5">
         <img
           src={value || "/images/hero-couture.jpg"}
           alt={label}
-          className="h-20 w-14 shrink-0 object-cover bg-[#F6F5F3] border border-[#161412]/10"
+          className="h-20 w-16 shrink-0 rounded border border-[#161412]/10 bg-[#F6F5F3] object-cover"
         />
 
         <div className="min-w-0 flex-1 space-y-2">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="text-[10px] uppercase tracking-[0.18em] text-[#4A443E]">
+            <span className="text-xs font-medium text-[#161412]">
               {label}
             </span>
             <button
               type="button"
               disabled={uploading}
               onClick={() => fileRef.current?.click()}
-              className="shrink-0 border border-[#161412]/25 px-2.5 py-1 text-[9px] uppercase tracking-[0.2em] text-[#161412] transition-colors hover:border-[#A6895B] hover:bg-[#F6F5F3] disabled:opacity-50"
+              className="shrink-0 rounded border border-[#161412]/25 bg-[#F6F5F3] px-3 py-1.5 text-xs font-medium text-[#161412] transition-colors hover:border-[#161412] hover:bg-[#EAE7E1] disabled:opacity-50"
             >
               {uploading ? "Uploading..." : "Upload Photo"}
             </button>
@@ -79,13 +79,13 @@ export default function CdnImageUploader({
             value={value}
             onChange={(e) => onChange(e.target.value)}
             placeholder="https://cdn.jsdelivr.net/..."
-            className="w-full border-b border-[#161412]/20 bg-transparent py-1 text-[11px] text-[#161412] outline-none focus:border-[#A6895B]"
+            className="w-full rounded border border-[#161412]/20 bg-[#FAFAFA] px-2.5 py-1.5 text-xs text-[#161412] outline-none focus:border-[#161412] focus:bg-[#FFFFFF]"
           />
 
           {status && (
-            <p className="text-[10px] text-[#A6895B]">{status}</p>
+            <p className="text-xs text-[#7D633A]">{status}</p>
           )}
-          {error && <p className="text-[10px] text-[#9E3B33]">{error}</p>}
+          {error && <p className="text-xs text-[#9E3B33]">{error}</p>}
         </div>
       </div>
 

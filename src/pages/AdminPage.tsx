@@ -251,7 +251,7 @@ export default function AdminPage() {
   if (!isLoaded) {
     return (
       <main className="mx-auto max-w-6xl px-6 py-24 text-center">
-        <p className="text-[11px] uppercase tracking-[0.3em] text-[#7D633A]">
+        <p className="text-xs font-medium tracking-wide text-[#7D633A]">
           Verifying Atelier Credentials...
         </p>
       </main>
@@ -265,7 +265,7 @@ export default function AdminPage() {
   if (!isAdmin) {
     return (
       <main className="mx-auto max-w-3xl px-6 py-24 text-center">
-        <p className="text-[11px] uppercase tracking-[0.32em] text-[#7D633A]">
+        <p className="text-xs font-medium tracking-wide text-[#7D633A]">
           Restricted Area
         </p>
         <h1 className="mt-3 font-editorial text-4xl text-[#161412]">
@@ -277,7 +277,7 @@ export default function AdminPage() {
         </p>
         <Link
           to="/profile"
-          className="mt-8 inline-block border-b border-[#161412] pb-1 text-[11px] uppercase tracking-[0.24em] text-[#161412] hover:text-[#7D633A]"
+          className="mt-8 inline-block border-b border-[#161412] pb-1 text-xs font-medium tracking-wide text-[#161412] hover:text-[#7D633A]"
         >
           Return to Client Dossier
         </Link>
@@ -465,17 +465,17 @@ export default function AdminPage() {
       {/* Admin Header */}
       <div className="flex flex-col justify-between gap-6 border-b border-[#161412]/10 pb-8 sm:flex-row sm:items-end">
         <div>
-          <p className="text-[10px] uppercase tracking-[0.32em] text-[#A6895B]">
+          <p className="text-xs font-medium tracking-wide text-[#A6895B]">
             Atelier Administration
           </p>
-          <h1 className="mt-3 font-editorial text-4xl font-normal text-[#161412] sm:text-5xl">
+          <h1 className="mt-3 text-2xl font-semibold tracking-tight text-[#161412] sm:text-3xl">
             House Management Portal
           </h1>
         </div>
 
         <Link
           to="/profile"
-          className="border border-[#161412]/20 px-5 py-2.5 text-[10px] uppercase tracking-[0.22em] text-[#161412] hover:border-[#A6895B]"
+          className="border border-[#161412]/20 px-5 py-2.5 text-xs font-medium tracking-wide text-[#161412] hover:border-[#A6895B]"
         >
           ← Client Dossier
         </Link>
@@ -535,7 +535,7 @@ export default function AdminPage() {
                 <Link
                   key={tab.id}
                   to={tab.to}
-                  className={`shrink-0 whitespace-nowrap px-4 py-2 text-[10px] uppercase tracking-[0.2em] transition-colors sm:px-5 sm:py-2.5 sm:text-[11px] ${
+                  className={`shrink-0 whitespace-nowrap px-4 py-2 text-xs font-medium tracking-wide transition-colors sm:px-5 sm:py-2.5 sm:text-[11px] ${
                     tab.active
                       ? "bg-[#161412] text-[#FFFFFF]"
                       : "border border-[#161412]/20 text-[#4A443E] hover:border-[#161412] hover:text-[#161412]"
@@ -548,7 +548,7 @@ export default function AdminPage() {
 
             {isPagesGroup && (
               <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-[#161412]/8 pt-3 md:mt-4 md:gap-6 md:pt-4">
-                <span className="text-[10px] uppercase tracking-[0.22em] text-[#7D633A]">
+                <span className="text-xs font-medium tracking-wide text-[#7D633A]">
                   Page Editor:
                 </span>
                 {(
@@ -575,7 +575,7 @@ export default function AdminPage() {
 
             {isClientsGroup && (
               <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-[#161412]/8 pt-3 md:mt-4 md:gap-6 md:pt-4">
-                <span className="text-[10px] uppercase tracking-[0.22em] text-[#7D633A]">
+                <span className="text-xs font-medium tracking-wide text-[#7D633A]">
                   Client Operations:
                 </span>
                 {(
@@ -612,7 +612,7 @@ export default function AdminPage() {
           <div className="mb-5 flex items-center justify-between">
             <Link
               to="/admin/catalog"
-              className="text-[10px] uppercase tracking-[0.22em] text-[#4A443E] underline underline-offset-4 hover:text-[#161412]"
+              className="text-xs font-medium tracking-wide text-[#4A443E] underline underline-offset-4 hover:text-[#161412]"
             >
               ← Back to Active Catalog
             </Link>
@@ -623,10 +623,10 @@ export default function AdminPage() {
           >
             <div className="flex items-center justify-between border-b border-[#161412]/10 pb-4">
               <div>
-                <p className="text-[10px] uppercase tracking-[0.26em] text-[#7D633A]">
+                <p className="text-xs font-medium tracking-wide text-[#7D633A]">
                   Collection Studio
                 </p>
-                <h2 className="mt-1 font-editorial text-3xl text-[#161412]">
+                <h2 className="mt-1 text-xl font-semibold tracking-tight text-[#161412]">
                   {editingCreationId ? "Edit Creation" : "Add New Creation"}
                 </h2>
               </div>
@@ -634,7 +634,7 @@ export default function AdminPage() {
                 <button
                   type="button"
                   onClick={resetCreationForm}
-                  className="text-[10px] uppercase tracking-[0.2em] text-[#4A443E] underline underline-offset-4 hover:text-[#161412]"
+                  className="text-xs font-medium tracking-wide text-[#4A443E] underline underline-offset-4 hover:text-[#161412]"
                 >
                   Cancel
                 </button>
@@ -644,7 +644,7 @@ export default function AdminPage() {
             <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
               <div className="space-y-5 lg:col-span-6">
                 <div>
-                  <label className="block text-[10px] uppercase tracking-[0.22em] text-[#6E675F]">
+                  <label className="block text-xs font-medium tracking-wide text-[#4A443E]">
                     Creation Title
                   </label>
                   <input
@@ -653,19 +653,19 @@ export default function AdminPage() {
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
                     placeholder="e.g. Celeste Crystal Column"
-                    className="mt-1.5 w-full border-b border-[#161412]/25 bg-transparent py-2 text-sm outline-none focus:border-[#A6895B]"
+                    className="mt-1.5 w-full rounded-md border border-[#161412]/20 bg-[#FAFAFA] px-3 py-2 text-sm text-[#161412] outline-none focus:border-[#A6895B]"
                   />
                 </div>
 
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                   <div>
-                    <label className="block text-[10px] uppercase tracking-[0.22em] text-[#6E675F]">
+                    <label className="block text-xs font-medium tracking-wide text-[#4A443E]">
                       Line
                     </label>
                     <select
                       value={line}
                       onChange={(e) => setLine(e.target.value as LineCategory)}
-                      className="mt-1.5 w-full border-b border-[#161412]/25 bg-transparent py-2 text-xs outline-none"
+                      className="mt-1.5 w-full rounded-md border border-[#161412]/20 bg-[#FAFAFA] px-3 py-2 text-sm text-[#161412] outline-none"
                     >
                       <option value="couture">Haute Couture</option>
                       <option value="bridal">Bridal Couture</option>
@@ -674,13 +674,13 @@ export default function AdminPage() {
                     </select>
                   </div>
                   <div>
-                    <label className="block text-[10px] uppercase tracking-[0.22em] text-[#6E675F]">
+                    <label className="block text-xs font-medium tracking-wide text-[#4A443E]">
                       Silhouette Mood
                     </label>
                     <select
                       value={mood}
                       onChange={(e) => setMood(e.target.value as SilhouetteMood)}
-                      className="mt-1.5 w-full border-b border-[#161412]/25 bg-transparent py-2 text-xs outline-none"
+                      className="mt-1.5 w-full rounded-md border border-[#161412]/20 bg-[#FAFAFA] px-3 py-2 text-sm text-[#161412] outline-none"
                     >
                       <option value="Architectural">Architectural</option>
                       <option value="Romantic">Romantic</option>
@@ -689,7 +689,7 @@ export default function AdminPage() {
                     </select>
                   </div>
                   <div>
-                    <label className="block text-[10px] uppercase tracking-[0.22em] text-[#6E675F]">
+                    <label className="block text-xs font-medium tracking-wide text-[#4A443E]">
                       Silhouette Cut
                     </label>
                     <select
@@ -697,7 +697,7 @@ export default function AdminPage() {
                       onChange={(e) =>
                         setSilhouetteCut(e.target.value as SilhouetteCut | "")
                       }
-                      className="mt-1.5 w-full border-b border-[#161412]/25 bg-transparent py-2 text-xs outline-none"
+                      className="mt-1.5 w-full rounded-md border border-[#161412]/20 bg-[#FAFAFA] px-3 py-2 text-sm text-[#161412] outline-none"
                     >
                       <option value="">Unspecified</option>
                       <option value="Ballgown">Ballgown</option>
@@ -710,18 +710,18 @@ export default function AdminPage() {
 
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
-                    <label className="block text-[10px] uppercase tracking-[0.22em] text-[#6E675F]">
+                    <label className="block text-xs font-medium tracking-wide text-[#4A443E]">
                       Season
                     </label>
                     <input
                       type="text"
                       value={seasonYear}
                       onChange={(e) => setSeasonYear(e.target.value)}
-                      className="mt-1.5 w-full border-b border-[#161412]/25 bg-transparent py-2 text-xs outline-none"
+                      className="mt-1.5 w-full rounded-md border border-[#161412]/20 bg-[#FAFAFA] px-3 py-2 text-sm text-[#161412] outline-none"
                     />
                   </div>
                   <div>
-                    <label className="block text-[10px] uppercase tracking-[0.22em] text-[#4A443E]">
+                    <label className="block text-xs font-medium tracking-wide text-[#4A443E]">
                       Price (USD){" "}
                       <span className="font-normal text-[#4A443E]/75">
                         (Optional — blank = Inquiry)
@@ -733,13 +733,13 @@ export default function AdminPage() {
                       value={priceUSD}
                       onChange={(e) => setPriceUSD(e.target.value)}
                       placeholder="e.g. 1650"
-                      className="mt-1.5 w-full border-b border-[#161412]/25 bg-transparent py-2 text-sm outline-none focus:border-[#7D633A]"
+                      className="mt-1.5 w-full rounded-md border border-[#161412]/20 bg-[#FAFAFA] px-3 py-2 text-sm text-[#161412] outline-none focus:border-[#7D633A]"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-[10px] uppercase tracking-[0.22em] text-[#6E675F]">
+                  <label className="block text-xs font-medium tracking-wide text-[#4A443E]">
                     Subtitle
                   </label>
                   <input
@@ -748,12 +748,12 @@ export default function AdminPage() {
                     value={subtitle}
                     onChange={(e) => setSubtitle(e.target.value)}
                     placeholder="Hand-beaded silk tulle silhouette"
-                    className="mt-1.5 w-full border-b border-[#161412]/25 bg-transparent py-2 text-xs outline-none"
+                    className="mt-1.5 w-full rounded-md border border-[#161412]/20 bg-[#FAFAFA] px-3 py-2 text-sm text-[#161412] outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[10px] uppercase tracking-[0.22em] text-[#6E675F]">
+                  <label className="block text-xs font-medium tracking-wide text-[#4A443E]">
                     Craftsmanship Notes
                   </label>
                   <textarea
@@ -762,13 +762,13 @@ export default function AdminPage() {
                     value={craftsmanship}
                     onChange={(e) => setCraftsmanship(e.target.value)}
                     placeholder="Describe embroidery, draping, and Swarovski lattice..."
-                    className="mt-1.5 w-full border border-[#161412]/20 bg-transparent p-3 text-xs leading-relaxed outline-none focus:border-[#A6895B]"
+                    className="mt-1.5 w-full rounded-md border border-[#161412]/20 bg-[#FAFAFA] p-3 text-sm text-[#161412] leading-relaxed outline-none focus:border-[#A6895B]"
                   />
                 </div>
               </div>
 
               <div className="space-y-3 lg:col-span-6">
-                <p className="text-[10px] uppercase tracking-[0.22em] text-[#6E675F]">
+                <p className="text-xs font-medium tracking-wide text-[#4A443E]">
                   Creation Photography (GitHub CDN)
                 </p>
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
@@ -807,7 +807,7 @@ export default function AdminPage() {
             <div className="flex justify-end border-t border-[#161412]/10 pt-5">
               <button
                 type="submit"
-                className="w-full bg-[#161412] px-10 py-3.5 text-[11px] uppercase tracking-[0.24em] text-[#FFFFFF] hover:bg-[#A6895B] sm:w-auto"
+                className="w-full bg-[#161412] px-10 py-3.5 text-xs font-medium tracking-wide text-[#FFFFFF] hover:bg-[#A6895B] sm:w-auto"
               >
                 {editingCreationId ? "Update Creation" : "Publish to Catalog"}
               </button>
@@ -821,10 +821,10 @@ export default function AdminPage() {
         <div className="mt-10 space-y-6">
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#161412]/10 pb-5">
             <div>
-              <p className="text-[10px] uppercase tracking-[0.26em] text-[#7D633A]">
+              <p className="text-xs font-medium tracking-wide text-[#7D633A]">
                 Published Collection Pieces
               </p>
-              <h2 className="mt-1 font-editorial text-3xl text-[#161412]">
+              <h2 className="mt-1 text-xl font-semibold tracking-tight text-[#161412]">
                 Active Catalog ({creations.length})
               </h2>
             </div>
@@ -834,7 +834,7 @@ export default function AdminPage() {
               onClick={() => {
                 if (editingCreationId) resetCreationForm();
               }}
-              className="bg-[#161412] px-6 py-3 text-[10px] uppercase tracking-[0.22em] text-[#FFFFFF] transition-colors hover:bg-[#7D633A]"
+              className="bg-[#161412] px-6 py-3 text-xs font-medium tracking-wide text-[#FFFFFF] transition-colors hover:bg-[#7D633A]"
             >
               + Add Catalog
             </Link>
@@ -859,10 +859,10 @@ export default function AdminPage() {
                       className="h-16 w-12 shrink-0 object-cover bg-[#FFFFFF]"
                     />
                     <div className="min-w-0">
-                      <p className="text-[9px] uppercase tracking-[0.22em] text-[#7D633A]">
+                      <p className="text-xs font-medium tracking-wide text-[#7D633A]">
                         {item.line.toUpperCase()} · {item.seasonYear}
                       </p>
-                      <h3 className="truncate font-editorial text-xl text-[#161412]">
+                      <h3 className="truncate text-base font-semibold text-[#161412]">
                         {item.title}
                       </h3>
                       <p className="truncate text-xs text-[#4A443E]">{item.subtitle}</p>
@@ -872,7 +872,7 @@ export default function AdminPage() {
                     <button
                       type="button"
                       onClick={() => handleStartEditCreation(item)}
-                      className="text-[10px] uppercase tracking-[0.2em] text-[#161412] underline underline-offset-4 hover:text-[#7D633A]"
+                      className="text-xs font-medium tracking-wide text-[#161412] underline underline-offset-4 hover:text-[#7D633A]"
                     >
                       Edit
                     </button>
@@ -896,7 +896,7 @@ export default function AdminPage() {
                           },
                         })
                       }
-                      className="text-[10px] uppercase tracking-[0.2em] text-[#9E3B33] hover:underline"
+                      className="text-xs font-medium tracking-wide text-[#9E3B33] hover:underline"
                     >
                       Remove
                     </button>
@@ -914,16 +914,16 @@ export default function AdminPage() {
           <div className="-mx-4 grid grid-cols-1 gap-8 border-y border-[#161412]/12 bg-[#FFFFFF] px-4 py-6 sm:mx-0 sm:border sm:p-9 lg:grid-cols-12">
             <div className="space-y-6 lg:col-span-7">
               <div className="border-b border-[#161412]/10 pb-4">
-                <p className="text-[10px] uppercase tracking-[0.26em] text-[#7D633A]">
+                <p className="text-xs font-medium tracking-wide text-[#7D633A]">
                   Above the Fold
                 </p>
-                <h2 className="mt-1 font-editorial text-3xl text-[#161412]">
+                <h2 className="mt-1 text-xl font-semibold tracking-tight text-[#161412]">
                   Hero Section
                 </h2>
               </div>
 
               <div>
-                <label className="block text-[10px] uppercase tracking-[0.22em] text-[#4A443E]">
+                <label className="block text-xs font-medium tracking-wide text-[#4A443E]">
                   Hero Eyebrow
                 </label>
                 <input
@@ -932,13 +932,13 @@ export default function AdminPage() {
                   onChange={(e) =>
                     setDraftLanding({ ...draftLanding, heroEyebrow: e.target.value })
                   }
-                  className="mt-1.5 w-full border-b border-[#161412]/25 bg-transparent py-2 text-sm outline-none"
+                  className="mt-1.5 w-full rounded-md border border-[#161412]/20 bg-[#FAFAFA] px-3 py-2 text-sm text-[#161412] outline-none"
                 />
               </div>
 
               <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <div>
-                  <label className="block text-[10px] uppercase tracking-[0.22em] text-[#4A443E]">
+                  <label className="block text-xs font-medium tracking-wide text-[#4A443E]">
                     Hero Headline
                   </label>
                   <input
@@ -947,11 +947,11 @@ export default function AdminPage() {
                     onChange={(e) =>
                       setDraftLanding({ ...draftLanding, heroTitle: e.target.value })
                     }
-                    className="mt-1.5 w-full border-b border-[#161412]/25 bg-transparent py-2 text-sm outline-none"
+                    className="mt-1.5 w-full rounded-md border border-[#161412]/20 bg-[#FAFAFA] px-3 py-2 text-sm text-[#161412] outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-[10px] uppercase tracking-[0.22em] text-[#4A443E]">
+                  <label className="block text-xs font-medium tracking-wide text-[#4A443E]">
                     Hero Italic Line
                   </label>
                   <input
@@ -963,14 +963,14 @@ export default function AdminPage() {
                         heroSubtitle: e.target.value,
                       })
                     }
-                    className="mt-1.5 w-full border-b border-[#161412]/25 bg-transparent py-2 text-sm italic outline-none"
+                    className="mt-1.5 w-full rounded-md border border-[#161412]/20 bg-[#FAFAFA] px-3 py-2 text-sm text-[#161412] italic outline-none"
                   />
                 </div>
               </div>
             </div>
 
             <div className="space-y-4 lg:col-span-5">
-              <p className="text-[10px] uppercase tracking-[0.24em] text-[#7D633A]">
+              <p className="text-xs font-medium tracking-wide text-[#7D633A]">
                 Hero Section Cover
               </p>
               <CdnImageUploader
@@ -1070,13 +1070,13 @@ export default function AdminPage() {
               <div className="-mx-4 space-y-6 border-y border-[#161412]/12 bg-[#FFFFFF] px-4 py-6 sm:mx-0 sm:border sm:p-9">
                 <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#161412]/10 pb-4">
                   <div>
-                    <p className="text-[10px] uppercase tracking-[0.26em] text-[#7D633A]">
+                    <p className="text-xs font-medium tracking-wide text-[#7D633A]">
                       Landing Lookbook Bands ({frameCount} Frames)
                     </p>
-                    <h3 className="mt-1 font-editorial text-2xl text-[#161412]">
+                    <h3 className="mt-1 text-lg font-semibold tracking-tight text-[#161412]">
                       Category Lookbook Fallbacks
                     </h3>
-                    <p className="mt-1 text-xs text-[#6E675F]">
+                    <p className="mt-1 text-xs text-[#4A443E]">
                       Published catalog creations appear first on the Landing Page; these frames fill remaining desktop slots (plus the 4th mobile 2×2 tile for Haute Couture &amp; Atelier Archive).
                     </p>
                   </div>
@@ -1087,7 +1087,7 @@ export default function AdminPage() {
                         key={t}
                         type="button"
                         onClick={() => setLandingShowcaseTab(t)}
-                        className={`border px-3.5 py-1.5 text-[10px] uppercase tracking-[0.2em] transition-colors ${
+                        className={`border px-3.5 py-1.5 text-xs font-medium tracking-wide transition-colors ${
                           landingShowcaseTab === t
                             ? "border-[#161412] bg-[#161412] text-[#FFFFFF]"
                             : "border-[#161412]/20 text-[#4A443E] hover:border-[#161412]"
@@ -1121,17 +1121,17 @@ export default function AdminPage() {
           {/* 3. Private Atelier Invitation Section */}
           <div className="-mx-4 space-y-6 border-y border-[#161412]/12 bg-[#FFFFFF] px-4 py-6 sm:mx-0 sm:border sm:p-9">
             <div className="border-b border-[#161412]/10 pb-4">
-              <p className="text-[10px] uppercase tracking-[0.26em] text-[#7D633A]">
+              <p className="text-xs font-medium tracking-wide text-[#7D633A]">
                 Bottom Consultation Band
               </p>
-              <h2 className="mt-1 font-editorial text-3xl text-[#161412]">
+              <h2 className="mt-1 text-xl font-semibold tracking-tight text-[#161412]">
                 Atelier Invitation
               </h2>
             </div>
 
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
               <div>
-                <label className="block text-[10px] uppercase tracking-[0.22em] text-[#4A443E]">
+                <label className="block text-xs font-medium tracking-wide text-[#4A443E]">
                   Atelier Invitation Headline
                 </label>
                 <input
@@ -1147,11 +1147,11 @@ export default function AdminPage() {
                       consultationsTitle: e.target.value,
                     })
                   }
-                  className="mt-1.5 w-full border-b border-[#161412]/25 bg-transparent py-2 text-sm outline-none"
+                  className="mt-1.5 w-full rounded-md border border-[#161412]/20 bg-[#FAFAFA] px-3 py-2 text-sm text-[#161412] outline-none"
                 />
               </div>
               <div>
-                <label className="block text-[10px] uppercase tracking-[0.22em] text-[#4A443E]">
+                <label className="block text-xs font-medium tracking-wide text-[#4A443E]">
                   Atelier Invitation Italic Line
                 </label>
                 <input
@@ -1167,13 +1167,13 @@ export default function AdminPage() {
                       consultationsHighlight: e.target.value,
                     })
                   }
-                  className="mt-1.5 w-full border-b border-[#161412]/25 bg-transparent py-2 text-sm italic outline-none"
+                  className="mt-1.5 w-full rounded-md border border-[#161412]/20 bg-[#FAFAFA] px-3 py-2 text-sm text-[#161412] italic outline-none"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-[10px] uppercase tracking-[0.22em] text-[#4A443E]">
+              <label className="block text-xs font-medium tracking-wide text-[#4A443E]">
                 Atelier Invitation Copy
               </label>
               <textarea
@@ -1185,7 +1185,7 @@ export default function AdminPage() {
                     consultationsBody: e.target.value,
                   })
                 }
-                className="mt-1.5 w-full border border-[#161412]/20 bg-transparent p-3 text-xs outline-none"
+                className="mt-1.5 w-full rounded-md border border-[#161412]/20 bg-[#FAFAFA] p-3 text-sm text-[#161412] outline-none"
               />
             </div>
           </div>
@@ -1198,7 +1198,7 @@ export default function AdminPage() {
             )}
             <button
               type="submit"
-              className="bg-[#161412] px-10 py-4 text-[11px] uppercase tracking-[0.24em] text-[#FFFFFF] hover:bg-[#7D633A]"
+              className="bg-[#161412] px-10 py-4 text-xs font-medium tracking-wide text-[#FFFFFF] hover:bg-[#7D633A]"
             >
               Publish Landing Changes
             </button>
@@ -1212,17 +1212,17 @@ export default function AdminPage() {
           <div className="-mx-4 grid grid-cols-1 gap-8 border-y border-[#161412]/12 bg-[#FFFFFF] px-4 py-6 sm:mx-0 sm:border sm:p-9 lg:grid-cols-12">
             <div className="space-y-6 lg:col-span-7">
               <div className="border-b border-[#161412]/10 pb-4">
-                <p className="text-[10px] uppercase tracking-[0.26em] text-[#7D633A]">
+                <p className="text-xs font-medium tracking-wide text-[#7D633A]">
                   /bridal
                 </p>
-                <h2 className="mt-1 font-editorial text-3xl text-[#161412]">
+                <h2 className="mt-1 text-xl font-semibold tracking-tight text-[#161412]">
                   Bridal Hero &amp; Appointment Band
                 </h2>
               </div>
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="block text-[10px] uppercase tracking-[0.22em] text-[#4A443E]">
+                  <label className="block text-xs font-medium tracking-wide text-[#4A443E]">
                     Hero Eyebrow
                   </label>
                   <input
@@ -1231,11 +1231,11 @@ export default function AdminPage() {
                     onChange={(e) =>
                       setDraftBridal({ ...draftBridal, eyebrow: e.target.value })
                     }
-                    className="mt-1.5 w-full border-b border-[#161412]/25 bg-transparent py-2 text-sm outline-none"
+                    className="mt-1.5 w-full rounded-md border border-[#161412]/20 bg-[#FAFAFA] px-3 py-2 text-sm text-[#161412] outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-[10px] uppercase tracking-[0.22em] text-[#4A443E]">
+                  <label className="block text-xs font-medium tracking-wide text-[#4A443E]">
                     Hero Title
                   </label>
                   <input
@@ -1244,13 +1244,13 @@ export default function AdminPage() {
                     onChange={(e) =>
                       setDraftBridal({ ...draftBridal, title: e.target.value })
                     }
-                    className="mt-1.5 w-full border-b border-[#161412]/25 bg-transparent py-2 text-sm outline-none"
+                    className="mt-1.5 w-full rounded-md border border-[#161412]/20 bg-[#FAFAFA] px-3 py-2 text-sm text-[#161412] outline-none"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-[10px] uppercase tracking-[0.22em] text-[#4A443E]">
+                <label className="block text-xs font-medium tracking-wide text-[#4A443E]">
                   Hero Italic Subtitle
                 </label>
                 <textarea
@@ -1259,13 +1259,13 @@ export default function AdminPage() {
                   onChange={(e) =>
                     setDraftBridal({ ...draftBridal, subtitle: e.target.value })
                   }
-                  className="mt-1.5 w-full border border-[#161412]/20 bg-transparent p-3 text-xs italic outline-none"
+                  className="mt-1.5 w-full rounded-md border border-[#161412]/20 bg-[#FAFAFA] p-3 text-sm text-[#161412] italic outline-none"
                 />
               </div>
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="block text-[10px] uppercase tracking-[0.22em] text-[#4A443E]">
+                  <label className="block text-xs font-medium tracking-wide text-[#4A443E]">
                     Bottom Eyebrow
                   </label>
                   <input
@@ -1277,11 +1277,11 @@ export default function AdminPage() {
                         bottomEyebrow: e.target.value,
                       })
                     }
-                    className="mt-1.5 w-full border-b border-[#161412]/25 bg-transparent py-2 text-sm outline-none"
+                    className="mt-1.5 w-full rounded-md border border-[#161412]/20 bg-[#FAFAFA] px-3 py-2 text-sm text-[#161412] outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-[10px] uppercase tracking-[0.22em] text-[#4A443E]">
+                  <label className="block text-xs font-medium tracking-wide text-[#4A443E]">
                     Bottom Headline
                   </label>
                   <input
@@ -1293,13 +1293,13 @@ export default function AdminPage() {
                         bottomTitle: e.target.value,
                       })
                     }
-                    className="mt-1.5 w-full border-b border-[#161412]/25 bg-transparent py-2 text-sm outline-none"
+                    className="mt-1.5 w-full rounded-md border border-[#161412]/20 bg-[#FAFAFA] px-3 py-2 text-sm text-[#161412] outline-none"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-[10px] uppercase tracking-[0.22em] text-[#4A443E]">
+                <label className="block text-xs font-medium tracking-wide text-[#4A443E]">
                   Bottom Copy
                 </label>
                 <textarea
@@ -1308,13 +1308,13 @@ export default function AdminPage() {
                   onChange={(e) =>
                     setDraftBridal({ ...draftBridal, bottomBody: e.target.value })
                   }
-                  className="mt-1.5 w-full border border-[#161412]/20 bg-transparent p-3 text-xs outline-none"
+                  className="mt-1.5 w-full rounded-md border border-[#161412]/20 bg-[#FAFAFA] p-3 text-sm text-[#161412] outline-none"
                 />
               </div>
             </div>
 
             <div className="space-y-4 lg:col-span-5">
-              <p className="text-[10px] uppercase tracking-[0.24em] text-[#7D633A]">
+              <p className="text-xs font-medium tracking-wide text-[#7D633A]">
                 Bridal Hero Banner
               </p>
               <CdnImageUploader
@@ -1331,13 +1331,13 @@ export default function AdminPage() {
           <div className="-mx-4 space-y-6 border-y border-[#161412]/12 bg-[#FFFFFF] px-4 py-6 sm:mx-0 sm:border sm:p-9">
             <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#161412]/10 pb-4">
               <div>
-                <p className="text-[10px] uppercase tracking-[0.26em] text-[#7D633A]">
+                <p className="text-xs font-medium tracking-wide text-[#7D633A]">
                   Lookbook Strip Fallbacks (4 Photos per Cut)
                 </p>
-                <h3 className="mt-1 font-editorial text-2xl text-[#161412]">
+                <h3 className="mt-1 text-lg font-semibold tracking-tight text-[#161412]">
                   {bridalCutTab} Silhouette Lookbook
                 </h3>
-                <p className="mt-1 text-xs text-[#6E675F]">
+                <p className="mt-1 text-xs text-[#4A443E]">
                   Published Bridal Couture catalog items matching each cut appear first; these 4 slots fill any remaining frames.
                 </p>
               </div>
@@ -1349,7 +1349,7 @@ export default function AdminPage() {
                       key={cut}
                       type="button"
                       onClick={() => setBridalCutTab(cut)}
-                      className={`border px-3.5 py-1.5 text-[10px] uppercase tracking-[0.2em] transition-colors ${
+                      className={`border px-3.5 py-1.5 text-xs font-medium tracking-wide transition-colors ${
                         bridalCutTab === cut
                           ? "border-[#161412] bg-[#161412] text-[#FFFFFF]"
                           : "border-[#161412]/20 text-[#4A443E] hover:border-[#161412]"
@@ -1400,7 +1400,7 @@ export default function AdminPage() {
             )}
             <button
               type="submit"
-              className="bg-[#161412] px-10 py-4 text-[11px] uppercase tracking-[0.24em] text-[#FFFFFF] hover:bg-[#7D633A]"
+              className="bg-[#161412] px-10 py-4 text-xs font-medium tracking-wide text-[#FFFFFF] hover:bg-[#7D633A]"
             >
               Publish Bridal Page Changes
             </button>
@@ -1414,10 +1414,10 @@ export default function AdminPage() {
           {/* Section A: The Atelier & Heritage (/atelier) */}
           <div className="-mx-4 space-y-6 border-y border-[#161412]/12 bg-[#FFFFFF] px-4 py-6 sm:mx-0 sm:border sm:p-9">
             <div className="border-b border-[#161412]/10 pb-4">
-              <p className="text-[10px] uppercase tracking-[0.26em] text-[#7D633A]">
+              <p className="text-xs font-medium tracking-wide text-[#7D633A]">
                 /atelier
               </p>
-              <h2 className="mt-1 font-editorial text-3xl text-[#161412]">
+              <h2 className="mt-1 text-xl font-semibold tracking-tight text-[#161412]">
                 The Atelier &amp; Heritage
               </h2>
             </div>
@@ -1426,7 +1426,7 @@ export default function AdminPage() {
               <div className="space-y-5 lg:col-span-7">
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
-                    <label className="block text-[10px] uppercase tracking-[0.22em] text-[#4A443E]">
+                    <label className="block text-xs font-medium tracking-wide text-[#4A443E]">
                       Eyebrow
                     </label>
                     <input
@@ -1435,11 +1435,11 @@ export default function AdminPage() {
                       onChange={(e) =>
                         setDraftAtelier({ ...draftAtelier, eyebrow: e.target.value })
                       }
-                      className="mt-1.5 w-full border-b border-[#161412]/25 bg-transparent py-2 text-sm outline-none"
+                      className="mt-1.5 w-full rounded-md border border-[#161412]/20 bg-[#FAFAFA] px-3 py-2 text-sm text-[#161412] outline-none"
                     />
                   </div>
                   <div>
-                    <label className="block text-[10px] uppercase tracking-[0.22em] text-[#4A443E]">
+                    <label className="block text-xs font-medium tracking-wide text-[#4A443E]">
                       Headline
                     </label>
                     <input
@@ -1448,13 +1448,13 @@ export default function AdminPage() {
                       onChange={(e) =>
                         setDraftAtelier({ ...draftAtelier, headline: e.target.value })
                       }
-                      className="mt-1.5 w-full border-b border-[#161412]/25 bg-transparent py-2 text-sm outline-none"
+                      className="mt-1.5 w-full rounded-md border border-[#161412]/20 bg-[#FAFAFA] px-3 py-2 text-sm text-[#161412] outline-none"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-[10px] uppercase tracking-[0.22em] text-[#4A443E]">
+                  <label className="block text-xs font-medium tracking-wide text-[#4A443E]">
                     Heritage Paragraph 1
                   </label>
                   <textarea
@@ -1463,12 +1463,12 @@ export default function AdminPage() {
                     onChange={(e) =>
                       setDraftAtelier({ ...draftAtelier, paragraph1: e.target.value })
                     }
-                    className="mt-1.5 w-full border border-[#161412]/20 bg-transparent p-3 text-xs leading-relaxed outline-none"
+                    className="mt-1.5 w-full rounded-md border border-[#161412]/20 bg-[#FAFAFA] p-3 text-sm text-[#161412] leading-relaxed outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[10px] uppercase tracking-[0.22em] text-[#4A443E]">
+                  <label className="block text-xs font-medium tracking-wide text-[#4A443E]">
                     Heritage Paragraph 2
                   </label>
                   <textarea
@@ -1477,7 +1477,7 @@ export default function AdminPage() {
                     onChange={(e) =>
                       setDraftAtelier({ ...draftAtelier, paragraph2: e.target.value })
                     }
-                    className="mt-1.5 w-full border border-[#161412]/20 bg-transparent p-3 text-xs leading-relaxed outline-none"
+                    className="mt-1.5 w-full rounded-md border border-[#161412]/20 bg-[#FAFAFA] p-3 text-sm text-[#161412] leading-relaxed outline-none"
                   />
                 </div>
 
@@ -1493,7 +1493,7 @@ export default function AdminPage() {
                           setDraftAtelier({ ...draftAtelier, stats: nextStats });
                         }}
                         placeholder="Value"
-                        className="w-full border-b border-[#161412]/20 bg-transparent py-1 font-editorial text-xl outline-none"
+                        className="w-full border-b border-[#161412]/20 bg-transparent py-1 text-base font-semibold outline-none"
                       />
                       <input
                         type="text"
@@ -1504,14 +1504,14 @@ export default function AdminPage() {
                           setDraftAtelier({ ...draftAtelier, stats: nextStats });
                         }}
                         placeholder="Label"
-                        className="w-full bg-transparent text-[10px] uppercase tracking-[0.18em] text-[#4A443E] outline-none"
+                        className="w-full bg-transparent text-xs font-medium tracking-wide text-[#4A443E] outline-none"
                       />
                     </div>
                   ))}
                 </div>
 
                 <div>
-                  <label className="block text-[10px] uppercase tracking-[0.22em] text-[#4A443E]">
+                  <label className="block text-xs font-medium tracking-wide text-[#4A443E]">
                     Press &amp; Runway Outlets (comma-separated)
                   </label>
                   <input
@@ -1526,13 +1526,13 @@ export default function AdminPage() {
                           .filter(Boolean),
                       })
                     }
-                    className="mt-1.5 w-full border-b border-[#161412]/25 bg-transparent py-2 text-xs outline-none"
+                    className="mt-1.5 w-full rounded-md border border-[#161412]/20 bg-[#FAFAFA] px-3 py-2 text-sm text-[#161412] outline-none"
                   />
                 </div>
               </div>
 
               <div className="space-y-4 lg:col-span-5">
-                <p className="text-[10px] uppercase tracking-[0.24em] text-[#7D633A]">
+                <p className="text-xs font-medium tracking-wide text-[#7D633A]">
                   Heritage Portrait
                 </p>
                 <CdnImageUploader
@@ -1550,10 +1550,10 @@ export default function AdminPage() {
           {/* Section B: Crowned Couture (/crowned-couture) */}
           <div className="-mx-4 space-y-6 border-y border-[#161412]/12 bg-[#FFFFFF] px-4 py-6 sm:mx-0 sm:border sm:p-9">
             <div className="border-b border-[#161412]/10 pb-4">
-              <p className="text-[10px] uppercase tracking-[0.26em] text-[#7D633A]">
+              <p className="text-xs font-medium tracking-wide text-[#7D633A]">
                 /crowned-couture · Note: Archival Creations grid pulls from Catalog where Season ≠ 2026–2027
               </p>
-              <h2 className="mt-1 font-editorial text-3xl text-[#161412]">
+              <h2 className="mt-1 text-xl font-semibold tracking-tight text-[#161412]">
                 Crowned Couture
               </h2>
             </div>
@@ -1562,7 +1562,7 @@ export default function AdminPage() {
               <div className="space-y-5 lg:col-span-7">
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
-                    <label className="block text-[10px] uppercase tracking-[0.22em] text-[#4A443E]">
+                    <label className="block text-xs font-medium tracking-wide text-[#4A443E]">
                       Eyebrow
                     </label>
                     <input
@@ -1571,11 +1571,11 @@ export default function AdminPage() {
                       onChange={(e) =>
                         setDraftArchive({ ...draftArchive, eyebrow: e.target.value })
                       }
-                      className="mt-1.5 w-full border-b border-[#161412]/25 bg-transparent py-2 text-sm outline-none"
+                      className="mt-1.5 w-full rounded-md border border-[#161412]/20 bg-[#FAFAFA] px-3 py-2 text-sm text-[#161412] outline-none"
                     />
                   </div>
                   <div>
-                    <label className="block text-[10px] uppercase tracking-[0.22em] text-[#4A443E]">
+                    <label className="block text-xs font-medium tracking-wide text-[#4A443E]">
                       Archive Title
                     </label>
                     <input
@@ -1584,13 +1584,13 @@ export default function AdminPage() {
                       onChange={(e) =>
                         setDraftArchive({ ...draftArchive, title: e.target.value })
                       }
-                      className="mt-1.5 w-full border-b border-[#161412]/25 bg-transparent py-2 text-sm outline-none"
+                      className="mt-1.5 w-full rounded-md border border-[#161412]/20 bg-[#FAFAFA] px-3 py-2 text-sm text-[#161412] outline-none"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-[10px] uppercase tracking-[0.22em] text-[#4A443E]">
+                  <label className="block text-xs font-medium tracking-wide text-[#4A443E]">
                     Archive Intro Description
                   </label>
                   <textarea
@@ -1602,13 +1602,13 @@ export default function AdminPage() {
                         description: e.target.value,
                       })
                     }
-                    className="mt-1.5 w-full border border-[#161412]/20 bg-transparent p-3 text-xs leading-relaxed outline-none"
+                    className="mt-1.5 w-full rounded-md border border-[#161412]/20 bg-[#FAFAFA] p-3 text-sm text-[#161412] leading-relaxed outline-none"
                   />
                 </div>
               </div>
 
               <div className="space-y-4 lg:col-span-5">
-                <p className="text-[10px] uppercase tracking-[0.24em] text-[#7D633A]">
+                <p className="text-xs font-medium tracking-wide text-[#7D633A]">
                   Archive Feature Portrait
                 </p>
                 <CdnImageUploader
@@ -1625,7 +1625,7 @@ export default function AdminPage() {
             {/* Milestones Editor */}
             <div className="border-t border-[#161412]/10 pt-6 space-y-4">
               <div className="flex items-center justify-between">
-                <h3 className="font-editorial text-2xl text-[#161412]">
+                <h3 className="text-lg font-semibold tracking-tight text-[#161412]">
                   Archive Milestones ({draftArchive.milestones.length})
                 </h3>
                 <button
@@ -1645,7 +1645,7 @@ export default function AdminPage() {
                       ],
                     })
                   }
-                  className="border border-[#161412]/25 px-4 py-2 text-[10px] uppercase tracking-[0.2em] text-[#161412] hover:border-[#7D633A]"
+                  className="border border-[#161412]/25 px-4 py-2 text-xs font-medium tracking-wide text-[#161412] hover:border-[#7D633A]"
                 >
                   + Add Milestone
                 </button>
@@ -1658,7 +1658,7 @@ export default function AdminPage() {
                     className="space-y-3 border border-[#161412]/12 bg-[#FFFFFF] p-4"
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-[10px] uppercase tracking-[0.22em] text-[#7D633A]">
+                      <span className="text-xs font-medium tracking-wide text-[#7D633A]">
                         Milestone #{idx + 1}
                       </span>
                       <button
@@ -1671,7 +1671,7 @@ export default function AdminPage() {
                             ),
                           })
                         }
-                        className="text-[10px] uppercase tracking-[0.18em] text-[#9E3B33] hover:underline"
+                        className="text-xs font-medium tracking-wide text-[#9E3B33] hover:underline"
                       >
                         Remove
                       </button>
@@ -1735,7 +1735,7 @@ export default function AdminPage() {
                         setDraftArchive({ ...draftArchive, milestones: next });
                       }}
                       placeholder="Description"
-                      className="w-full border border-[#161412]/15 bg-transparent p-2 text-xs outline-none"
+                      className="w-full rounded-md border border-[#161412]/20 bg-[#FAFAFA] px-3 py-2 text-sm text-[#161412] outline-none"
                     />
 
                     <CdnImageUploader
@@ -1762,7 +1762,7 @@ export default function AdminPage() {
             )}
             <button
               type="submit"
-              className="bg-[#161412] px-10 py-4 text-[11px] uppercase tracking-[0.24em] text-[#FFFFFF] hover:bg-[#7D633A]"
+              className="bg-[#161412] px-10 py-4 text-xs font-medium tracking-wide text-[#FFFFFF] hover:bg-[#7D633A]"
             >
               Publish Atelier &amp; Archive Changes
             </button>
@@ -1801,7 +1801,7 @@ export default function AdminPage() {
             className="-mx-4 space-y-5 border-y border-[#161412]/12 bg-[#FFFFFF] px-4 py-6 sm:mx-0 sm:border sm:p-9 lg:col-span-5"
           >
             <div className="flex items-center justify-between">
-              <h2 className="font-editorial text-2xl text-[#161412]">
+              <h2 className="text-lg font-semibold tracking-tight text-[#161412]">
                 {editingFilmId ? "Edit Film Post" : "Publish New Film"}
               </h2>
               {editingFilmId && (
@@ -1813,7 +1813,7 @@ export default function AdminPage() {
                     setFilmVideoUrl("");
                     setFilmSynopsis("");
                   }}
-                  className="text-[10px] uppercase tracking-[0.2em] text-[#4A443E] underline underline-offset-4 hover:text-[#161412]"
+                  className="text-xs font-medium tracking-wide text-[#4A443E] underline underline-offset-4 hover:text-[#161412]"
                 >
                   Cancel
                 </button>
@@ -1821,7 +1821,7 @@ export default function AdminPage() {
             </div>
 
             <div>
-              <label className="block text-[10px] uppercase tracking-[0.22em] text-[#4A443E]">
+              <label className="block text-xs font-medium tracking-wide text-[#4A443E]">
                 Film Title
               </label>
               <input
@@ -1830,12 +1830,12 @@ export default function AdminPage() {
                 value={filmTitle}
                 onChange={(e) => setFilmTitle(e.target.value)}
                 placeholder="e.g. La Couronne — Runway Presentation"
-                className="mt-1.5 w-full border-b border-[#161412]/25 bg-transparent py-2 text-sm outline-none focus:border-[#7D633A]"
+                className="mt-1.5 w-full rounded-md border border-[#161412]/20 bg-[#FAFAFA] px-3 py-2 text-sm text-[#161412] outline-none focus:border-[#7D633A]"
               />
             </div>
 
             <div>
-              <label className="block text-[10px] uppercase tracking-[0.22em] text-[#4A443E]">
+              <label className="block text-xs font-medium tracking-wide text-[#4A443E]">
                 Video URL (Vimeo, YouTube, or MP4)
               </label>
               <input
@@ -1844,44 +1844,44 @@ export default function AdminPage() {
                 value={filmVideoUrl}
                 onChange={(e) => setFilmVideoUrl(e.target.value)}
                 placeholder="https://vimeo.com/... or https://youtube.com/watch?v=..."
-                className="mt-1.5 w-full border-b border-[#161412]/25 bg-transparent py-2 text-xs outline-none focus:border-[#7D633A]"
+                className="mt-1.5 w-full rounded-md border border-[#161412]/20 bg-[#FAFAFA] px-3 py-2 text-sm text-[#161412] outline-none focus:border-[#7D633A]"
               />
             </div>
 
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="block text-[10px] uppercase tracking-[0.22em] text-[#4A443E]">
+                <label className="block text-xs font-medium tracking-wide text-[#4A443E]">
                   Chapter
                 </label>
                 <input
                   type="text"
                   value={filmChapter}
                   onChange={(e) => setFilmChapter(e.target.value)}
-                  className="mt-1.5 w-full border-b border-[#161412]/25 bg-transparent py-2 text-xs outline-none"
+                  className="mt-1.5 w-full rounded-md border border-[#161412]/20 bg-[#FAFAFA] px-3 py-2 text-sm text-[#161412] outline-none"
                 />
               </div>
               <div>
-                <label className="block text-[10px] uppercase tracking-[0.22em] text-[#4A443E]">
+                <label className="block text-xs font-medium tracking-wide text-[#4A443E]">
                   Duration
                 </label>
                 <input
                   type="text"
                   value={filmDuration}
                   onChange={(e) => setFilmDuration(e.target.value)}
-                  className="mt-1.5 w-full border-b border-[#161412]/25 bg-transparent py-2 text-xs outline-none"
+                  className="mt-1.5 w-full rounded-md border border-[#161412]/20 bg-[#FAFAFA] px-3 py-2 text-sm text-[#161412] outline-none"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-[10px] uppercase tracking-[0.22em] text-[#4A443E]">
+              <label className="block text-xs font-medium tracking-wide text-[#4A443E]">
                 Location
               </label>
               <input
                 type="text"
                 value={filmLocation}
                 onChange={(e) => setFilmLocation(e.target.value)}
-                className="mt-1.5 w-full border-b border-[#161412]/25 bg-transparent py-2 text-xs outline-none"
+                className="mt-1.5 w-full rounded-md border border-[#161412]/20 bg-[#FAFAFA] px-3 py-2 text-sm text-[#161412] outline-none"
               />
             </div>
 
@@ -1893,7 +1893,7 @@ export default function AdminPage() {
             />
 
             <div>
-              <label className="block text-[10px] uppercase tracking-[0.22em] text-[#4A443E]">
+              <label className="block text-xs font-medium tracking-wide text-[#4A443E]">
                 Synopsis
               </label>
               <textarea
@@ -1912,14 +1912,14 @@ export default function AdminPage() {
 
             <button
               type="submit"
-              className="w-full bg-[#161412] py-3.5 text-[11px] uppercase tracking-[0.24em] text-[#FFFFFF] hover:bg-[#7D633A]"
+              className="w-full bg-[#161412] py-3.5 text-xs font-medium tracking-wide text-[#FFFFFF] hover:bg-[#7D633A]"
             >
               {editingFilmId ? "Update Film Post" : "Publish Film Post"}
             </button>
           </form>
 
           <div className="lg:col-span-7 space-y-4">
-            <h2 className="font-editorial text-2xl text-[#161412]">
+            <h2 className="text-lg font-semibold tracking-tight text-[#161412]">
               Published Films ({films.length})
             </h2>
             <div className="divide-y divide-[#161412]/10 border-y border-[#161412]/10">
@@ -1935,10 +1935,10 @@ export default function AdminPage() {
                       className="h-14 w-20 shrink-0 object-cover bg-[#FFFFFF]"
                     />
                     <div className="min-w-0">
-                      <p className="text-[10px] uppercase tracking-[0.2em] text-[#7D633A]">
+                      <p className="text-xs font-medium tracking-wide text-[#7D633A]">
                         {film.chapter} · {film.duration}
                       </p>
-                      <h3 className="truncate font-editorial text-xl text-[#161412]">
+                      <h3 className="truncate text-base font-semibold text-[#161412]">
                         {film.title}
                       </h3>
                       <p className="truncate text-xs text-[#4A443E]">
@@ -1961,14 +1961,14 @@ export default function AdminPage() {
                         setFilmNotice("");
                         window.scrollTo({ top: 0, behavior: "smooth" });
                       }}
-                      className="text-[10px] uppercase tracking-[0.2em] text-[#161412] underline underline-offset-4 hover:text-[#7D633A]"
+                      className="text-xs font-medium tracking-wide text-[#161412] underline underline-offset-4 hover:text-[#7D633A]"
                     >
                       Edit
                     </button>
                     <button
                       type="button"
                       onClick={() => deleteFilm(film.id)}
-                      className="text-[10px] uppercase tracking-[0.2em] text-[#9E3B33] hover:underline"
+                      className="text-xs font-medium tracking-wide text-[#9E3B33] hover:underline"
                     >
                       Remove
                     </button>
@@ -1984,20 +1984,20 @@ export default function AdminPage() {
       {activeTab === "roles" && (
         <div className="-mx-4 mt-10 border-y border-[#161412]/12 bg-[#FFFFFF] px-4 py-6 sm:mx-0 sm:border sm:p-8">
           <div className="flex items-center justify-between border-b border-[#161412]/10 pb-4">
-            <h2 className="font-editorial text-3xl text-[#161412]">
+            <h2 className="text-xl font-semibold tracking-tight text-[#161412]">
               Client &amp; Administrator Roles
             </h2>
             <button
               type="button"
               onClick={fetchUsers}
-              className="text-[10px] uppercase tracking-[0.22em] text-[#A6895B] hover:underline"
+              className="text-xs font-medium tracking-wide text-[#A6895B] hover:underline"
             >
               {usersLoading ? "Refreshing..." : "Refresh Users"}
             </button>
           </div>
 
           {usersNotice && (
-            <p className="mt-4 border border-[#A6895B]/30 bg-[#FFFFFF] p-3 text-xs text-[#6E675F]">
+            <p className="mt-4 border border-[#A6895B]/30 bg-[#FFFFFF] p-3 text-xs text-[#4A443E]">
               {usersNotice}
             </p>
           )}
@@ -2009,19 +2009,19 @@ export default function AdminPage() {
                 className="flex flex-col justify-between gap-4 py-4 sm:flex-row sm:items-center"
               >
                 <div>
-                  <p className="font-editorial text-xl text-[#161412]">
+                  <p className="text-base font-semibold text-[#161412]">
                     {u.firstName || ""} {u.lastName || ""}{" "}
-                    <span className="ml-2 border border-[#161412]/20 px-2 py-0.5 text-[9px] uppercase tracking-[0.2em] text-[#A6895B]">
+                    <span className="ml-2 border border-[#161412]/20 px-2 py-0.5 text-xs font-medium tracking-wide text-[#A6895B]">
                       {u.role || "client"}
                     </span>
                   </p>
-                  <p className="text-xs text-[#6E675F]">{u.email}</p>
+                  <p className="text-xs text-[#4A443E]">{u.email}</p>
                 </div>
                 <button
                   type="button"
                   onClick={() => handleToggleRole(u)}
                   disabled={u.id === user.id}
-                  className="border border-[#161412]/25 px-4 py-2 text-[10px] uppercase tracking-[0.2em] text-[#161412] hover:border-[#A6895B] disabled:opacity-40"
+                  className="border border-[#161412]/25 px-4 py-2 text-xs font-medium tracking-wide text-[#161412] hover:border-[#A6895B] disabled:opacity-40"
                 >
                   {u.id === user.id
                     ? "Current Admin"
@@ -2040,10 +2040,10 @@ export default function AdminPage() {
         <div className="mt-10 space-y-6">
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#161412]/10 pb-5">
             <div>
-              <p className="text-[10px] uppercase tracking-[0.26em] text-[#7D633A]">
+              <p className="text-xs font-medium tracking-wide text-[#7D633A]">
                 Client Correspondence · Cloudflare D1
               </p>
-              <h2 className="mt-1 font-editorial text-3xl text-[#161412]">
+              <h2 className="mt-1 text-xl font-semibold tracking-tight text-[#161412]">
                 Atelier Inquiries &amp; Appointments ({inquiriesList.length})
               </h2>
             </div>
@@ -2055,7 +2055,7 @@ export default function AdminPage() {
                     key={st}
                     type="button"
                     onClick={() => setInquiryFilter(st)}
-                    className={`shrink-0 whitespace-nowrap border px-3.5 py-1.5 text-[10px] uppercase tracking-[0.2em] transition-colors ${
+                    className={`shrink-0 whitespace-nowrap border px-3.5 py-1.5 text-xs font-medium tracking-wide transition-colors ${
                       inquiryFilter === st
                         ? "border-[#161412] bg-[#161412] text-[#FFFFFF]"
                         : "border-[#161412]/20 text-[#4A443E] hover:border-[#161412]"
@@ -2069,7 +2069,7 @@ export default function AdminPage() {
                 type="button"
                 onClick={fetchInquiries}
                 disabled={inquiriesLoading}
-                className="shrink-0 whitespace-nowrap border border-[#161412]/25 px-3.5 py-1.5 text-[10px] uppercase tracking-[0.2em] text-[#161412] hover:border-[#7D633A] disabled:opacity-50"
+                className="shrink-0 whitespace-nowrap border border-[#161412]/25 px-3.5 py-1.5 text-xs font-medium tracking-wide text-[#161412] hover:border-[#7D633A] disabled:opacity-50"
               >
                 {inquiriesLoading ? "Refreshing..." : "Refresh"}
               </button>
@@ -2086,10 +2086,10 @@ export default function AdminPage() {
             (inq) => inquiryFilter === "all" || inq.status === inquiryFilter
           ).length === 0 ? (
             <div className="border border-[#161412]/10 bg-[#FFFFFF] px-6 py-14 text-center">
-              <p className="font-editorial text-2xl italic text-[#161412]">
+              <p className="text-lg font-semibold tracking-tight italic text-[#161412]">
                 No client inquiries in this view.
               </p>
-              <p className="mt-2 text-xs text-[#6E675F]">
+              <p className="mt-2 text-xs text-[#4A443E]">
                 Private Atelier consultation requests and Ready-to-Wear acquisition inquiries will appear here automatically.
               </p>
             </div>
@@ -2107,16 +2107,16 @@ export default function AdminPage() {
                     <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#161412]/10 pb-4">
                       <div>
                         <div className="flex flex-wrap items-center gap-2.5">
-                          <span className="border border-[#7D633A]/40 bg-[#FFFFFF] px-2.5 py-0.5 text-[9px] uppercase tracking-[0.22em] text-[#7D633A]">
+                          <span className="border border-[#7D633A]/40 bg-[#FFFFFF] px-2.5 py-0.5 text-xs font-medium tracking-wide text-[#7D633A]">
                             {inq.kind === "acquisition"
                               ? "Acquisition Inquiry"
                               : "Atelier Appointment"}
                           </span>
-                          <span className="text-[10px] uppercase tracking-[0.18em] text-[#6E675F]">
+                          <span className="text-xs font-medium tracking-wide text-[#4A443E]">
                             {new Date(inq.createdAt).toLocaleString()}
                           </span>
                         </div>
-                        <h3 className="mt-2 font-editorial text-2xl text-[#161412]">
+                        <h3 className="mt-2 text-lg font-semibold tracking-tight text-[#161412]">
                           {inq.clientName}
                         </h3>
                         <p className="text-xs text-[#4A443E]">
@@ -2162,7 +2162,7 @@ export default function AdminPage() {
                               // ignore
                             }
                           }}
-                          className="border border-[#161412]/25 bg-[#FFFFFF] px-3 py-1.5 text-[10px] uppercase tracking-[0.18em] text-[#161412] outline-none"
+                          className="border border-[#161412]/25 bg-[#FFFFFF] px-3 py-1.5 text-xs font-medium tracking-wide text-[#161412] outline-none"
                         >
                           <option value="new">New</option>
                           <option value="contacted">Contacted</option>
@@ -2202,7 +2202,7 @@ export default function AdminPage() {
                               },
                             });
                           }}
-                          className="border border-[#161412]/20 px-3 py-1.5 text-[10px] uppercase tracking-[0.18em] text-[#6E675F] hover:border-red-700 hover:text-red-700"
+                          className="border border-[#161412]/20 px-3 py-1.5 text-xs font-medium tracking-wide text-[#4A443E] hover:border-red-700 hover:text-red-700"
                         >
                           Delete
                         </button>
@@ -2212,7 +2212,7 @@ export default function AdminPage() {
                     <div className="mt-4 grid grid-cols-1 gap-4 text-xs text-[#4A443E] sm:grid-cols-3">
                       {inq.salon && (
                         <div>
-                          <span className="block text-[9px] uppercase tracking-[0.2em] text-[#6E675F]">
+                          <span className="block text-xs font-medium tracking-wide text-[#4A443E]">
                             Preferred Atelier
                           </span>
                           <span className="mt-1 block text-[#161412]">
@@ -2222,7 +2222,7 @@ export default function AdminPage() {
                       )}
                       {inq.inquiryType && (
                         <div>
-                          <span className="block text-[9px] uppercase tracking-[0.2em] text-[#6E675F]">
+                          <span className="block text-xs font-medium tracking-wide text-[#4A443E]">
                             Consultation Focus
                           </span>
                           <span className="mt-1 block text-[#161412]">
@@ -2232,7 +2232,7 @@ export default function AdminPage() {
                       )}
                       {inq.preferredDate && (
                         <div>
-                          <span className="block text-[9px] uppercase tracking-[0.2em] text-[#6E675F]">
+                          <span className="block text-xs font-medium tracking-wide text-[#4A443E]">
                             Preferred Date
                           </span>
                           <span className="mt-1 block text-[#161412]">
@@ -2244,7 +2244,7 @@ export default function AdminPage() {
 
                     {inq.items && inq.items.length > 0 && (
                       <div className="mt-4 border-t border-[#161412]/10 pt-3">
-                        <p className="text-[9px] uppercase tracking-[0.2em] text-[#6E675F]">
+                        <p className="text-xs font-medium tracking-wide text-[#4A443E]">
                           Selected Silhouettes / Pieces
                         </p>
                         <ul className="mt-2 flex flex-wrap gap-2">
@@ -2283,11 +2283,11 @@ export default function AdminPage() {
             onSubmit={handleSendNewsletter}
             className="-mx-4 space-y-5 border-y border-[#161412]/12 bg-[#FFFFFF] px-4 py-6 sm:mx-0 sm:border sm:p-8 lg:col-span-7"
           >
-            <h2 className="font-editorial text-3xl text-[#161412]">
+            <h2 className="text-xl font-semibold tracking-tight text-[#161412]">
               Compose Inner Circle Dispatch
             </h2>
             <div>
-              <label className="block text-[10px] uppercase tracking-[0.22em] text-[#6E675F]">
+              <label className="block text-xs font-medium tracking-wide text-[#4A443E]">
                 Email Subject
               </label>
               <input
@@ -2295,11 +2295,11 @@ export default function AdminPage() {
                 required
                 value={nlSubject}
                 onChange={(e) => setNlSubject(e.target.value)}
-                className="mt-1.5 w-full border-b border-[#161412]/25 bg-transparent py-2 text-sm outline-none"
+                className="mt-1.5 w-full rounded-md border border-[#161412]/20 bg-[#FAFAFA] px-3 py-2 text-sm text-[#161412] outline-none"
               />
             </div>
             <div>
-              <label className="block text-[10px] uppercase tracking-[0.22em] text-[#6E675F]">
+              <label className="block text-xs font-medium tracking-wide text-[#4A443E]">
                 Editorial Headline
               </label>
               <input
@@ -2307,11 +2307,11 @@ export default function AdminPage() {
                 required
                 value={nlHeadline}
                 onChange={(e) => setNlHeadline(e.target.value)}
-                className="mt-1.5 w-full border-b border-[#161412]/25 bg-transparent py-2 text-sm outline-none"
+                className="mt-1.5 w-full rounded-md border border-[#161412]/20 bg-[#FAFAFA] px-3 py-2 text-sm text-[#161412] outline-none"
               />
             </div>
             <div>
-              <label className="block text-[10px] uppercase tracking-[0.22em] text-[#6E675F]">
+              <label className="block text-xs font-medium tracking-wide text-[#4A443E]">
                 Message Body
               </label>
               <textarea
@@ -2319,7 +2319,7 @@ export default function AdminPage() {
                 required
                 value={nlBody}
                 onChange={(e) => setNlBody(e.target.value)}
-                className="mt-1.5 w-full border border-[#161412]/20 bg-transparent p-3 text-xs leading-relaxed outline-none"
+                className="mt-1.5 w-full rounded-md border border-[#161412]/20 bg-[#FAFAFA] p-3 text-sm text-[#161412] leading-relaxed outline-none"
               />
             </div>
 
@@ -2328,7 +2328,7 @@ export default function AdminPage() {
             <button
               type="submit"
               disabled={nlSending}
-              className="bg-[#161412] px-8 py-4 text-[11px] uppercase tracking-[0.24em] text-[#FFFFFF] hover:bg-[#A6895B] disabled:opacity-50"
+              className="bg-[#161412] px-8 py-4 text-xs font-medium tracking-wide text-[#FFFFFF] hover:bg-[#A6895B] disabled:opacity-50"
             >
               {nlSending
                 ? "Dispatching..."
@@ -2337,13 +2337,13 @@ export default function AdminPage() {
           </form>
 
           <div className="-mx-4 border-y border-[#161412]/12 bg-[#FFFFFF] px-4 py-6 sm:mx-0 sm:border sm:p-8 lg:col-span-5">
-            <p className="text-[10px] uppercase tracking-[0.26em] text-[#A6895B]">
+            <p className="text-xs font-medium tracking-wide text-[#A6895B]">
               Audience
             </p>
-            <h3 className="mt-1 font-editorial text-2xl text-[#161412]">
+            <h3 className="mt-1 text-lg font-semibold tracking-tight text-[#161412]">
               Inner Circle Subscribers ({subscribers.length})
             </h3>
-            <ul className="mt-6 divide-y divide-[#161412]/10 text-xs text-[#6E675F]">
+            <ul className="mt-6 divide-y divide-[#161412]/10 text-xs text-[#4A443E]">
               {subscribers.map((email) => (
                 <li key={email} className="py-2.5 text-[#161412]">
                   {email}
@@ -2364,10 +2364,10 @@ export default function AdminPage() {
             className="w-full max-w-md border border-[#161412]/20 bg-[#FFFFFF] p-7 shadow-2xl sm:p-9"
             onClick={(e) => e.stopPropagation()}
           >
-            <p className="text-[10px] font-medium uppercase tracking-[0.28em] text-[#7D633A]">
+            <p className="text-xs font-semibold tracking-wide text-[#7D633A]">
               {confirmDialog.eyebrow}
             </p>
-            <h3 className="mt-2 font-editorial text-3xl font-normal text-[#161412]">
+            <h3 className="mt-2 text-xl font-semibold tracking-tight font-normal text-[#161412]">
               {confirmDialog.title}
             </h3>
             <p className="mt-3 text-xs leading-relaxed text-[#4A443E]">
@@ -2378,14 +2378,14 @@ export default function AdminPage() {
               <button
                 type="button"
                 onClick={() => setConfirmDialog(null)}
-                className="border border-[#161412]/25 px-6 py-3 text-[10px] uppercase tracking-[0.22em] text-[#161412] transition-colors hover:border-[#161412]"
+                className="border border-[#161412]/25 px-6 py-3 text-xs font-medium tracking-wide text-[#161412] transition-colors hover:border-[#161412]"
               >
                 Cancel
               </button>
               <button
                 type="button"
                 onClick={confirmDialog.onConfirm}
-                className={`px-6 py-3 text-[10px] uppercase tracking-[0.22em] text-[#FFFFFF] transition-colors ${
+                className={`px-6 py-3 text-xs font-medium tracking-wide text-[#FFFFFF] transition-colors ${
                   confirmDialog.destructive
                     ? "bg-[#9E3B33] hover:bg-[#7D2B24]"
                     : "bg-[#161412] hover:bg-[#7D633A]"
