@@ -1,10 +1,31 @@
+interface R2PutOptions {
+  httpMetadata?: {
+    contentType?: string;
+    cacheControl?: string;
+  };
+}
+
+interface R2Bucket {
+  put(key: string, value: ArrayBuffer | ArrayBufferView, options?: R2PutOptions): Promise<unknown>;
+}
+
 interface Env {
+  R2_BUCKET?: R2Bucket;
   GITHUB_ASSETS_TOKEN?: string;
   CLERK_SECRET_KEY?: string;
 }
 
+const R2_PUBLIC_ORIGIN = "https://cdn.rian-fernandez.com";
 const GITHUB_OWNER = "rian-fernandez";
 const GITHUB_REPO = "assets";
+
+function getContentType(filename: string): string {
+  const lower = filename.toLowerCase();
+  if (lower.endsWith(".webp")) return "image/webp";
+  if (lower.endsWith(".png")) return "image/png";
+  if (lower.endsWith(".avif")) return "image/avif";
+  return "image/jpeg";
+}
 
 async function verifyAdminIfConfigured(
   request: Request,
@@ -36,8 +57,8 @@ export const onRequestPost = async ({
   request: Request;
   env: Env;
 }) => {
-  if (!env.GITHUB_ASSETS_TOKEN) {
-    return new Response("Missing GITHUB_ASSETS_TOKEN", { status: 500 });
+  if (!env.R2_BUCKET && !env.GITHUB_ASSETS_TOKEN) {
+    return new Response("Missing R2_BUCKET binding", { status: 500 });
   }
 
   const allowed = await verifyAdminIfConfigured(request, env);
@@ -56,6 +77,24 @@ export const onRequestPost = async ({
 
   const safeName = filename.replace(/[^a-zA-Z0-9._-]/g, "");
   const path = `uploads/${safeName}`;
+
+  if (env.R2_BUCKET) {
+    const binary = atob(base64);
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i += 1) {
+      bytes[i] = binary.charCodeAt(i);
+    }
+    await env.R2_BUCKET.put(path, bytes, {
+      httpMetadata: {
+        contentType: getContentType(safeName),
+        cacheControl: "public, max-age=31536000, immutable",
+      },
+    });
+    return Response.json({
+      url: `${R2_PUBLIC_ORIGIN}/${path}`,
+      path,
+    });
+  }
 
   const ghRes = await fetch(
     `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${path}`,

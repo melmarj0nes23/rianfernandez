@@ -6,3 +6,7 @@ pages_build_output_dir = "dist"
 binding = "DB"
 database_name = "rf-atelier-db"
 database_id = "b346f73d-07f6-47bb-b3a6-bf99d123feb5"
+
+[[r2_buckets]]
+binding = "R2_BUCKET"
+bucket_name = "rian-fernandez-assets"
