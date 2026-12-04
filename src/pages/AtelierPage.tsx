@@ -43,13 +43,15 @@ export default function AtelierPage() {
             ))}
           </div>
 
-          <Link
-            to="/book-an-appointment"
-            className="mt-8 inline-block bg-[#161412] px-8 py-4 text-[11px] uppercase tracking-[0.24em] text-[#FFFFFF] transition-colors hover:bg-[#7D633A]"
-          >
-            Request a Private{" "}
-            <span className="hidden sm:inline">Atelier </span>Consultation
-          </Link>
+          <div className="mt-8 flex justify-center lg:block">
+            <Link
+              to="/book-an-appointment"
+              className="inline-block bg-[#161412] px-8 py-4 text-center text-[11px] uppercase tracking-[0.24em] text-[#FFFFFF] transition-colors hover:bg-[#7D633A]"
+            >
+              Request a Private{" "}
+              <span className="hidden sm:inline">Atelier </span>Consultation
+            </Link>
+          </div>
         </div>
       </div>
 
