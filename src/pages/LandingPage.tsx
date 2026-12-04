@@ -75,8 +75,25 @@ const LANDING_SECTIONS: {
 export default function LandingPage() {
   const { creations, landingConfig } = useAtelier();
   const [activeSection, setActiveSection] = useState<string>("landing-rtw");
+  const [subheaderPinned, setSubheaderPinned] = useState(false);
+  const subheaderSentinelRef = useRef<HTMLDivElement>(null);
   const subheaderScrollRef = useRef<HTMLDivElement>(null);
   const tabButtonRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+
+  useEffect(() => {
+    const heroEl = document.getElementById("landing-hero");
+    if (!heroEl) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setSubheaderPinned(!entry.isIntersecting);
+      },
+      { threshold: 0, rootMargin: "-64px 0px 0px 0px" }
+    );
+
+    observer.observe(heroEl);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     const container = subheaderScrollRef.current;
@@ -152,11 +169,16 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* 2. STICKY CATEGORY JUMP BAR */}
-      <nav
-        aria-label="Atelier collections"
-        className="sticky top-16 z-30 border-b border-[#161412]/10 bg-[#FFFFFF] [transform:translate3d(0,0,0)] sm:top-20"
-      >
+      {/* 2. FIXED-ON-SCROLL CATEGORY JUMP BAR (avoids iOS Safari sticky flicker) */}
+      <div ref={subheaderSentinelRef} className="h-[46px] sm:h-[52px]">
+        <nav
+          aria-label="Atelier collections"
+          className={`border-b border-[#161412]/10 bg-[#FFFFFF] [transform:translate3d(0,0,0)] ${
+            subheaderPinned
+              ? "fixed inset-x-0 top-16 z-30 sm:top-20"
+              : "relative z-30"
+          }`}
+        >
         <div
           ref={subheaderScrollRef}
           className="no-scrollbar flex flex-nowrap items-center justify-start gap-6 overflow-x-auto px-4 py-3.5 sm:justify-center sm:gap-12 sm:overflow-visible sm:py-4"
@@ -179,7 +201,8 @@ export default function LandingPage() {
             </button>
           ))}
         </div>
-      </nav>
+        </nav>
+      </div>
 
       {/* 3. EDGE-TO-EDGE 4-COLUMN SHOWCASE BANDS */}
       <div className="divide-y divide-[#161412]/8">

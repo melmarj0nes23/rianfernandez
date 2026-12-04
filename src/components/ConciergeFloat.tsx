@@ -6,7 +6,6 @@ export default function ConciergeFloat() {
   const hasHeroOnRoute =
     pathname === "/" || (pathname === "/bridal" && !search);
   const [open, setOpen] = useState(false);
-  const [hiddenOnMobileScroll, setHiddenOnMobileScroll] = useState(false);
   const [inHeroSection, setInHeroSection] = useState(hasHeroOnRoute);
 
   useEffect(() => {
@@ -48,35 +47,13 @@ export default function ConciergeFloat() {
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
-  useEffect(() => {
-    let timer: number | undefined;
-    const onScroll = () => {
-      if (window.innerWidth >= 768 || open) return;
-      setHiddenOnMobileScroll((prev) => (prev ? prev : true));
-      if (timer) window.clearTimeout(timer);
-      timer = window.setTimeout(() => {
-        setHiddenOnMobileScroll(false);
-      }, 2000);
-    };
-
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      if (timer) window.clearTimeout(timer);
-    };
-  }, [open]);
-
   if (pathname.startsWith("/admin")) return null;
 
   return (
     <div
       aria-hidden={inHeroSection}
-      className={`fixed bottom-5 right-5 z-30 flex flex-col items-end gap-2.5 transition-opacity duration-300 ${
-        inHeroSection
-          ? "pointer-events-none opacity-0"
-          : hiddenOnMobileScroll && !open
-            ? "pointer-events-none opacity-0 md:pointer-events-auto md:opacity-100"
-            : "opacity-100"
+      className={`fixed bottom-5 right-5 z-30 flex flex-col items-end gap-2.5 [transform:translate3d(0,0,0)] transition-opacity duration-300 ${
+        inHeroSection ? "pointer-events-none opacity-0" : "opacity-100"
       }`}
     >
       {open && (

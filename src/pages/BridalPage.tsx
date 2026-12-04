@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { SilhouetteCut, getCreationCut, getCreationSlug } from "@/data/collections";
 import { useAtelier } from "@/context/AtelierContext";
@@ -61,6 +61,26 @@ export default function BridalPage() {
   const activeCutParam = searchParams.get("cut");
   const showAllParam = searchParams.get("all");
   const { creations, bridalConfig } = useAtelier();
+  const [subheaderPinned, setSubheaderPinned] = useState(false);
+
+  useEffect(() => {
+    if (activeCutParam || showAllParam) {
+      setSubheaderPinned(false);
+      return;
+    }
+    const heroEl = document.getElementById("bridal-hero");
+    if (!heroEl) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setSubheaderPinned(!entry.isIntersecting);
+      },
+      { threshold: 0, rootMargin: "-64px 0px 0px 0px" }
+    );
+
+    observer.observe(heroEl);
+    return () => observer.disconnect();
+  }, [activeCutParam, showAllParam]);
 
   if (activeCutParam || showAllParam) {
     return (
@@ -117,24 +137,30 @@ export default function BridalPage() {
         </div>
       </section>
 
-      {/* 2. STICKY SILHOUETTE JUMP BAR */}
-      <nav
-        aria-label="Bridal silhouettes"
-        className="sticky top-16 z-30 border-b border-[#161412]/10 bg-[#FFFFFF] [transform:translate3d(0,0,0)] sm:top-20"
-      >
-        <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 px-4 py-3.5 sm:gap-12 sm:py-4">
-          {BRIDAL_SECTIONS.map((sec) => (
-            <button
-              key={sec.id}
-              type="button"
-              onClick={() => scrollToSection(sec.id)}
-              className="text-[10px] uppercase tracking-[0.24em] text-[#4A443E] transition-colors hover:text-[#161412] sm:text-[11px]"
-            >
-              {sec.label}
-            </button>
-          ))}
-        </div>
-      </nav>
+      {/* 2. FIXED-ON-SCROLL SILHOUETTE JUMP BAR (avoids iOS Safari sticky flicker) */}
+      <div className="h-[46px] sm:h-[52px]">
+        <nav
+          aria-label="Bridal silhouettes"
+          className={`border-b border-[#161412]/10 bg-[#FFFFFF] [transform:translate3d(0,0,0)] ${
+            subheaderPinned
+              ? "fixed inset-x-0 top-16 z-30 sm:top-20"
+              : "relative z-30"
+          }`}
+        >
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 px-4 py-3.5 sm:gap-12 sm:py-4">
+            {BRIDAL_SECTIONS.map((sec) => (
+              <button
+                key={sec.id}
+                type="button"
+                onClick={() => scrollToSection(sec.id)}
+                className="text-[10px] uppercase tracking-[0.24em] text-[#4A443E] transition-colors hover:text-[#161412] sm:text-[11px]"
+              >
+                {sec.label}
+              </button>
+            ))}
+          </div>
+        </nav>
+      </div>
 
       {/* 3. EDGE-TO-EDGE 4-COLUMN LOOKBOOK BANDS */}
       <div className="divide-y divide-[#161412]/8">
