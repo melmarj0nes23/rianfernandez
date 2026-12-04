@@ -49,27 +49,23 @@ export const DEFAULT_LANDING_CONFIG: LandingConfig = {
   showcaseImages: {
     rtw: [
       "/images/hero-couture.jpg",
-      "/images/pageant-crown.jpg",
       "/images/bridal-editorial.jpg",
-      "/images/hero-couture.jpg",
+      "/images/pageant-crown.jpg",
     ],
     couture: [
       "/images/hero-couture.jpg",
       "/images/pageant-crown.jpg",
       "/images/bridal-editorial.jpg",
-      "/images/hero-couture.jpg",
     ],
     bridal: [
       "/images/bridal-editorial.jpg",
       "/images/hero-couture.jpg",
-      "/images/bridal-editorial.jpg",
-      "/images/hero-couture.jpg",
+      "/images/pageant-crown.jpg",
     ],
     archive: [
-      "/images/hero-couture.jpg",
-      "/images/bridal-editorial.jpg",
       "/images/pageant-crown.jpg",
       "/images/hero-couture.jpg",
+      "/images/bridal-editorial.jpg",
     ],
   },
   coutureStripImages: [

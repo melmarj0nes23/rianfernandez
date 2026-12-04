@@ -1078,47 +1078,43 @@ export default function AdminPage() {
             </div>
           </div>
 
-          {/* Tabbed Showcase Cards (4 Photos per Tab) */}
+          {/* Tabbed Showcase Cards (3 Frames per Tab) */}
           {(() => {
             const tabLabels = {
               rtw: {
                 name: "Ready-to-Wear",
-                cards: ["Evening Columns", "Atelier Tailoring", "Civil & Reception", "Made-to-Measure"],
+                cards: ["Evening Columns", "Atelier Tailoring", "Civil & Reception"],
                 defaults: [
                   draftLanding.rtwCoverImage || "/images/hero-couture.jpg",
-                  "/images/pageant-crown.jpg",
                   "/images/bridal-editorial.jpg",
-                  "/images/hero-couture.jpg",
+                  "/images/pageant-crown.jpg",
                 ],
               },
               couture: {
                 name: "Haute Couture",
-                cards: ["Architectural", "Crystal Lattice", "Cathedral Draping", "Private Commission"],
+                cards: ["Architectural", "Crystal Lattice", "Atelier Silhouette"],
                 defaults: [
                   draftLanding.coutureCoverImage || "/images/hero-couture.jpg",
                   "/images/pageant-crown.jpg",
                   "/images/bridal-editorial.jpg",
-                  "/images/hero-couture.jpg",
                 ],
               },
               bridal: {
                 name: "Bridal Couture",
-                cards: ["Ballgown", "Trumpet", "A-Line", "Column"],
+                cards: ["Ballgown & Cathedral", "Trumpet & Sculpted", "Bespoke Fittings"],
                 defaults: [
                   draftLanding.bridalCoverImage || "/images/bridal-editorial.jpg",
                   "/images/hero-couture.jpg",
-                  "/images/bridal-editorial.jpg",
-                  "/images/hero-couture.jpg",
+                  "/images/pageant-crown.jpg",
                 ],
               },
               archive: {
                 name: "Atelier Archive",
-                cards: ["Past Couture", "Archival Bridal", "Capsule Editions", "The House · Est. 2012"],
+                cards: ["Past Couture", "Archival Bridal", "The House · Est. 2012"],
                 defaults: [
-                  draftLanding.crownCoverImage || "/images/hero-couture.jpg",
-                  "/images/bridal-editorial.jpg",
-                  "/images/pageant-crown.jpg",
+                  draftLanding.crownCoverImage || "/images/pageant-crown.jpg",
                   "/images/hero-couture.jpg",
+                  "/images/bridal-editorial.jpg",
                 ],
               },
             } as const;
@@ -1130,7 +1126,10 @@ export default function AdminPage() {
               ];
 
             const updateShowcaseImage = (idx: number, url: string) => {
-              const nextArr = [...currentTabImages];
+              const nextArr = [...currentTabImages].slice(0, 3);
+              while (nextArr.length < 3) {
+                nextArr.push(activeMeta.defaults[nextArr.length]);
+              }
               nextArr[idx] = url;
               setDraftLanding({
                 ...draftLanding,
@@ -1139,10 +1138,10 @@ export default function AdminPage() {
                 ...(idx === 0 && landingShowcaseTab === "bridal" ? { bridalCoverImage: url } : {}),
                 ...(idx === 0 && landingShowcaseTab === "archive" ? { crownCoverImage: url } : {}),
                 showcaseImages: {
-                  rtw: draftLanding.showcaseImages?.rtw || [...tabLabels.rtw.defaults],
-                  couture: draftLanding.showcaseImages?.couture || [...tabLabels.couture.defaults],
-                  bridal: draftLanding.showcaseImages?.bridal || [...tabLabels.bridal.defaults],
-                  archive: draftLanding.showcaseImages?.archive || [...tabLabels.archive.defaults],
+                  rtw: (draftLanding.showcaseImages?.rtw || [...tabLabels.rtw.defaults]).slice(0, 3),
+                  couture: (draftLanding.showcaseImages?.couture || [...tabLabels.couture.defaults]).slice(0, 3),
+                  bridal: (draftLanding.showcaseImages?.bridal || [...tabLabels.bridal.defaults]).slice(0, 3),
+                  archive: (draftLanding.showcaseImages?.archive || [...tabLabels.archive.defaults]).slice(0, 3),
                   [landingShowcaseTab]: nextArr,
                 },
               });
@@ -1153,13 +1152,13 @@ export default function AdminPage() {
                 <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#161412]/10 pb-4">
                   <div>
                     <p className="text-[10px] uppercase tracking-[0.26em] text-[#7D633A]">
-                      Landing Lookbook Bands (4 Frames per Category)
+                      Landing Lookbook Bands (3 Frames per Category)
                     </p>
                     <h3 className="mt-1 font-editorial text-2xl text-[#161412]">
                       Category Lookbook Fallbacks
                     </h3>
                     <p className="mt-1 text-xs text-[#6E675F]">
-                      Published catalog creations for each category appear first on the Landing Page; these 4 frames fill any remaining slots.
+                      Published catalog creations for each category appear first on the Landing Page; these 3 frames fill any remaining slots.
                     </p>
                   </div>
 
@@ -1181,7 +1180,7 @@ export default function AdminPage() {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
                   {activeMeta.cards.map((cardLabel, idx) => (
                     <CdnImageUploader
                       key={`${landingShowcaseTab}-${idx}`}

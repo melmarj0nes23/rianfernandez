@@ -196,6 +196,32 @@ export default function LandingPage() {
         const coutureItems = creations.filter((c) => c.line === "couture");
         const bridalItems = creations.filter((c) => c.line === "bridal");
 
+        const rtwCards = [0, 1, 2].map((idx) => {
+          const match = rtwItems[idx];
+          if (match) {
+            return {
+              key: match.id,
+              image: match.image,
+              title: match.title,
+              subtitle: match.subtitle,
+              priceUSD: match.priceUSD,
+              to: `/ready-to-wear/${getCreationSlug(match)}`,
+              pos: match.imagePosition || "object-top",
+            };
+          }
+          return {
+            key: `rtw-fallback-${idx}`,
+            image:
+              landingConfig.showcaseImages?.rtw?.[idx] ||
+              "/images/hero-couture.jpg",
+            title: "Seasonal Capsule Look",
+            subtitle: "Ready-to-wear atelier silhouette",
+            priceUSD: undefined,
+            to: "/ready-to-wear",
+            pos: "object-top",
+          };
+        });
+
         const coutureCards = [0, 1, 2].map((idx) => {
           const match = coutureItems[idx];
           if (match) {
@@ -278,19 +304,17 @@ export default function LandingPage() {
                 </div>
 
                 <div className="grid grid-cols-1 gap-8 md:grid-cols-3 md:gap-5">
-                  {rtwItems.slice(0, 3).map((item) => (
+                  {rtwCards.map((item) => (
                     <Link
-                      key={item.id}
-                      to={`/ready-to-wear/${getCreationSlug(item)}`}
+                      key={item.key}
+                      to={item.to}
                       className="group block"
                     >
                       <div className="aspect-[2/3] overflow-hidden bg-[#F6F5F3]">
                         <img
                           src={item.image}
                           alt={item.title}
-                          className={`h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 ${
-                            item.imagePosition || "object-top"
-                          }`}
+                          className={`h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 ${item.pos}`}
                         />
                       </div>
                       <div className="mt-4 flex items-baseline justify-between gap-4">
