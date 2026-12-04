@@ -10,7 +10,6 @@ import { AuthenticateWithRedirectCallback } from "@clerk/react";
 import { AtelierProvider, useAtelier } from "@/context/AtelierContext";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import ConciergeFloat from "@/components/ConciergeFloat";
 import SelectionDrawer from "@/components/SelectionDrawer";
 import CreationModal from "@/components/CreationModal";
 import LandingPage from "@/pages/LandingPage";
@@ -197,7 +196,6 @@ function AppShell() {
       </div>
 
       <Footer />
-      <ConciergeFloat />
 
       <CreationModal
         creation={activeCreation}
