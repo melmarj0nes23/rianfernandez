@@ -481,7 +481,7 @@ export default function AdminPage() {
         </Link>
       </div>
 
-      {/* Editorial Clean-URL Tabs (Dropdown on mobile, 5 grouped tabs on desktop) */}
+      {/* Editorial Clean-URL Tabs (1-tap scrollable pills on mobile, wrapped tabs on desktop) */}
       {(() => {
         const isCatalogGroup =
           activeTab === "catalog" || activeTab === "add-catalog";
@@ -525,54 +525,17 @@ export default function AdminPage() {
           },
         ] as const;
 
-        const mobileOptions = [
-          { to: "/admin/catalog", label: `Catalog (${creations.length})` },
-          {
-            to: "/admin/add-catalog",
-            label: editingCreationId ? "Edit Creation" : "Add Catalog",
-          },
-          { to: "/admin/landing", label: "Pages · Landing Page" },
-          { to: "/admin/bridal", label: "Pages · Bridal Showcase" },
-          { to: "/admin/house", label: "Pages · Atelier & Crowned Couture" },
-          { to: "/admin/films", label: `Films (${films.length})` },
-          { to: "/admin/inquiries", label: `Inquiries (${inquiriesList.length})` },
-          { to: "/admin/roles", label: "Clients · Users & Roles" },
-          { to: "/admin/newsletter", label: `Clients · Newsletter (${subscribers.length})` },
-        ] as const;
-
         return (
-          <div className="mt-8 border-b border-[#161412]/10 pb-5">
-            <div className="md:hidden">
-              <label
-                htmlFor="admin-section-select"
-                className="block text-[9px] uppercase tracking-[0.24em] text-[#7D633A]"
-              >
-                Atelier Section
-              </label>
-              <select
-                id="admin-section-select"
-                aria-label="Select admin section"
-                value={`/admin/${activeTab}`}
-                onChange={(e) => navigate(e.target.value)}
-                className="mt-2 w-full border border-[#161412]/25 bg-[#FFFFFF] px-3.5 py-2.5 text-xs uppercase tracking-[0.18em] text-[#161412] outline-none focus:border-[#7D633A]"
-              >
-                {mobileOptions.map((opt) => (
-                  <option key={opt.to} value={opt.to}>
-                    {opt.label}
-                  </option>
-                ))}
-              </select>
-            </div>
-
+          <div className="mt-6 border-b border-[#161412]/10 pb-4 sm:mt-8 sm:pb-5">
             <nav
               aria-label="Admin sections"
-              className="hidden flex-wrap gap-3 md:flex"
+              className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:px-0 md:flex-wrap md:gap-3 md:overflow-visible md:pb-0"
             >
               {topTabs.map((tab) => (
                 <Link
                   key={tab.id}
                   to={tab.to}
-                  className={`px-5 py-2.5 text-[11px] uppercase tracking-[0.2em] transition-colors ${
+                  className={`shrink-0 whitespace-nowrap px-4 py-2 text-[10px] uppercase tracking-[0.2em] transition-colors sm:px-5 sm:py-2.5 sm:text-[11px] ${
                     tab.active
                       ? "bg-[#161412] text-[#FFFFFF]"
                       : "border border-[#161412]/20 text-[#4A443E] hover:border-[#161412] hover:text-[#161412]"
@@ -584,7 +547,7 @@ export default function AdminPage() {
             </nav>
 
             {isPagesGroup && (
-              <div className="mt-4 hidden flex-wrap items-center gap-6 border-t border-[#161412]/8 pt-4 md:flex">
+              <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-[#161412]/8 pt-3 md:mt-4 md:gap-6 md:pt-4">
                 <span className="text-[10px] uppercase tracking-[0.22em] text-[#7D633A]">
                   Page Editor:
                 </span>
@@ -611,7 +574,7 @@ export default function AdminPage() {
             )}
 
             {isClientsGroup && (
-              <div className="mt-4 hidden flex-wrap items-center gap-6 border-t border-[#161412]/8 pt-4 md:flex">
+              <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-[#161412]/8 pt-3 md:mt-4 md:gap-6 md:pt-4">
                 <span className="text-[10px] uppercase tracking-[0.22em] text-[#7D633A]">
                   Client Operations:
                 </span>
