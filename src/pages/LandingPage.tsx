@@ -247,7 +247,7 @@ export default function LandingPage() {
                   </Link>
                 </div>
 
-                <div className="grid grid-cols-2 gap-1 sm:grid-cols-3 sm:gap-1 lg:col-span-9">
+                <div className="-mx-4 grid grid-cols-2 gap-1 sm:-mx-8 sm:grid-cols-3 sm:gap-1 md:mx-0 lg:col-span-9">
                   {coutureCards.map((item, idx) => (
                     <Link
                       key={item.key}
@@ -352,7 +352,7 @@ export default function LandingPage() {
                   </Link>
                 </div>
 
-                <div className="grid grid-cols-2 gap-1 sm:grid-cols-3 sm:gap-1 lg:order-1 lg:col-span-9">
+                <div className="-mx-4 grid grid-cols-2 gap-1 sm:-mx-8 sm:grid-cols-3 sm:gap-1 md:mx-0 lg:order-1 lg:col-span-9">
                   {archiveCards.map((item, idx) => (
                     <Link
                       key={item.key}
@@ -396,7 +396,7 @@ export default function LandingPage() {
                 </div>
 
                 <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
-                  <div className="grid grid-cols-3 gap-1 sm:gap-1 lg:col-span-7 lg:items-start">
+                  <div className="-mx-4 grid grid-cols-3 gap-1 sm:-mx-8 sm:gap-1 md:mx-0 lg:col-span-7 lg:items-start">
                     {[
                       landingConfig.showcaseImages?.crowned?.[0] ||
                         landingConfig.crownCoverImage ||
