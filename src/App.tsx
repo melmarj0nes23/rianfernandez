@@ -14,20 +14,47 @@ import SelectionDrawer from "@/components/SelectionDrawer";
 import CreationModal from "@/components/CreationModal";
 import LandingPage from "@/pages/LandingPage";
 
-const CollectionPage = lazy(() => import("@/pages/CollectionPage"));
-const BridalPage = lazy(() => import("@/pages/BridalPage"));
-const ProductDetailPage = lazy(() => import("@/pages/ProductDetailPage"));
-const ArchivePage = lazy(() => import("@/pages/ArchivePage"));
-const AtelierPage = lazy(() => import("@/pages/AtelierPage"));
-const FilmsPage = lazy(() => import("@/pages/FilmsPage"));
-const AppointmentPage = lazy(() => import("@/pages/AppointmentPage"));
-const PoliciesPage = lazy(() => import("@/pages/PoliciesPage"));
-const SearchPage = lazy(() => import("@/pages/SearchPage"));
-const NotFoundPage = lazy(() => import("@/pages/NotFoundPage"));
-const SignInPage = lazy(() => import("@/pages/SignInPage"));
-const SignUpPage = lazy(() => import("@/pages/SignUpPage"));
-const ProfilePage = lazy(() => import("@/pages/ProfilePage"));
-const AdminPage = lazy(() => import("@/pages/AdminPage"));
+function lazyWithRetry<T extends React.ComponentType<any>>(
+  factory: () => Promise<{ default: T }>
+) {
+  return lazy(async () => {
+    const storageKey = "rf_chunk_reloaded";
+    try {
+      const mod = await factory();
+      try {
+        sessionStorage.removeItem(storageKey);
+      } catch {
+        // ignore storage errors
+      }
+      return mod;
+    } catch (err) {
+      try {
+        if (!sessionStorage.getItem(storageKey)) {
+          sessionStorage.setItem(storageKey, "1");
+          window.location.reload();
+        }
+      } catch {
+        // ignore storage errors
+      }
+      throw err;
+    }
+  });
+}
+
+const CollectionPage = lazyWithRetry(() => import("@/pages/CollectionPage"));
+const BridalPage = lazyWithRetry(() => import("@/pages/BridalPage"));
+const ProductDetailPage = lazyWithRetry(() => import("@/pages/ProductDetailPage"));
+const ArchivePage = lazyWithRetry(() => import("@/pages/ArchivePage"));
+const AtelierPage = lazyWithRetry(() => import("@/pages/AtelierPage"));
+const FilmsPage = lazyWithRetry(() => import("@/pages/FilmsPage"));
+const AppointmentPage = lazyWithRetry(() => import("@/pages/AppointmentPage"));
+const PoliciesPage = lazyWithRetry(() => import("@/pages/PoliciesPage"));
+const SearchPage = lazyWithRetry(() => import("@/pages/SearchPage"));
+const NotFoundPage = lazyWithRetry(() => import("@/pages/NotFoundPage"));
+const SignInPage = lazyWithRetry(() => import("@/pages/SignInPage"));
+const SignUpPage = lazyWithRetry(() => import("@/pages/SignUpPage"));
+const ProfilePage = lazyWithRetry(() => import("@/pages/ProfilePage"));
+const AdminPage = lazyWithRetry(() => import("@/pages/AdminPage"));
 import { Creation } from "@/data/collections";
 
 function ScrollToTop() {
