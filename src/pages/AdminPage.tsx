@@ -2048,14 +2048,14 @@ export default function AdminPage() {
               </h2>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="-mx-4 flex w-[calc(100%+2rem)] items-center gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:w-auto sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
               {(["all", "new", "contacted", "scheduled", "archived"] as const).map(
                 (st) => (
                   <button
                     key={st}
                     type="button"
                     onClick={() => setInquiryFilter(st)}
-                    className={`border px-3.5 py-1.5 text-[10px] uppercase tracking-[0.2em] transition-colors ${
+                    className={`shrink-0 whitespace-nowrap border px-3.5 py-1.5 text-[10px] uppercase tracking-[0.2em] transition-colors ${
                       inquiryFilter === st
                         ? "border-[#161412] bg-[#161412] text-[#FFFFFF]"
                         : "border-[#161412]/20 text-[#4A443E] hover:border-[#161412]"
@@ -2069,7 +2069,7 @@ export default function AdminPage() {
                 type="button"
                 onClick={fetchInquiries}
                 disabled={inquiriesLoading}
-                className="border border-[#161412]/25 px-3.5 py-1.5 text-[10px] uppercase tracking-[0.2em] text-[#161412] hover:border-[#7D633A] disabled:opacity-50"
+                className="shrink-0 whitespace-nowrap border border-[#161412]/25 px-3.5 py-1.5 text-[10px] uppercase tracking-[0.2em] text-[#161412] hover:border-[#7D633A] disabled:opacity-50"
               >
                 {inquiriesLoading ? "Refreshing..." : "Refresh"}
               </button>
