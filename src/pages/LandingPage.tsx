@@ -216,7 +216,7 @@ export default function LandingPage() {
             title: "Atelier Silhouette Study",
             subtitle: "Bespoke hand-draped couture commission",
             to: "/haute-couture",
-            pos: "object-[50%_20%]",
+            pos: "object-top",
           };
         });
 
@@ -357,52 +357,29 @@ export default function LandingPage() {
                   </Link>
                 </div>
 
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-12 lg:col-span-8">
-                  <Link
-                    key={coutureCards[0].key}
-                    to={coutureCards[0].to}
-                    className="group relative block aspect-[3/4] overflow-hidden bg-[#EAE7E1] sm:col-span-7 sm:aspect-auto sm:min-h-[540px]"
-                  >
-                    <img
-                      src={coutureCards[0].image}
-                      alt={coutureCards[0].title}
-                      className={`h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 ${coutureCards[0].pos}`}
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#161412]/75 via-[#161412]/10 to-transparent" />
-                    <div className="absolute inset-x-0 bottom-0 p-6 text-[#FFFFFF]">
-                      <p className="font-editorial text-2xl font-normal">
-                        {coutureCards[0].title}
-                      </p>
-                      <p className="mt-1 text-xs text-[#EDE6DC]">
-                        {coutureCards[0].subtitle}
-                      </p>
-                    </div>
-                  </Link>
-
-                  <div className="grid grid-cols-2 gap-4 sm:col-span-5 sm:grid-cols-1">
-                    {coutureCards.slice(1, 3).map((item) => (
-                      <Link
-                        key={item.key}
-                        to={item.to}
-                        className="group relative block aspect-[4/5] overflow-hidden bg-[#EAE7E1] sm:aspect-auto sm:h-[262px]"
-                      >
-                        <img
-                          src={item.image}
-                          alt={item.title}
-                          className={`h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 ${item.pos}`}
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-[#161412]/75 via-[#161412]/10 to-transparent" />
-                        <div className="absolute inset-x-0 bottom-0 p-4 text-[#FFFFFF]">
-                          <p className="font-editorial text-lg font-normal">
-                            {item.title}
-                          </p>
-                          <p className="mt-0.5 line-clamp-1 text-[11px] text-[#EDE6DC]">
-                            {item.subtitle}
-                          </p>
-                        </div>
-                      </Link>
-                    ))}
-                  </div>
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 lg:col-span-8">
+                  {coutureCards.map((item) => (
+                    <Link
+                      key={item.key}
+                      to={item.to}
+                      className="group relative block aspect-[2/3] overflow-hidden bg-[#EAE7E1]"
+                    >
+                      <img
+                        src={item.image}
+                        alt={item.title}
+                        className={`h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 ${item.pos}`}
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#161412]/80 via-[#161412]/15 to-transparent" />
+                      <div className="absolute inset-x-0 bottom-0 p-5 text-[#FFFFFF]">
+                        <p className="font-editorial text-xl font-normal">
+                          {item.title}
+                        </p>
+                        <p className="mt-1 line-clamp-2 text-[11px] text-[#EDE6DC]">
+                          {item.subtitle}
+                        </p>
+                      </div>
+                    </Link>
+                  ))}
                 </div>
               </div>
             </section>
@@ -495,26 +472,18 @@ export default function LandingPage() {
                 </div>
 
                 <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
-                  <div className="grid grid-cols-2 gap-4 lg:col-span-6">
-                    <Link
-                      to="/atelier-archive"
-                      className="group col-span-2 block aspect-[16/10] overflow-hidden bg-[#221F1C]"
-                    >
-                      <img
-                        src={archiveImages[0]}
-                        alt="Rian Fernandez Atelier Archive 1"
-                        className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
-                      />
-                    </Link>
-                    {archiveImages.slice(1, 3).map((src, idx) => (
+                  <div className="grid grid-cols-3 gap-3 lg:col-span-6 lg:items-start">
+                    {archiveImages.map((src, idx) => (
                       <Link
-                        key={`archive-visual-${idx + 1}`}
+                        key={`archive-visual-${idx}`}
                         to="/atelier-archive"
-                        className="group block aspect-[3/4] overflow-hidden bg-[#221F1C]"
+                        className={`group block aspect-[2/3] overflow-hidden bg-[#221F1C] ${
+                          idx === 1 ? "mt-6" : ""
+                        }`}
                       >
                         <img
                           src={src}
-                          alt={`Rian Fernandez Atelier Archive ${idx + 2}`}
+                          alt={`Rian Fernandez Atelier Archive ${idx + 1}`}
                           className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
                         />
                       </Link>
