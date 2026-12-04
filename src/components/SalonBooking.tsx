@@ -410,7 +410,7 @@ export default function SalonBooking({ fittingItems }: SalonBookingProps) {
                     <label className="block text-[10px] uppercase tracking-[0.22em] text-[#6E675F]">
                       {isVirtual
                         ? `Preferred Time (${visitorTz.replace(/_/g, " ")})`
-                        : "Preferred Time (Philippine Time · PHT)"}
+                        : "Preferred Time"}
                     </label>
                     <select
                       value={preferredTimeId}
