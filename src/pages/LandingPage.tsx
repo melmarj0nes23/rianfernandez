@@ -87,7 +87,7 @@ export default function LandingPage() {
           };
         });
 
-        const coutureCards = [0, 1, 2].map((idx) => {
+        const coutureCards = [0, 1, 2, 3].map((idx) => {
           const match = coutureItems[idx];
           if (match) {
             return {
@@ -98,11 +98,16 @@ export default function LandingPage() {
               pos: match.imagePosition || "object-top",
             };
           }
+          const defaultImgs = [
+            "/images/hero-couture.jpg",
+            "/images/pageant-crown.jpg",
+            "/images/bridal-editorial.jpg",
+            "/images/hero-couture.jpg",
+          ];
           return {
             key: `couture-fallback-${idx}`,
             image:
-              landingConfig.showcaseImages?.couture?.[idx] ||
-              "/images/bridal-editorial.jpg",
+              landingConfig.showcaseImages?.couture?.[idx] || defaultImgs[idx],
             alt: `Haute Couture Look ${idx + 1}`,
             to: "/haute-couture",
             pos: "object-top",
@@ -134,7 +139,7 @@ export default function LandingPage() {
           };
         });
 
-        const archiveCards = [0, 1, 2].map((idx) => {
+        const archiveCards = [0, 1, 2, 3].map((idx) => {
           const match = archiveItems[idx];
           if (match) {
             return {
@@ -149,6 +154,7 @@ export default function LandingPage() {
             "/images/hero-couture.jpg",
             "/images/bridal-editorial.jpg",
             "/images/pageant-crown.jpg",
+            "/images/hero-couture.jpg",
           ];
           return {
             key: `archive-fallback-${idx}`,
@@ -253,7 +259,7 @@ export default function LandingPage() {
                       key={item.key}
                       to={item.to}
                       className={`group relative block aspect-[2/3] overflow-hidden bg-[#EAE7E1] ${
-                        idx === 0 ? "col-span-2 aspect-[4/5] sm:col-span-1 sm:aspect-[2/3]" : ""
+                        idx === 3 ? "sm:hidden" : ""
                       }`}
                     >
                       <img
@@ -358,7 +364,7 @@ export default function LandingPage() {
                       key={item.key}
                       to={item.to}
                       className={`group relative block aspect-[2/3] overflow-hidden bg-[#EAE7E1] ${
-                        idx === 0 ? "col-span-2 aspect-[4/5] sm:col-span-1 sm:aspect-[2/3]" : ""
+                        idx === 3 ? "sm:hidden" : ""
                       }`}
                     >
                       <img
