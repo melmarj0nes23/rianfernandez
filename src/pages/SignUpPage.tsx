@@ -16,7 +16,12 @@ export default function SignUpPage() {
   const [loading, setLoading] = useState(false);
 
   const handleGoogleSignUp = async () => {
-    if (!isLoaded) return;
+    if (!isLoaded) {
+      setError(
+        "Authentication service is still initializing. Please wait a moment and refresh."
+      );
+      return;
+    }
     setError("");
     try {
       await signUp.authenticateWithRedirect({
