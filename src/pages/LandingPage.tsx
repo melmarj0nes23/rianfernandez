@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React from "react";
 import { Link } from "react-router-dom";
 import { LineCategory, getCreationSlug } from "@/data/collections";
 import { useAtelier } from "@/context/AtelierContext";
@@ -74,61 +74,8 @@ const LANDING_SECTIONS: {
 
 export default function LandingPage() {
   const { creations, landingConfig } = useAtelier();
-  const [activeSection, setActiveSection] = useState<string>("landing-rtw");
-  const [subheaderPinned, setSubheaderPinned] = useState(false);
-  const subheaderSentinelRef = useRef<HTMLDivElement>(null);
-  const subheaderScrollRef = useRef<HTMLDivElement>(null);
-  const tabButtonRefs = useRef<Record<string, HTMLButtonElement | null>>({});
-
-  useEffect(() => {
-    const heroEl = document.getElementById("landing-hero");
-    if (!heroEl) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        setSubheaderPinned(!entry.isIntersecting);
-      },
-      { threshold: 0, rootMargin: "-64px 0px 0px 0px" }
-    );
-
-    observer.observe(heroEl);
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    const container = subheaderScrollRef.current;
-    const btn = tabButtonRefs.current[activeSection];
-    if (!container || !btn) return;
-    if (container.scrollWidth <= container.clientWidth) return;
-    const targetLeft =
-      btn.offsetLeft - container.clientWidth / 2 + btn.clientWidth / 2;
-    container.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
-  }, [activeSection]);
-
-  useEffect(() => {
-    const els = LANDING_SECTIONS.map((s) =>
-      document.getElementById(s.id)
-    ).filter((el): el is HTMLElement => Boolean(el));
-    if (els.length === 0) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (visible?.target.id) {
-          setActiveSection(visible.target.id);
-        }
-      },
-      { rootMargin: "-25% 0px -45% 0px", threshold: [0.1, 0.35, 0.6] }
-    );
-
-    els.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, []);
 
   const scrollToSection = (id: string) => {
-    setActiveSection(id);
     const el = document.getElementById(id);
     if (el) {
       el.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -169,42 +116,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* 2. FIXED-ON-SCROLL CATEGORY JUMP BAR (avoids iOS Safari sticky flicker) */}
-      <div ref={subheaderSentinelRef} className="h-[46px] sm:h-[52px]">
-        <nav
-          aria-label="Atelier collections"
-          className={`border-b border-[#161412]/10 bg-[#FFFFFF] [transform:translate3d(0,0,0)] ${
-            subheaderPinned
-              ? "fixed inset-x-0 top-16 z-30 sm:top-20"
-              : "relative z-30"
-          }`}
-        >
-        <div
-          ref={subheaderScrollRef}
-          className="no-scrollbar flex flex-nowrap items-center justify-start gap-6 overflow-x-auto px-4 py-3.5 sm:justify-center sm:gap-12 sm:overflow-visible sm:py-4"
-        >
-          {LANDING_SECTIONS.map((sec) => (
-            <button
-              key={sec.id}
-              ref={(el) => {
-                tabButtonRefs.current[sec.id] = el;
-              }}
-              type="button"
-              onClick={() => scrollToSection(sec.id)}
-              className={`shrink-0 whitespace-nowrap pb-0.5 text-[10px] uppercase tracking-[0.24em] transition-colors sm:text-[11px] ${
-                activeSection === sec.id
-                  ? "border-b border-[#161412] text-[#161412]"
-                  : "text-[#4A443E] hover:text-[#161412]"
-              }`}
-            >
-              {sec.label}
-            </button>
-          ))}
-        </div>
-        </nav>
-      </div>
-
-      {/* 3. EDGE-TO-EDGE 4-COLUMN SHOWCASE BANDS */}
+      {/* 2. EDGE-TO-EDGE 4-COLUMN SHOWCASE BANDS */}
       <div className="divide-y divide-[#161412]/8">
         {LANDING_SECTIONS.map((sec) => {
           const lineMatches = creations.filter((c) => c.line === sec.line);
