@@ -1148,93 +1148,51 @@ export default function AdminPage() {
               });
             };
 
-            const stripDefaults = [
-              draftLanding.coutureCoverImage || "/images/hero-couture.jpg",
-              "/images/bridal-editorial.jpg",
-              "/images/pageant-crown.jpg",
-              "/images/hero-couture.jpg",
-              "/images/bridal-editorial.jpg",
-              "/images/pageant-crown.jpg",
-            ];
-            const stripImages = draftLanding.coutureStripImages || stripDefaults;
-
-            const updateStripImage = (idx: number, url: string) => {
-              const nextStrip = [...stripImages];
-              nextStrip[idx] = url;
-              setDraftLanding({
-                ...draftLanding,
-                ...(idx === 0 ? { coutureCoverImage: url } : {}),
-                coutureStripImages: nextStrip,
-              });
-            };
-
             return (
-              <>
-                <div className="border border-[#161412]/12 bg-[#FFFFFF] p-7 sm:p-9 space-y-6">
-                  <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#161412]/10 pb-4">
-                    <div>
-                      <p className="text-[10px] uppercase tracking-[0.26em] text-[#7D633A]">
-                        Section 2 · Tabbed Showcase (4 Cards per Tab)
-                      </p>
-                      <h3 className="mt-1 font-editorial text-2xl text-[#161412]">
-                        Showcase Card Photography
-                      </h3>
-                    </div>
-
-                    <div className="flex flex-wrap gap-2">
-                      {(["rtw", "couture", "bridal", "archive"] as const).map((t) => (
-                        <button
-                          key={t}
-                          type="button"
-                          onClick={() => setLandingShowcaseTab(t)}
-                          className={`border px-3.5 py-1.5 text-[10px] uppercase tracking-[0.2em] transition-colors ${
-                            landingShowcaseTab === t
-                              ? "border-[#161412] bg-[#161412] text-[#FFFFFF]"
-                              : "border-[#161412]/20 text-[#4A443E] hover:border-[#161412]"
-                          }`}
-                        >
-                          {tabLabels[t].name}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                    {activeMeta.cards.map((cardLabel, idx) => (
-                      <CdnImageUploader
-                        key={`${landingShowcaseTab}-${idx}`}
-                        label={`${activeMeta.name} · Card ${idx + 1}: ${cardLabel}`}
-                        value={currentTabImages[idx] || activeMeta.defaults[idx]}
-                        slugHint={`landing-${landingShowcaseTab}-${idx + 1}`}
-                        onChange={(url) => updateShowcaseImage(idx, url)}
-                      />
-                    ))}
-                  </div>
-                </div>
-
-                <div className="border border-[#161412]/12 bg-[#FFFFFF] p-7 sm:p-9 space-y-6">
-                  <div className="border-b border-[#161412]/10 pb-4">
+              <div className="border border-[#161412]/12 bg-[#FFFFFF] p-7 sm:p-9 space-y-6">
+                <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#161412]/10 pb-4">
+                  <div>
                     <p className="text-[10px] uppercase tracking-[0.26em] text-[#7D633A]">
-                      Section 4 · Haute Couture Strip (6 Slices)
+                      Landing Lookbook Bands (4 Frames per Category)
                     </p>
                     <h3 className="mt-1 font-editorial text-2xl text-[#161412]">
-                      Haute Couture Portrait Strip
+                      Category Lookbook Fallbacks
                     </h3>
+                    <p className="mt-1 text-xs text-[#6E675F]">
+                      Published catalog creations for each category appear first on the Landing Page; these 4 frames fill any remaining slots.
+                    </p>
                   </div>
 
-                  <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
-                    {["I", "II", "III", "IV", "V", "VI"].map((roman, idx) => (
-                      <CdnImageUploader
-                        key={roman}
-                        label={`Couture Slice ${roman}`}
-                        value={stripImages[idx] || stripDefaults[idx]}
-                        slugHint={`landing-couture-slice-${idx + 1}`}
-                        onChange={(url) => updateStripImage(idx, url)}
-                      />
+                  <div className="flex flex-wrap gap-2">
+                    {(["rtw", "couture", "bridal", "archive"] as const).map((t) => (
+                      <button
+                        key={t}
+                        type="button"
+                        onClick={() => setLandingShowcaseTab(t)}
+                        className={`border px-3.5 py-1.5 text-[10px] uppercase tracking-[0.2em] transition-colors ${
+                          landingShowcaseTab === t
+                            ? "border-[#161412] bg-[#161412] text-[#FFFFFF]"
+                            : "border-[#161412]/20 text-[#4A443E] hover:border-[#161412]"
+                        }`}
+                      >
+                        {tabLabels[t].name}
+                      </button>
                     ))}
                   </div>
                 </div>
-              </>
+
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                  {activeMeta.cards.map((cardLabel, idx) => (
+                    <CdnImageUploader
+                      key={`${landingShowcaseTab}-${idx}`}
+                      label={`${activeMeta.name} · Frame ${idx + 1}: ${cardLabel}`}
+                      value={currentTabImages[idx] || activeMeta.defaults[idx]}
+                      slugHint={`landing-${landingShowcaseTab}-${idx + 1}`}
+                      onChange={(url) => updateShowcaseImage(idx, url)}
+                    />
+                  ))}
+                </div>
+              </div>
             );
           })()}
 

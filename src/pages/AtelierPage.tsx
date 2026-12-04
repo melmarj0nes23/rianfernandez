@@ -47,7 +47,8 @@ export default function AtelierPage() {
             to="/book-an-appointment"
             className="mt-8 inline-block bg-[#161412] px-8 py-4 text-[11px] uppercase tracking-[0.24em] text-[#FFFFFF] transition-colors hover:bg-[#7D633A]"
           >
-            Request a Private Atelier Consultation
+            Request a Private{" "}
+            <span className="hidden sm:inline">Atelier </span>Consultation
           </Link>
         </div>
       </div>
