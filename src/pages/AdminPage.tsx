@@ -1021,7 +1021,7 @@ export default function AdminPage() {
             </div>
           </div>
 
-          {/* 2. Tabbed Showcase Cards (3 Frames per Tab) */}
+          {/* 2. Tabbed Showcase Cards (3 Desktop Frames; + 4th Mobile 2x2 Frame for Couture & Archive) */}
           {(() => {
             const tabLabels = {
               rtw: {
@@ -1035,11 +1035,12 @@ export default function AdminPage() {
               },
               couture: {
                 name: "Haute Couture",
-                cards: ["Architectural", "Crystal Lattice", "Atelier Silhouette"],
+                cards: ["Architectural", "Crystal Lattice", "Atelier Silhouette", "Mobile 2×2 (Frame 4)"],
                 defaults: [
                   draftLanding.coutureCoverImage || "/images/hero-couture.jpg",
                   "/images/pageant-crown.jpg",
                   "/images/bridal-editorial.jpg",
+                  "/images/hero-couture.jpg",
                 ],
               },
               bridal: {
@@ -1053,11 +1054,12 @@ export default function AdminPage() {
               },
               archive: {
                 name: "Atelier Archive",
-                cards: ["Past Couture Study", "Archival Bridal Edition", "Capsule Presentation"],
+                cards: ["Past Couture Study", "Archival Bridal Edition", "Capsule Presentation", "Mobile 2×2 (Frame 4)"],
                 defaults: [
                   "/images/hero-couture.jpg",
                   "/images/bridal-editorial.jpg",
                   "/images/pageant-crown.jpg",
+                  "/images/hero-couture.jpg",
                 ],
               },
               crowned: {
@@ -1072,14 +1074,15 @@ export default function AdminPage() {
             } as const;
 
             const activeMeta = tabLabels[landingShowcaseTab];
+            const frameCount = activeMeta.cards.length;
             const currentTabImages =
               draftLanding.showcaseImages?.[landingShowcaseTab] || [
                 ...activeMeta.defaults,
               ];
 
             const updateShowcaseImage = (idx: number, url: string) => {
-              const nextArr = [...currentTabImages].slice(0, 3);
-              while (nextArr.length < 3) {
+              const nextArr = [...currentTabImages].slice(0, frameCount);
+              while (nextArr.length < frameCount) {
                 nextArr.push(activeMeta.defaults[nextArr.length]);
               }
               nextArr[idx] = url;
@@ -1091,9 +1094,9 @@ export default function AdminPage() {
                 ...(idx === 0 && landingShowcaseTab === "crowned" ? { crownCoverImage: url } : {}),
                 showcaseImages: {
                   rtw: (draftLanding.showcaseImages?.rtw || [...tabLabels.rtw.defaults]).slice(0, 3),
-                  couture: (draftLanding.showcaseImages?.couture || [...tabLabels.couture.defaults]).slice(0, 3),
+                  couture: (draftLanding.showcaseImages?.couture || [...tabLabels.couture.defaults]).slice(0, 4),
                   bridal: (draftLanding.showcaseImages?.bridal || [...tabLabels.bridal.defaults]).slice(0, 3),
-                  archive: (draftLanding.showcaseImages?.archive || [...tabLabels.archive.defaults]).slice(0, 3),
+                  archive: (draftLanding.showcaseImages?.archive || [...tabLabels.archive.defaults]).slice(0, 4),
                   crowned: (draftLanding.showcaseImages?.crowned || [...tabLabels.crowned.defaults]).slice(0, 3),
                   [landingShowcaseTab]: nextArr,
                 },
@@ -1105,13 +1108,13 @@ export default function AdminPage() {
                 <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#161412]/10 pb-4">
                   <div>
                     <p className="text-[10px] uppercase tracking-[0.26em] text-[#7D633A]">
-                      Landing Lookbook Bands (3 Frames per Category)
+                      Landing Lookbook Bands ({frameCount} Frames)
                     </p>
                     <h3 className="mt-1 font-editorial text-2xl text-[#161412]">
                       Category Lookbook Fallbacks
                     </h3>
                     <p className="mt-1 text-xs text-[#6E675F]">
-                      Published catalog creations for each category appear first on the Landing Page; these 3 frames fill any remaining slots (or drive Crowned Atelier directly).
+                      Published catalog creations appear first on the Landing Page; these frames fill remaining desktop slots (plus the 4th mobile 2×2 tile for Haute Couture &amp; Atelier Archive).
                     </p>
                   </div>
 
@@ -1133,7 +1136,11 @@ export default function AdminPage() {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+                <div
+                  className={`grid grid-cols-1 gap-4 ${
+                    frameCount === 4 ? "md:grid-cols-2 lg:grid-cols-4" : "md:grid-cols-3"
+                  }`}
+                >
                   {activeMeta.cards.map((cardLabel, idx) => (
                     <CdnImageUploader
                       key={`${landingShowcaseTab}-${idx}`}
