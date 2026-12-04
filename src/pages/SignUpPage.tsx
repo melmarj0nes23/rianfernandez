@@ -1,9 +1,11 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useSignUp } from "@clerk/react/legacy";
+import { useAtelier } from "@/context/AtelierContext";
 
 export default function SignUpPage() {
   const { isLoaded, signUp, setActive } = useSignUp();
+  const { landingConfig } = useAtelier();
   const navigate = useNavigate();
 
   const [firstName, setFirstName] = useState("");
@@ -101,7 +103,7 @@ export default function SignUpPage() {
         {/* Left Editorial Image */}
         <div className="relative hidden overflow-hidden bg-[#F6F5F3] lg:col-span-5 lg:block">
           <img
-            src="/images/hero-couture.jpg"
+            src={landingConfig.heroImage || "/images/og-cover.jpg"}
             alt="Rian Fernandez Atelier Couture"
             className="h-full w-full object-cover object-center"
           />
