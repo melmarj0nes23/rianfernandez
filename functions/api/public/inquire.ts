@@ -111,7 +111,7 @@ export const onRequestPost = async ({
     const summaryRows = [
       `<p style="margin:0 0 6px;"><strong>Reference:</strong> ${escapeHtml(id)}</p>`,
       payload.salon || payload.inquiryType
-        ? `<p style="margin:0 0 6px;"><strong>Salon / Service:</strong> ${escapeHtml(
+        ? `<p style="margin:0 0 6px;"><strong>Atelier / Service:</strong> ${escapeHtml(
             [payload.salon, payload.inquiryType].filter(Boolean).join(" · ")
           )}</p>`
         : "",
@@ -133,7 +133,7 @@ export const onRequestPost = async ({
         html: renderAtelierEmail({
           eyebrow: "Private Client Services",
           headline: `We Have Received Your Request, ${clientName}.`,
-          bodyHtml: `<p style="margin:0 0 16px;">Thank you for reaching out to Rian Fernandez Atelier. Our salon concierge is reviewing your request and will respond personally within 24 hours to confirm arrangements.</p><div style="background:#F6F5F3;padding:16px;border-left:2px solid #7D633A;">${summaryRows}${itemsListHtml}</div>`,
+          bodyHtml: `<p style="margin:0 0 16px;">Thank you for reaching out to Rian Fernandez Atelier. Our atelier concierge is reviewing your request and will respond personally within 24 hours to confirm arrangements.</p><div style="background:#F6F5F3;padding:16px;border-left:2px solid #7D633A;">${summaryRows}${itemsListHtml}</div>`,
           ctaLabel: "Return to the Atelier",
           ctaUrl: "https://rian-fernandez.com/",
         }),

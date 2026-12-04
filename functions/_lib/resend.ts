@@ -16,7 +16,7 @@ export function renderAtelierEmail({
   bodyHtml,
   ctaLabel,
   ctaUrl,
-  footerNote = "Makati Salon · Alcala Pangasinan · Virtual Consultations Worldwide",
+  footerNote = "Makati Atelier · Alcala Pangasinan · Virtual Consultations Worldwide",
 }: {
   eyebrow: string;
   headline: string;

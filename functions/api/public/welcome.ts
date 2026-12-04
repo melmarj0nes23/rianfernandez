@@ -58,7 +58,7 @@ export const onRequestPost = async ({
         eyebrow: "Private Client Dossier · Est. 2012",
         headline: greeting,
         bodyHtml:
-          "<p style='margin:0 0 12px;'>Thank you for creating your account with <strong>Rian Fernandez Atelier</strong>.</p><p style='margin:0 0 12px;'>From your Private Dossier, you can curate your fitting list, save preferred salon measurements, and request bespoke consultations in Makati, Alcala Pangasinan, or virtually worldwide.</p><p style='margin:0;'>We look forward to welcoming you.</p>",
+          "<p style='margin:0 0 12px;'>Thank you for creating your account with <strong>Rian Fernandez Atelier</strong>.</p><p style='margin:0 0 12px;'>From your Private Dossier, you can curate your fitting list, save preferred atelier measurements, and request bespoke consultations in Makati, Alcala Pangasinan, or virtually worldwide.</p><p style='margin:0;'>We look forward to welcoming you.</p>",
         ctaLabel: "Open Your Private Dossier",
         ctaUrl: "https://rian-fernandez.com/profile",
       }),

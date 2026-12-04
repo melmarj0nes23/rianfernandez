@@ -50,7 +50,7 @@ export const onRequestPost = async ({
         eyebrow: "The Inner Circle · Est. 2012",
         headline: "Welcome to the Atelier.",
         bodyHtml:
-          "<p style='margin:0 0 12px;'>Thank you for joining <strong>The Inner Circle</strong> of Rian Fernandez Atelier.</p><p style='margin:0;'>You will be among the first to receive private previews of upcoming haute couture and bridal presentations, capsule Ready-to-Wear releases, and salon dispatches from Manila and Alcala.</p>",
+          "<p style='margin:0 0 12px;'>Thank you for joining <strong>The Inner Circle</strong> of Rian Fernandez Atelier.</p><p style='margin:0;'>You will be among the first to receive private previews of upcoming haute couture and bridal presentations, capsule Ready-to-Wear releases, and atelier dispatches from Manila and Alcala.</p>",
         ctaLabel: "Explore the Atelier",
         ctaUrl: "https://rian-fernandez.com/",
       }),

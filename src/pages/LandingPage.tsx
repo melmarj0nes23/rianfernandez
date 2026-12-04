@@ -231,7 +231,7 @@ export default function LandingPage() {
               <div className="mx-auto grid w-full max-w-[1600px] grid-cols-1 items-center gap-8 lg:max-w-[min(1600px,calc((100svh-10.75rem)*2.66))] lg:grid-cols-12 lg:gap-10">
                 <div className="text-center lg:col-span-3 lg:text-left">
                   <p className="text-[10px] font-medium uppercase tracking-[0.3em] text-[#7D633A]">
-                    Flagship Salon · By Commission
+                    The Atelier · By Commission
                   </p>
                   <h2 className="mt-2.5 font-editorial text-3xl font-normal text-[#161412] sm:text-4xl lg:text-5xl">
                     Haute Couture
