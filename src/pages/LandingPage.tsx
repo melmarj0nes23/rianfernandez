@@ -258,12 +258,12 @@ export default function LandingPage() {
 
         return (
           <div>
-            {/* 3A. READY-TO-WEAR — 3-Column Curated Lookbook */}
+            {/* 3A. READY-TO-WEAR — Wide 3-Column Curated Lookbook */}
             <section
               id="landing-rtw"
-              className="scroll-mt-32 bg-[#FFFFFF] px-6 py-16 sm:py-20 lg:py-24"
+              className="scroll-mt-32 bg-[#FFFFFF] px-4 py-16 sm:px-8 sm:py-20 lg:px-10 lg:py-24"
             >
-              <div className="mx-auto max-w-6xl">
+              <div className="mx-auto max-w-[1600px]">
                 <div className="mb-10 flex flex-col items-center text-center sm:mb-12">
                   <p className="text-[10px] font-medium uppercase tracking-[0.3em] text-[#7D633A]">
                     Seasonal Capsule
@@ -277,14 +277,14 @@ export default function LandingPage() {
                   </p>
                 </div>
 
-                <div className="grid grid-cols-1 gap-8 md:grid-cols-3 md:gap-6">
+                <div className="grid grid-cols-1 gap-8 md:grid-cols-3 md:gap-5">
                   {rtwItems.slice(0, 3).map((item) => (
                     <Link
                       key={item.id}
                       to={`/ready-to-wear/${getCreationSlug(item)}`}
                       className="group block"
                     >
-                      <div className="aspect-[3/4] overflow-hidden bg-[#F6F5F3]">
+                      <div className="aspect-[2/3] overflow-hidden bg-[#F6F5F3]">
                         <img
                           src={item.image}
                           alt={item.title}
@@ -327,13 +327,13 @@ export default function LandingPage() {
               </div>
             </section>
 
-            {/* 3B. HAUTE COUTURE — Asymmetric Flagship Split on Warm Stone */}
+            {/* 3B. HAUTE COUTURE — Wide Asymmetric Flagship Split on Warm Stone */}
             <section
               id="landing-couture"
-              className="scroll-mt-32 border-t border-[#161412]/10 bg-[#F6F5F3] px-6 py-16 sm:py-20 lg:py-24"
+              className="scroll-mt-32 border-t border-[#161412]/10 bg-[#F6F5F3] px-4 py-16 sm:px-8 sm:py-20 lg:px-10 lg:py-24"
             >
-              <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
-                <div className="lg:col-span-4">
+              <div className="mx-auto grid max-w-[1600px] grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
+                <div className="lg:col-span-3">
                   <p className="text-[10px] font-medium uppercase tracking-[0.3em] text-[#7D633A]">
                     Flagship Salon · By Commission
                   </p>
@@ -357,7 +357,7 @@ export default function LandingPage() {
                   </Link>
                 </div>
 
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 lg:col-span-8">
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 lg:col-span-9">
                   {coutureCards.map((item) => (
                     <Link
                       key={item.key}
@@ -384,12 +384,12 @@ export default function LandingPage() {
               </div>
             </section>
 
-            {/* 3C. BRIDAL COUTURE — Wide 2-Column Editorial Diptych */}
+            {/* 3C. BRIDAL COUTURE — Wide Staggered 3-Column Editorial Triptych */}
             <section
               id="landing-bridal"
-              className="scroll-mt-32 border-t border-[#161412]/10 bg-[#FFFFFF] px-6 py-16 sm:py-20 lg:py-24"
+              className="scroll-mt-32 border-t border-[#161412]/10 bg-[#FFFFFF] px-4 py-16 sm:px-8 sm:py-20 lg:px-10 lg:py-24"
             >
-              <div className="mx-auto max-w-6xl">
+              <div className="mx-auto max-w-[1600px]">
                 <div className="mb-10 flex flex-col items-center text-center sm:mb-12">
                   <p className="text-[10px] font-medium uppercase tracking-[0.3em] text-[#7D633A]">
                     Bespoke Bridal
@@ -402,14 +402,14 @@ export default function LandingPage() {
                   </p>
                 </div>
 
-                <div className="grid grid-cols-1 gap-8 md:grid-cols-3 md:items-start">
+                <div className="grid grid-cols-1 gap-8 md:grid-cols-3 md:items-start md:gap-5">
                   {bridalCards.map((item, idx) => (
                     <Link
                       key={item.key}
                       to={item.to}
                       className={`group block ${idx === 1 ? "md:mt-10" : ""}`}
                     >
-                      <div className="aspect-[3/4] overflow-hidden bg-[#F6F5F3]">
+                      <div className="aspect-[2/3] overflow-hidden bg-[#F6F5F3]">
                         <img
                           src={item.image}
                           alt={item.title}
@@ -448,12 +448,12 @@ export default function LandingPage() {
               </div>
             </section>
 
-            {/* 3D. ATELIER ARCHIVE — Dark Heritage & Milestones Contrast Band */}
+            {/* 3D. ATELIER ARCHIVE — Wide Dark Heritage & Milestones Contrast Band */}
             <section
               id="landing-archive"
-              className="scroll-mt-32 bg-[#161412] px-6 py-16 text-[#FFFFFF] sm:py-20 lg:py-24"
+              className="scroll-mt-32 bg-[#161412] px-4 py-16 text-[#FFFFFF] sm:px-8 sm:py-20 lg:px-10 lg:py-24"
             >
-              <div className="mx-auto max-w-7xl">
+              <div className="mx-auto max-w-[1600px]">
                 <div className="mb-10 flex flex-col justify-between gap-4 border-b border-[#FFFFFF]/15 pb-6 sm:flex-row sm:items-end">
                   <div>
                     <p className="text-[10px] font-medium uppercase tracking-[0.3em] text-[#C9B28A]">
@@ -472,7 +472,7 @@ export default function LandingPage() {
                 </div>
 
                 <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
-                  <div className="grid grid-cols-3 gap-3 lg:col-span-6 lg:items-start">
+                  <div className="grid grid-cols-3 gap-3 lg:col-span-7 lg:items-start">
                     {archiveImages.map((src, idx) => (
                       <Link
                         key={`archive-visual-${idx}`}
@@ -490,7 +490,7 @@ export default function LandingPage() {
                     ))}
                   </div>
 
-                  <div className="divide-y divide-[#FFFFFF]/15 lg:col-span-6">
+                  <div className="divide-y divide-[#FFFFFF]/15 lg:col-span-5">
                     {MILESTONES.map((milestone) => (
                       <div key={milestone.year} className="py-5 first:pt-0 last:pb-0">
                         <div className="flex items-baseline justify-between gap-4">
