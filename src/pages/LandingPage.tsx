@@ -155,7 +155,7 @@ export default function LandingPage() {
       {/* 2. STICKY CATEGORY JUMP BAR */}
       <nav
         aria-label="Atelier collections"
-        className="sticky top-16 z-30 border-b border-[#161412]/10 bg-[#FFFFFF] sm:top-20"
+        className="sticky top-16 z-30 border-b border-[#161412]/10 bg-[#FFFFFF] [transform:translate3d(0,0,0)] sm:top-20"
       >
         <div
           ref={subheaderScrollRef}

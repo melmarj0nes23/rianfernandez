@@ -120,7 +120,7 @@ export default function BridalPage() {
       {/* 2. STICKY SILHOUETTE JUMP BAR */}
       <nav
         aria-label="Bridal silhouettes"
-        className="sticky top-16 z-30 border-b border-[#161412]/10 bg-[#FFFFFF] sm:top-20"
+        className="sticky top-16 z-30 border-b border-[#161412]/10 bg-[#FFFFFF] [transform:translate3d(0,0,0)] sm:top-20"
       >
         <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 px-4 py-3.5 sm:gap-12 sm:py-4">
           {BRIDAL_SECTIONS.map((sec) => (
