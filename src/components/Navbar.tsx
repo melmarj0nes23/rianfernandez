@@ -35,7 +35,7 @@ export default function Navbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-[#161412]/10 bg-[#FFFFFF]/95 backdrop-blur-md">
+      <header className="sticky top-0 z-40 border-b border-[#161412]/10 bg-[#FFFFFF]">
         <div className="grid h-16 w-full grid-cols-[1fr_auto_1fr] items-center px-4 sm:h-20 sm:px-8 lg:px-12">
           {/* Left: Slide-out Menu Drawer Trigger */}
           <div className="flex items-center justify-self-start">

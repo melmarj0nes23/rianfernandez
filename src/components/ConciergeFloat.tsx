@@ -52,7 +52,7 @@ export default function ConciergeFloat() {
     let timer: number | undefined;
     const onScroll = () => {
       if (window.innerWidth >= 768 || open) return;
-      setHiddenOnMobileScroll(true);
+      setHiddenOnMobileScroll((prev) => (prev ? prev : true));
       if (timer) window.clearTimeout(timer);
       timer = window.setTimeout(() => {
         setHiddenOnMobileScroll(false);
@@ -71,12 +71,12 @@ export default function ConciergeFloat() {
   return (
     <div
       aria-hidden={inHeroSection}
-      className={`fixed bottom-5 right-5 z-30 flex flex-col items-end gap-2.5 transition-all duration-300 ${
+      className={`fixed bottom-5 right-5 z-30 flex flex-col items-end gap-2.5 transition-opacity duration-300 ${
         inHeroSection
-          ? "pointer-events-none translate-y-3 opacity-0"
+          ? "pointer-events-none opacity-0"
           : hiddenOnMobileScroll && !open
-            ? "pointer-events-none translate-y-3 opacity-0 md:pointer-events-auto md:translate-y-0 md:opacity-100"
-            : "translate-y-0 opacity-100"
+            ? "pointer-events-none opacity-0 md:pointer-events-auto md:opacity-100"
+            : "opacity-100"
       }`}
     >
       {open && (
@@ -135,7 +135,7 @@ export default function ConciergeFloat() {
         onClick={() => setOpen(!open)}
         aria-expanded={open}
         aria-label="Open Atelier Concierge"
-        className="flex items-center gap-2.5 border border-[#161412]/20 bg-[#FFFFFF]/95 px-4 py-2.5 text-[10px] font-medium uppercase tracking-[0.22em] text-[#161412] shadow-md backdrop-blur-md transition-all hover:border-[#7D633A] hover:bg-[#161412] hover:text-[#FFFFFF]"
+        className="flex items-center gap-2.5 border border-[#161412]/20 bg-[#FFFFFF] px-4 py-2.5 text-[10px] font-medium uppercase tracking-[0.22em] text-[#161412] shadow-md transition-colors hover:border-[#7D633A] hover:bg-[#161412] hover:text-[#FFFFFF]"
       >
         <span className="h-2 w-2 rounded-full bg-[#7D633A]" />
         <span>Atelier Concierge</span>

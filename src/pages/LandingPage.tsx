@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { LineCategory, getCreationSlug } from "@/data/collections";
 import { useAtelier } from "@/context/AtelierContext";
@@ -75,6 +75,18 @@ const LANDING_SECTIONS: {
 export default function LandingPage() {
   const { creations, landingConfig } = useAtelier();
   const [activeSection, setActiveSection] = useState<string>("landing-rtw");
+  const subheaderScrollRef = useRef<HTMLDivElement>(null);
+  const tabButtonRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+
+  useEffect(() => {
+    const container = subheaderScrollRef.current;
+    const btn = tabButtonRefs.current[activeSection];
+    if (!container || !btn) return;
+    if (container.scrollWidth <= container.clientWidth) return;
+    const targetLeft =
+      btn.offsetLeft - container.clientWidth / 2 + btn.clientWidth / 2;
+    container.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
+  }, [activeSection]);
 
   useEffect(() => {
     const els = LANDING_SECTIONS.map((s) =>
@@ -143,17 +155,23 @@ export default function LandingPage() {
       {/* 2. STICKY CATEGORY JUMP BAR */}
       <nav
         aria-label="Atelier collections"
-        className="sticky top-16 z-30 border-b border-[#161412]/10 bg-[#FFFFFF]/95 backdrop-blur-md sm:top-20"
+        className="sticky top-16 z-30 border-b border-[#161412]/10 bg-[#FFFFFF] sm:top-20"
       >
-        <div className="no-scrollbar flex flex-nowrap items-center justify-start gap-6 overflow-x-auto px-4 py-3.5 sm:justify-center sm:gap-12 sm:overflow-visible sm:py-4">
+        <div
+          ref={subheaderScrollRef}
+          className="no-scrollbar flex flex-nowrap items-center justify-start gap-6 overflow-x-auto px-4 py-3.5 sm:justify-center sm:gap-12 sm:overflow-visible sm:py-4"
+        >
           {LANDING_SECTIONS.map((sec) => (
             <button
               key={sec.id}
+              ref={(el) => {
+                tabButtonRefs.current[sec.id] = el;
+              }}
               type="button"
               onClick={() => scrollToSection(sec.id)}
               className={`shrink-0 whitespace-nowrap pb-0.5 text-[10px] uppercase tracking-[0.24em] transition-colors sm:text-[11px] ${
                 activeSection === sec.id
-                  ? "border-b border-[#161412] font-medium text-[#161412]"
+                  ? "border-b border-[#161412] text-[#161412]"
                   : "text-[#4A443E] hover:text-[#161412]"
               }`}
             >
