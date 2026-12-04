@@ -373,7 +373,7 @@ export default function LandingPage() {
               </div>
             </section>
 
-            {/* 3D. ATELIER COUTURE — Mirrored Asymmetric Split on Warm Stone (Text Right) */}
+            {/* 3D. ATELIER ARCHIVE — Mirrored Asymmetric Split on Warm Stone (Text Right) */}
             <section
               id="landing-archive"
               className="scroll-mt-20 border-t border-[#161412]/10 bg-[#F6F5F3] px-4 py-12 sm:px-8 md:flex md:min-h-[calc(100svh-5rem)] md:flex-col md:justify-center md:py-6 lg:px-10 lg:py-8"
@@ -384,7 +384,7 @@ export default function LandingPage() {
                     Past Collections &amp; Archival Studies
                   </p>
                   <h2 className="mt-2.5 font-editorial text-3xl font-normal text-[#161412] sm:text-4xl lg:text-5xl">
-                    Atelier Couture
+                    Atelier Archive
                   </h2>
                   <p className="mt-3 text-xs leading-relaxed text-[#4A443E] sm:text-sm">
                     Past-season couture, bespoke bridal studies, and rare
@@ -395,7 +395,7 @@ export default function LandingPage() {
                     className="mt-6 inline-block border-b border-[#161412] pb-1 text-[10px] uppercase tracking-[0.26em] text-[#161412] transition-colors hover:border-[#7D633A] hover:text-[#7D633A]"
                   >
                     {archiveItems.length > 0
-                      ? `View All ${archiveItems.length} Atelier Couture ${
+                      ? `View All ${archiveItems.length} Atelier Archive ${
                           archiveItems.length === 1 ? "Look" : "Looks"
                         }`
                       : "Explore Atelier Archive"}

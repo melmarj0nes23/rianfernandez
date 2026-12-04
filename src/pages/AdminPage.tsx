@@ -707,7 +707,7 @@ export default function AdminPage() {
                       <option value="couture">Haute Couture</option>
                       <option value="bridal">Bridal Couture</option>
                       <option value="rtw">Ready-to-Wear</option>
-                      <option value="archive">Atelier Couture (Archive)</option>
+                      <option value="archive">Atelier Archive</option>
                     </select>
                   </div>
                   <div>
@@ -1109,7 +1109,7 @@ export default function AdminPage() {
                 ],
               },
               archive: {
-                name: "Atelier Couture",
+                name: "Atelier Archive",
                 cards: ["Past Couture Study", "Archival Bridal Edition", "Capsule Presentation"],
                 defaults: [
                   "/images/hero-couture.jpg",
