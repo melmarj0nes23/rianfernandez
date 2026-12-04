@@ -1,125 +1,12 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
 import { Link } from "react-router-dom";
-import {
-  LineCategory,
-  formatPrice,
-  getCreationSlug,
-} from "@/data/collections";
+import { formatPrice, getCreationSlug } from "@/data/collections";
 import { useAtelier } from "@/context/AtelierContext";
-
-type LandingCategoryKey = "rtw" | "couture" | "bridal" | "archive";
-
-const LANDING_SECTIONS: {
-  key: LandingCategoryKey;
-  line: LineCategory;
-  id: string;
-  label: string;
-  to: string;
-  ctaFallback: string;
-  fallbacks: string[];
-}[] = [
-  {
-    key: "rtw",
-    line: "rtw",
-    id: "landing-rtw",
-    label: "Ready-to-Wear",
-    to: "/ready-to-wear",
-    ctaFallback: "Explore Ready-to-Wear",
-    fallbacks: [
-      "/images/hero-couture.jpg",
-      "/images/pageant-crown.jpg",
-      "/images/bridal-editorial.jpg",
-      "/images/hero-couture.jpg",
-    ],
-  },
-  {
-    key: "couture",
-    line: "couture",
-    id: "landing-couture",
-    label: "Haute Couture",
-    to: "/haute-couture",
-    ctaFallback: "Explore Haute Couture",
-    fallbacks: [
-      "/images/hero-couture.jpg",
-      "/images/pageant-crown.jpg",
-      "/images/bridal-editorial.jpg",
-      "/images/hero-couture.jpg",
-    ],
-  },
-  {
-    key: "bridal",
-    line: "bridal",
-    id: "landing-bridal",
-    label: "Bridal Couture",
-    to: "/bridal",
-    ctaFallback: "Explore Bridal Couture",
-    fallbacks: [
-      "/images/bridal-editorial.jpg",
-      "/images/hero-couture.jpg",
-      "/images/bridal-editorial.jpg",
-      "/images/hero-couture.jpg",
-    ],
-  },
-  {
-    key: "archive",
-    line: "archive",
-    id: "landing-archive",
-    label: "Atelier Archive",
-    to: "/atelier-archive",
-    ctaFallback: "Explore Atelier Archive",
-    fallbacks: [
-      "/images/hero-couture.jpg",
-      "/images/bridal-editorial.jpg",
-      "/images/pageant-crown.jpg",
-      "/images/hero-couture.jpg",
-    ],
-  },
-];
 
 export default function LandingPage() {
   const { creations, landingConfig, currency } = useAtelier();
-  const [activeSection, setActiveSection] = useState<string>("landing-rtw");
-  const [subheaderPinned, setSubheaderPinned] = useState(false);
-
-  useEffect(() => {
-    const heroEl = document.getElementById("landing-hero");
-    if (!heroEl) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        setSubheaderPinned(!entry.isIntersecting);
-      },
-      { threshold: 0, rootMargin: "-80px 0px 0px 0px" }
-    );
-
-    observer.observe(heroEl);
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    const els = LANDING_SECTIONS.map((s) =>
-      document.getElementById(s.id)
-    ).filter((el): el is HTMLElement => Boolean(el));
-    if (els.length === 0) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (visible?.target.id) {
-          setActiveSection(visible.target.id);
-        }
-      },
-      { rootMargin: "-25% 0px -45% 0px", threshold: [0.1, 0.35, 0.6] }
-    );
-
-    els.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, []);
 
   const scrollToSection = (id: string) => {
-    setActiveSection(id);
     const el = document.getElementById(id);
     if (el) {
       el.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -160,36 +47,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* 2. DESKTOP-ONLY SUBHEADER JUMP BAR (hidden on mobile) */}
-      <div className="hidden h-[52px] md:block">
-        <nav
-          aria-label="Atelier collections"
-          className={`border-b border-[#161412]/10 bg-[#FFFFFF] [transform:translate3d(0,0,0)] ${
-            subheaderPinned
-              ? "fixed inset-x-0 top-20 z-30"
-              : "relative z-30"
-          }`}
-        >
-          <div className="flex items-center justify-center gap-12 px-4 py-4">
-            {LANDING_SECTIONS.map((sec) => (
-              <button
-                key={sec.id}
-                type="button"
-                onClick={() => scrollToSection(sec.id)}
-                className={`whitespace-nowrap pb-0.5 text-[11px] uppercase tracking-[0.24em] transition-colors ${
-                  activeSection === sec.id
-                    ? "border-b border-[#161412] text-[#161412]"
-                    : "text-[#4A443E] hover:text-[#161412]"
-                }`}
-              >
-                {sec.label}
-              </button>
-            ))}
-          </div>
-        </nav>
-      </div>
-
-      {/* 3. DISTINCT EDITORIAL CATEGORY SECTIONS */}
+      {/* 2. DISTINCT EDITORIAL CATEGORY SECTIONS */}
       {(() => {
         const rtwItems = creations.filter((c) => c.line === "rtw");
         const coutureItems = creations.filter((c) => c.line === "couture");
@@ -326,9 +184,9 @@ export default function LandingPage() {
             {/* 3A. READY-TO-WEAR — Viewport-Fitted 3-Column Curated Lookbook */}
             <section
               id="landing-rtw"
-              className="scroll-mt-[8.25rem] bg-[#FFFFFF] px-4 py-12 sm:px-8 md:flex md:min-h-[calc(100svh-8.25rem)] md:flex-col md:justify-center md:py-6 lg:px-10 lg:py-8"
+              className="scroll-mt-20 bg-[#FFFFFF] px-4 py-12 sm:px-8 md:flex md:min-h-[calc(100svh-5rem)] md:flex-col md:justify-center md:py-6 lg:px-10 lg:py-8"
             >
-              <div className="mx-auto w-full max-w-[1600px] md:max-w-[min(1600px,calc((100svh-21rem)*2))]">
+              <div className="mx-auto w-full max-w-[1600px] md:max-w-[min(1600px,calc((100svh-17.75rem)*2))]">
                 <div className="mb-6 flex flex-col items-center text-center md:mb-6">
                   <p className="text-[10px] font-medium uppercase tracking-[0.3em] text-[#7D633A]">
                     Seasonal Capsule
@@ -393,9 +251,9 @@ export default function LandingPage() {
             {/* 3B. HAUTE COUTURE — Viewport-Fitted Asymmetric Flagship Split on Warm Stone */}
             <section
               id="landing-couture"
-              className="scroll-mt-[8.25rem] border-t border-[#161412]/10 bg-[#F6F5F3] px-4 py-12 sm:px-8 md:flex md:min-h-[calc(100svh-8.25rem)] md:flex-col md:justify-center md:py-6 lg:px-10 lg:py-8"
+              className="scroll-mt-20 border-t border-[#161412]/10 bg-[#F6F5F3] px-4 py-12 sm:px-8 md:flex md:min-h-[calc(100svh-5rem)] md:flex-col md:justify-center md:py-6 lg:px-10 lg:py-8"
             >
-              <div className="mx-auto grid w-full max-w-[1600px] grid-cols-1 items-center gap-8 lg:max-w-[min(1600px,calc((100svh-14rem)*2.66))] lg:grid-cols-12 lg:gap-10">
+              <div className="mx-auto grid w-full max-w-[1600px] grid-cols-1 items-center gap-8 lg:max-w-[min(1600px,calc((100svh-10.75rem)*2.66))] lg:grid-cols-12 lg:gap-10">
                 <div className="lg:col-span-3">
                   <p className="text-[10px] font-medium uppercase tracking-[0.3em] text-[#7D633A]">
                     Flagship Salon · By Commission
@@ -450,9 +308,9 @@ export default function LandingPage() {
             {/* 3C. BRIDAL COUTURE — Viewport-Fitted Staggered 3-Column Triptych */}
             <section
               id="landing-bridal"
-              className="scroll-mt-[8.25rem] border-t border-[#161412]/10 bg-[#FFFFFF] px-4 py-12 sm:px-8 md:flex md:min-h-[calc(100svh-8.25rem)] md:flex-col md:justify-center md:py-6 lg:px-10 lg:py-8"
+              className="scroll-mt-20 border-t border-[#161412]/10 bg-[#FFFFFF] px-4 py-12 sm:px-8 md:flex md:min-h-[calc(100svh-5rem)] md:flex-col md:justify-center md:py-6 lg:px-10 lg:py-8"
             >
-              <div className="mx-auto w-full max-w-[1600px] md:max-w-[min(1600px,calc((100svh-22.5rem)*2))]">
+              <div className="mx-auto w-full max-w-[1600px] md:max-w-[min(1600px,calc((100svh-19.25rem)*2))]">
                 <div className="mb-6 flex flex-col items-center text-center md:mb-6">
                   <p className="text-[10px] font-medium uppercase tracking-[0.3em] text-[#7D633A]">
                     Bespoke Bridal
@@ -514,9 +372,9 @@ export default function LandingPage() {
             {/* 3D. ATELIER ARCHIVE — Viewport-Fitted Dark Archival Vault Band */}
             <section
               id="landing-archive"
-              className="scroll-mt-[8.25rem] bg-[#161412] px-4 py-12 text-[#FFFFFF] sm:px-8 md:flex md:min-h-[calc(100svh-8.25rem)] md:flex-col md:justify-center md:py-6 lg:px-10 lg:py-8"
+              className="scroll-mt-20 bg-[#161412] px-4 py-12 text-[#FFFFFF] sm:px-8 md:flex md:min-h-[calc(100svh-5rem)] md:flex-col md:justify-center md:py-6 lg:px-10 lg:py-8"
             >
-              <div className="mx-auto w-full max-w-[1600px] md:max-w-[min(1600px,calc((100svh-21rem)*2))]">
+              <div className="mx-auto w-full max-w-[1600px] md:max-w-[min(1600px,calc((100svh-17.75rem)*2))]">
                 <div className="mb-6 flex flex-col justify-between gap-3 border-b border-[#FFFFFF]/15 pb-4 sm:flex-row sm:items-end">
                   <div>
                     <p className="text-[10px] font-medium uppercase tracking-[0.3em] text-[#C9B28A]">
