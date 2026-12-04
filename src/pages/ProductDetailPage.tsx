@@ -143,6 +143,9 @@ export default function ProductDetailPage({
                 <img
                   src={angle.url}
                   alt={`${creation.title} — ${angle.label}`}
+                  loading={idx === 0 ? "eager" : "lazy"}
+                  decoding={idx === 0 ? "sync" : "async"}
+                  fetchPriority={idx === 0 ? "high" : "auto"}
                   className={`h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03] ${
                     idx === 0 ? creation.imagePosition || "object-top" : "object-top"
                   }`}
@@ -162,6 +165,8 @@ export default function ProductDetailPage({
               <img
                 src={currentImage}
                 alt={`${creation.title} — ${angles[activeAngleIdx]?.label || "Front"}`}
+                fetchPriority="high"
+                decoding="sync"
                 className={`h-full w-full object-cover ${
                   activeAngleIdx === 0
                     ? creation.imagePosition || "object-top"
@@ -185,6 +190,8 @@ export default function ProductDetailPage({
                     <img
                       src={angle.url}
                       alt={angle.label}
+                      loading="lazy"
+                      decoding="async"
                       className="h-full w-full object-cover object-top"
                     />
                   </button>
@@ -389,6 +396,8 @@ export default function ProductDetailPage({
                   <img
                     src={item.image}
                     alt={item.title}
+                    loading="lazy"
+                    decoding="async"
                     className={`h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 ${
                       item.imagePosition || "object-center"
                     }`}

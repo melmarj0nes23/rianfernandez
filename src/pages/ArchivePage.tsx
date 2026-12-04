@@ -59,6 +59,8 @@ export default function ArchivePage() {
                     <img
                       src={m.image}
                       alt={m.title}
+                      loading="lazy"
+                      decoding="async"
                       className="h-24 w-18 shrink-0 object-cover object-top bg-[#F6F5F3]"
                     />
                   )}
@@ -73,6 +75,8 @@ export default function ArchivePage() {
             <img
               src={archiveConfig.coverImage}
               alt="Midnight Sovereign Crown Archive"
+              fetchPriority="high"
+              decoding="sync"
               className="h-full w-full object-cover object-top"
             />
           </div>
@@ -95,6 +99,8 @@ export default function ArchivePage() {
                 <img
                   src={item.image}
                   alt={item.title}
+                  loading="lazy"
+                  decoding="async"
                   className={`h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 ${
                     item.imagePosition || "object-center"
                   }`}

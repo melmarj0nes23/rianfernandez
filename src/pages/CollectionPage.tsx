@@ -186,6 +186,8 @@ export default function CollectionPage({
                 <img
                   src={item.image}
                   alt={item.title}
+                  loading="lazy"
+                  decoding="async"
                   className={`h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 ${
                     item.imagePosition || "object-center"
                   }`}
@@ -194,6 +196,8 @@ export default function CollectionPage({
                   <img
                     src={item.sideImage || item.backImage}
                     alt={`${item.title} alternate angle`}
+                    loading="lazy"
+                    decoding="async"
                     className="absolute inset-0 h-full w-full object-cover object-top opacity-0 transition-opacity duration-500 group-hover:opacity-100"
                   />
                 )}

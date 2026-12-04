@@ -113,6 +113,8 @@ export default function BridalPage() {
         <img
           src={bridalConfig.heroImage || "/images/bridal-editorial.jpg"}
           alt="Rian Fernandez Bridal Couture"
+          fetchPriority="high"
+          decoding="sync"
           className="absolute inset-0 h-full w-full object-cover object-top"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#161412]/75 via-[#161412]/25 to-transparent" />
@@ -209,6 +211,8 @@ export default function BridalPage() {
                     <img
                       src={card.image}
                       alt={card.alt}
+                      loading="lazy"
+                      decoding="async"
                       className={`h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 ${card.pos}`}
                     />
                   </Link>
