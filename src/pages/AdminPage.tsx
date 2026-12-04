@@ -461,7 +461,7 @@ export default function AdminPage() {
   };
 
   return (
-    <main className="mx-auto max-w-[1480px] px-6 pt-8 pb-16 lg:px-12 lg:pt-12 lg:pb-20">
+    <main className="mx-auto max-w-[1480px] px-4 pt-6 pb-16 sm:px-6 sm:pt-8 lg:px-12 lg:pt-12 lg:pb-20">
       {/* Admin Header */}
       <div className="flex flex-col justify-between gap-6 border-b border-[#161412]/10 pb-8 sm:flex-row sm:items-end">
         <div>
@@ -656,7 +656,7 @@ export default function AdminPage() {
           </div>
           <form
             onSubmit={handleAddCreation}
-            className="border border-[#161412]/12 bg-[#FFFFFF] p-7 sm:p-10 space-y-8"
+            className="-mx-4 space-y-8 border-y border-[#161412]/12 bg-[#FFFFFF] px-4 py-6 sm:mx-0 sm:border sm:p-10"
           >
             <div className="flex items-center justify-between border-b border-[#161412]/10 pb-4">
               <div>
@@ -948,7 +948,7 @@ export default function AdminPage() {
       {activeTab === "landing" && (
         <form onSubmit={handleSaveLanding} className="mt-10 space-y-10">
           {/* 1. Hero Section */}
-          <div className="grid grid-cols-1 gap-8 border border-[#161412]/12 bg-[#FFFFFF] p-7 sm:p-9 lg:grid-cols-12">
+          <div className="-mx-4 grid grid-cols-1 gap-8 border-y border-[#161412]/12 bg-[#FFFFFF] px-4 py-6 sm:mx-0 sm:border sm:p-9 lg:grid-cols-12">
             <div className="space-y-6 lg:col-span-7">
               <div className="border-b border-[#161412]/10 pb-4">
                 <p className="text-[10px] uppercase tracking-[0.26em] text-[#7D633A]">
@@ -1104,7 +1104,7 @@ export default function AdminPage() {
             };
 
             return (
-              <div className="border border-[#161412]/12 bg-[#FFFFFF] p-7 sm:p-9 space-y-6">
+              <div className="-mx-4 space-y-6 border-y border-[#161412]/12 bg-[#FFFFFF] px-4 py-6 sm:mx-0 sm:border sm:p-9">
                 <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#161412]/10 pb-4">
                   <div>
                     <p className="text-[10px] uppercase tracking-[0.26em] text-[#7D633A]">
@@ -1156,7 +1156,7 @@ export default function AdminPage() {
           })()}
 
           {/* 3. Private Atelier Invitation Section */}
-          <div className="space-y-6 border border-[#161412]/12 bg-[#FFFFFF] p-7 sm:p-9">
+          <div className="-mx-4 space-y-6 border-y border-[#161412]/12 bg-[#FFFFFF] px-4 py-6 sm:mx-0 sm:border sm:p-9">
             <div className="border-b border-[#161412]/10 pb-4">
               <p className="text-[10px] uppercase tracking-[0.26em] text-[#7D633A]">
                 Bottom Consultation Band
@@ -1246,7 +1246,7 @@ export default function AdminPage() {
       {/* TAB 2A: BRIDAL SHOWCASE EDITOR */}
       {activeTab === "bridal" && (
         <form onSubmit={handleSaveBridal} className="mt-10 space-y-10">
-          <div className="grid grid-cols-1 gap-8 border border-[#161412]/12 bg-[#FFFFFF] p-7 sm:p-9 lg:grid-cols-12">
+          <div className="-mx-4 grid grid-cols-1 gap-8 border-y border-[#161412]/12 bg-[#FFFFFF] px-4 py-6 sm:mx-0 sm:border sm:p-9 lg:grid-cols-12">
             <div className="space-y-6 lg:col-span-7">
               <div className="border-b border-[#161412]/10 pb-4">
                 <p className="text-[10px] uppercase tracking-[0.26em] text-[#7D633A]">
@@ -1365,7 +1365,7 @@ export default function AdminPage() {
             </div>
           </div>
 
-          <div className="border border-[#161412]/12 bg-[#FFFFFF] p-7 sm:p-9 space-y-6">
+          <div className="-mx-4 space-y-6 border-y border-[#161412]/12 bg-[#FFFFFF] px-4 py-6 sm:mx-0 sm:border sm:p-9">
             <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#161412]/10 pb-4">
               <div>
                 <p className="text-[10px] uppercase tracking-[0.26em] text-[#7D633A]">
@@ -1449,7 +1449,7 @@ export default function AdminPage() {
       {activeTab === "house" && (
         <form onSubmit={handleSaveHouse} className="mt-10 space-y-10">
           {/* Section A: The Atelier & Heritage (/atelier) */}
-          <div className="border border-[#161412]/12 bg-[#FFFFFF] p-7 sm:p-9 space-y-6">
+          <div className="-mx-4 space-y-6 border-y border-[#161412]/12 bg-[#FFFFFF] px-4 py-6 sm:mx-0 sm:border sm:p-9">
             <div className="border-b border-[#161412]/10 pb-4">
               <p className="text-[10px] uppercase tracking-[0.26em] text-[#7D633A]">
                 /atelier
@@ -1585,7 +1585,7 @@ export default function AdminPage() {
           </div>
 
           {/* Section B: Crowned Couture (/crowned-couture) */}
-          <div className="border border-[#161412]/12 bg-[#FFFFFF] p-7 sm:p-9 space-y-6">
+          <div className="-mx-4 space-y-6 border-y border-[#161412]/12 bg-[#FFFFFF] px-4 py-6 sm:mx-0 sm:border sm:p-9">
             <div className="border-b border-[#161412]/10 pb-4">
               <p className="text-[10px] uppercase tracking-[0.26em] text-[#7D633A]">
                 /crowned-couture · Note: Archival Creations grid pulls from Catalog where Season ≠ 2026–2027
@@ -1835,7 +1835,7 @@ export default function AdminPage() {
               setFilmVideoUrl("");
               setFilmSynopsis("");
             }}
-            className="border border-[#161412]/12 bg-[#FFFFFF] p-7 sm:p-9 lg:col-span-5 space-y-5"
+            className="-mx-4 space-y-5 border-y border-[#161412]/12 bg-[#FFFFFF] px-4 py-6 sm:mx-0 sm:border sm:p-9 lg:col-span-5"
           >
             <div className="flex items-center justify-between">
               <h2 className="font-editorial text-2xl text-[#161412]">
@@ -2019,7 +2019,7 @@ export default function AdminPage() {
 
       {/* TAB 4: USERS & ROLES */}
       {activeTab === "roles" && (
-        <div className="mt-10 border border-[#161412]/12 bg-[#FFFFFF] p-8">
+        <div className="-mx-4 mt-10 border-y border-[#161412]/12 bg-[#FFFFFF] px-4 py-6 sm:mx-0 sm:border sm:p-8">
           <div className="flex items-center justify-between border-b border-[#161412]/10 pb-4">
             <h2 className="font-editorial text-3xl text-[#161412]">
               Client &amp; Administrator Roles
@@ -2139,7 +2139,7 @@ export default function AdminPage() {
                 .map((inq) => (
                   <div
                     key={inq.id}
-                    className="border border-[#161412]/12 bg-[#FFFFFF] p-6"
+                    className="-mx-4 border-y border-[#161412]/12 bg-[#FFFFFF] px-4 py-5 sm:mx-0 sm:border sm:p-6"
                   >
                     <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#161412]/10 pb-4">
                       <div>
@@ -2318,7 +2318,7 @@ export default function AdminPage() {
         <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-12">
           <form
             onSubmit={handleSendNewsletter}
-            className="border border-[#161412]/12 bg-[#FFFFFF] p-8 space-y-5 lg:col-span-7"
+            className="-mx-4 space-y-5 border-y border-[#161412]/12 bg-[#FFFFFF] px-4 py-6 sm:mx-0 sm:border sm:p-8 lg:col-span-7"
           >
             <h2 className="font-editorial text-3xl text-[#161412]">
               Compose Inner Circle Dispatch
@@ -2373,7 +2373,7 @@ export default function AdminPage() {
             </button>
           </form>
 
-          <div className="border border-[#161412]/12 bg-[#FFFFFF] p-8 lg:col-span-5">
+          <div className="-mx-4 border-y border-[#161412]/12 bg-[#FFFFFF] px-4 py-6 sm:mx-0 sm:border sm:p-8 lg:col-span-5">
             <p className="text-[10px] uppercase tracking-[0.26em] text-[#A6895B]">
               Audience
             </p>
