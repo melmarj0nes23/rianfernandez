@@ -216,7 +216,7 @@ export default function LandingPage() {
             title: "Atelier Silhouette Study",
             subtitle: "Bespoke hand-draped couture commission",
             to: "/haute-couture",
-            pos: "object-center",
+            pos: "object-[50%_20%]",
           };
         });
 
@@ -232,11 +232,14 @@ export default function LandingPage() {
               pos: match.imagePosition || "object-top",
             };
           }
+          const configuredBridal = landingConfig.showcaseImages?.bridal?.[idx];
+          const fallbackBridalImage =
+            configuredBridal && configuredBridal !== bridalItems[0]?.image
+              ? configuredBridal
+              : "/images/pageant-crown.jpg";
           return {
             key: `bridal-fallback-${idx}`,
-            image:
-              landingConfig.showcaseImages?.bridal?.[idx] ||
-              "/images/pageant-crown.jpg",
+            image: fallbackBridalImage,
             title: "Bespoke Bridal Fittings",
             subtitle: "Custom cathedral veil & silhouette study",
             to: "/bridal",
