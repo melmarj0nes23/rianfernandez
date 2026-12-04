@@ -173,7 +173,7 @@ export default function LandingPage() {
             {/* 3A. READY-TO-WEAR — Viewport-Fitted 3-Column Curated Lookbook */}
             <section
               id="landing-rtw"
-              className="scroll-mt-20 bg-[#FFFFFF] px-4 py-12 sm:px-8 md:flex md:min-h-[calc(100svh-5rem)] md:flex-col md:justify-center md:py-6 lg:px-10 lg:py-8"
+              className="scroll-mt-20 bg-[#FFFFFF] px-4 py-12 sm:px-8 sm:py-14 lg:flex lg:min-h-[calc(100svh-5rem)] lg:flex-col lg:justify-center lg:px-10 lg:py-8"
             >
               <div className="mx-auto w-full max-w-[1600px] md:max-w-[min(1600px,calc((100svh-14.5rem)*2))]">
                 <div className="mb-6 flex flex-col items-center text-center md:mb-6">
@@ -230,7 +230,7 @@ export default function LandingPage() {
             {/* 3B. HAUTE COUTURE — Viewport-Fitted Asymmetric Flagship Split on Warm Stone */}
             <section
               id="landing-couture"
-              className="scroll-mt-20 border-t border-[#161412]/10 bg-[#F6F5F3] px-4 py-12 sm:px-8 md:flex md:min-h-[calc(100svh-5rem)] md:flex-col md:justify-center md:py-6 lg:px-10 lg:py-8"
+              className="scroll-mt-20 border-t border-[#161412]/10 bg-[#F6F5F3] px-4 py-12 sm:px-8 sm:py-14 lg:flex lg:min-h-[calc(100svh-5rem)] lg:flex-col lg:justify-center lg:px-10 lg:py-8"
             >
               <div className="mx-auto grid w-full max-w-[1600px] grid-cols-1 items-center gap-8 lg:max-w-[min(1600px,calc((100svh-10.75rem)*2.66))] lg:grid-cols-12 lg:gap-10">
                 <div className="text-center lg:col-span-3 lg:text-left">
@@ -282,7 +282,7 @@ export default function LandingPage() {
             {/* 3C. BRIDAL COUTURE — Viewport-Fitted Staggered 3-Column Triptych */}
             <section
               id="landing-bridal"
-              className="scroll-mt-20 border-t border-[#161412]/10 bg-[#FFFFFF] px-4 py-12 sm:px-8 md:flex md:min-h-[calc(100svh-5rem)] md:flex-col md:justify-center md:py-6 lg:px-10 lg:py-8"
+              className="scroll-mt-20 border-t border-[#161412]/10 bg-[#FFFFFF] px-4 py-12 sm:px-8 sm:py-14 lg:flex lg:min-h-[calc(100svh-5rem)] lg:flex-col lg:justify-center lg:px-10 lg:py-8"
             >
               <div className="mx-auto w-full max-w-[1600px] md:max-w-[min(1600px,calc((100svh-16rem)*2))]">
                 <div className="mb-6 flex flex-col items-center text-center md:mb-6">
@@ -340,7 +340,7 @@ export default function LandingPage() {
             {/* 3D. ATELIER ARCHIVE — Mirrored Asymmetric Split on Warm Stone (Text Right) */}
             <section
               id="landing-archive"
-              className="scroll-mt-20 border-t border-[#161412]/10 bg-[#F6F5F3] px-4 py-12 sm:px-8 md:flex md:min-h-[calc(100svh-5rem)] md:flex-col md:justify-center md:py-6 lg:px-10 lg:py-8"
+              className="scroll-mt-20 border-t border-[#161412]/10 bg-[#F6F5F3] px-4 py-12 sm:px-8 sm:py-14 lg:flex lg:min-h-[calc(100svh-5rem)] lg:flex-col lg:justify-center lg:px-10 lg:py-8"
             >
               <div className="mx-auto grid w-full max-w-[1600px] grid-cols-1 items-center gap-8 lg:max-w-[min(1600px,calc((100svh-10.75rem)*2.66))] lg:grid-cols-12 lg:gap-10">
                 <div className="text-center lg:order-2 lg:col-span-3 lg:text-left">
@@ -391,7 +391,7 @@ export default function LandingPage() {
             {/* 3E. CROWNED ATELIER — Dark Heritage & Milestones Contrast Band */}
             <section
               id="landing-crowned"
-              className="scroll-mt-20 bg-[#161412] px-4 py-12 text-[#FFFFFF] sm:px-8 md:flex md:min-h-[calc(100svh-5rem)] md:flex-col md:justify-center md:py-6 lg:px-10 lg:py-8"
+              className="scroll-mt-20 bg-[#161412] px-4 py-12 text-[#FFFFFF] sm:px-8 sm:py-14 lg:flex lg:min-h-[calc(100svh-5rem)] lg:flex-col lg:justify-center lg:px-10 lg:py-8"
             >
               <div className="mx-auto w-full max-w-[1600px]">
                 <div className="mb-6 flex flex-col items-center justify-between gap-3 border-b border-[#FFFFFF]/15 pb-4 text-center sm:flex-row sm:items-end sm:text-left lg:mb-8">
