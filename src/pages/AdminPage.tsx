@@ -2296,7 +2296,12 @@ export default function AdminPage() {
                             Preferred Atelier
                           </span>
                           <span className="mt-1 block text-[#161412]">
-                            {inq.salon}
+                            {{
+                              makati: "Makati Atelier",
+                              pangasinan: "Alcala Atelier",
+                              alcala: "Alcala Atelier",
+                              virtual: "Virtual Consultation",
+                            }[inq.salon.toLowerCase()] || inq.salon}
                           </span>
                         </div>
                       )}

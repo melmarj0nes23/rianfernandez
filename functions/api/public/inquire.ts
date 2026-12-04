@@ -20,6 +20,24 @@ interface Env {
 
 const ATELIER_NOTIFICATION_EMAIL = "rianfernandez888@gmail.com";
 
+const ATELIER_DISPLAY_NAMES: Record<string, string> = {
+  makati: "Makati Atelier",
+  pangasinan: "Alcala Atelier",
+  alcala: "Alcala Atelier",
+  virtual: "Virtual Consultation",
+};
+
+function formatAtelierLabel(raw?: string): string {
+  const key = (raw || "").trim().toLowerCase();
+  return ATELIER_DISPLAY_NAMES[key] || (raw || "").trim();
+}
+
+function createReferenceCode(): string {
+  const year = new Date().getFullYear();
+  const suffix = Math.random().toString(36).slice(2, 6).toUpperCase();
+  return `RF-${year}-${suffix}`;
+}
+
 export const onRequestPost = async ({
   request,
   env,
@@ -66,11 +84,11 @@ export const onRequestPost = async ({
     )`
   ).run();
 
-  const id = `inq-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+  const id = createReferenceCode();
   const now = Date.now();
   const payload = {
     clientPhone: (body.clientPhone || "").trim(),
-    salon: body.salon || "",
+    salon: formatAtelierLabel(body.salon),
     inquiryType: body.inquiryType || "",
     preferredDate: body.preferredDate || "",
     notes: (body.notes || "").trim(),
