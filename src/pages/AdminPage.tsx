@@ -461,25 +461,52 @@ export default function AdminPage() {
   };
 
   return (
-    <main className="mx-auto max-w-[1480px] px-4 pt-6 pb-16 sm:px-6 sm:pt-8 lg:px-12 lg:pt-12 lg:pb-20">
-      {/* Admin Header */}
-      <div className="flex flex-col justify-between gap-6 border-b border-[#161412]/10 pb-8 sm:flex-row sm:items-end">
-        <div>
-          <p className="text-xs font-medium tracking-wide text-[#A6895B]">
+    <div className="min-h-screen bg-[#F6F5F3] text-[#161412]">
+      {/* Dedicated Sticky Admin Top Bar (no storefront currency/bag/footer clutter) */}
+      <header className="sticky top-0 z-30 border-b border-[#161412]/12 bg-[#FFFFFF]">
+        <div className="mx-auto flex h-14 max-w-[1480px] items-center justify-between gap-4 px-4 sm:h-16 sm:px-6 lg:px-12">
+          <div className="flex items-center gap-3">
+            <Link
+              to="/admin/catalog"
+              className="flex items-center gap-2.5 text-sm font-semibold tracking-tight text-[#161412]"
+            >
+              <span className="flex h-7 w-7 items-center justify-center rounded bg-[#161412] text-xs font-semibold tracking-wider text-[#FFFFFF]">
+                RF
+              </span>
+              <span>Atelier Admin</span>
+            </Link>
+            <span className="hidden rounded bg-[#F6F5F3] px-2 py-0.5 text-[11px] font-medium text-[#7D633A] sm:inline-block">
+              House Portal
+            </span>
+          </div>
+
+          <div className="flex items-center gap-2 sm:gap-3">
+            <Link
+              to="/"
+              className="rounded-md border border-[#161412]/20 bg-[#FFFFFF] px-3 py-1.5 text-xs font-medium text-[#161412] transition-colors hover:border-[#161412] hover:bg-[#F6F5F3]"
+            >
+              View Storefront ↗
+            </Link>
+            <Link
+              to="/profile"
+              className="hidden rounded-md border border-[#161412]/20 bg-[#FFFFFF] px-3 py-1.5 text-xs font-medium text-[#4A443E] transition-colors hover:border-[#161412] hover:text-[#161412] sm:inline-block"
+            >
+              Client Dossier
+            </Link>
+          </div>
+        </div>
+      </header>
+
+      <main className="mx-auto max-w-[1480px] px-4 pt-6 pb-16 sm:px-6 sm:pt-8 lg:px-12 lg:pt-10 lg:pb-20">
+        {/* Admin Header */}
+        <div className="border-b border-[#161412]/10 pb-5">
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#7D633A]">
             Atelier Administration
           </p>
-          <h1 className="mt-3 text-2xl font-semibold tracking-tight text-[#161412] sm:text-3xl">
+          <h1 className="mt-1 text-2xl font-semibold tracking-tight text-[#161412] sm:text-3xl">
             House Management Portal
           </h1>
         </div>
-
-        <Link
-          to="/profile"
-          className="border border-[#161412]/20 px-5 py-2.5 text-xs font-medium tracking-wide text-[#161412] hover:border-[#A6895B]"
-        >
-          ← Client Dossier
-        </Link>
-      </div>
 
       {/* Editorial Clean-URL Tabs (1-tap scrollable pills on mobile, wrapped tabs on desktop) */}
       {(() => {
@@ -2397,6 +2424,7 @@ export default function AdminPage() {
           </div>
         </div>
       )}
-    </main>
+      </main>
+    </div>
   );
 }

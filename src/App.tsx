@@ -82,10 +82,16 @@ function AppShell() {
     navigate("/book-an-appointment");
   };
 
+  const isAdminRoute = pathname.startsWith("/admin");
+
   return (
-    <div className="min-h-screen flex flex-col bg-[#FFFFFF] text-[#161412]">
+    <div
+      className={`min-h-screen flex flex-col text-[#161412] ${
+        isAdminRoute ? "bg-[#F6F5F3]" : "bg-[#FFFFFF]"
+      }`}
+    >
       <ScrollToTop />
-      <Navbar />
+      {!isAdminRoute && <Navbar />}
 
       <div className="flex-1">
         <Routes>
@@ -195,7 +201,7 @@ function AppShell() {
         </Routes>
       </div>
 
-      <Footer />
+      {!isAdminRoute && <Footer />}
 
       <CreationModal
         creation={activeCreation}
