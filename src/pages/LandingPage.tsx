@@ -9,7 +9,7 @@ export default function LandingPage() {
   const bridalScrollRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (window.innerWidth >= 768) return;
+    if (window.innerWidth >= 640) return;
     [rtwScrollRef.current, bridalScrollRef.current].forEach((el) => {
       if (el && el.scrollWidth > el.clientWidth) {
         el.scrollLeft = (el.scrollWidth - el.clientWidth) / 2;
@@ -191,13 +191,13 @@ export default function LandingPage() {
 
                 <div
                   ref={rtwScrollRef}
-                  className="-mx-4 flex snap-x snap-mandatory gap-1 overflow-x-auto px-[16vw] pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:-mx-8 md:mx-0 md:grid md:grid-cols-3 md:gap-1 md:overflow-visible md:px-0 md:pb-0"
+                  className="-mx-4 flex snap-x snap-mandatory gap-1 overflow-x-auto px-[16vw] pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-1 sm:overflow-visible sm:px-0 sm:pb-0"
                 >
                   {rtwCards.map((item) => (
                     <Link
                       key={item.key}
                       to={item.to}
-                      className="group block w-[68vw] shrink-0 snap-center sm:w-[54vw] md:w-auto"
+                      className="group block w-[68vw] shrink-0 snap-center sm:w-auto"
                     >
                       <div className="aspect-[2/3] overflow-hidden bg-[#F6F5F3]">
                         <img
@@ -299,14 +299,14 @@ export default function LandingPage() {
 
                 <div
                   ref={bridalScrollRef}
-                  className="-mx-4 flex snap-x snap-mandatory gap-1 overflow-x-auto px-[16vw] pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:-mx-8 md:mx-0 md:grid md:grid-cols-3 md:items-start md:gap-1 md:overflow-visible md:px-0 md:pb-0"
+                  className="-mx-4 flex snap-x snap-mandatory gap-1 overflow-x-auto px-[16vw] pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:grid sm:grid-cols-3 sm:items-start sm:gap-1 sm:overflow-visible sm:px-0 sm:pb-0"
                 >
                   {bridalCards.map((item, idx) => (
                     <Link
                       key={item.key}
                       to={item.to}
-                      className={`group block w-[68vw] shrink-0 snap-center sm:w-[54vw] md:w-auto ${
-                        idx === 1 ? "md:mt-6" : ""
+                      className={`group block w-[68vw] shrink-0 snap-center sm:w-auto ${
+                        idx === 1 ? "sm:mt-4 md:mt-6" : ""
                       }`}
                     >
                       <div className="aspect-[2/3] overflow-hidden bg-[#F6F5F3]">

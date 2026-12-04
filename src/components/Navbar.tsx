@@ -61,23 +61,23 @@ export default function Navbar() {
               className="h-6 w-auto object-contain sm:h-8"
             />
             <div className="flex flex-col items-center text-center">
-              <span className="font-editorial text-base tracking-[0.16em] text-[#161412] sm:text-2xl sm:tracking-[0.22em]">
+              <span className="whitespace-nowrap font-editorial text-base tracking-[0.14em] text-[#161412] sm:text-xl sm:tracking-[0.18em] lg:text-2xl lg:tracking-[0.22em]">
                 RIAN FERNANDEZ
               </span>
-              <span className="text-[9px] uppercase tracking-[0.3em] text-[#7D633A] sm:text-[11px] sm:tracking-[0.36em]">
+              <span className="text-[9px] uppercase tracking-[0.3em] text-[#7D633A] sm:text-[10px] sm:tracking-[0.34em] lg:text-[11px] lg:tracking-[0.36em]">
                 Atelier
               </span>
             </div>
           </Link>
 
           {/* Right Utilities */}
-          <div className="flex items-center justify-self-end gap-4">
-            <div className="relative hidden items-center sm:flex">
+          <div className="flex items-center justify-self-end gap-2 lg:gap-4">
+            <div className="relative hidden shrink-0 items-center sm:flex">
               <select
                 aria-label="Select currency"
                 value={currency}
                 onChange={(e) => setCurrency(e.target.value as CurrencyCode)}
-                className="cursor-pointer appearance-none bg-transparent pr-4 text-xs uppercase tracking-[0.14em] text-[#4A443E] outline-none hover:text-[#161412]"
+                className="cursor-pointer appearance-none whitespace-nowrap bg-transparent pr-4 text-xs uppercase tracking-[0.12em] text-[#4A443E] outline-none hover:text-[#161412]"
               >
                 <option value="USD">USD $</option>
                 <option value="PHP">PHP ₱</option>
