@@ -1,10 +1,10 @@
 import React, { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
-import { MILESTONES, formatPrice, getCreationSlug } from "@/data/collections";
+import { MILESTONES } from "@/data/collections";
 import { useAtelier } from "@/context/AtelierContext";
 
 export default function LandingPage() {
-  const { creations, landingConfig, currency } = useAtelier();
+  const { creations, landingConfig } = useAtelier();
   const rtwScrollRef = useRef<HTMLDivElement>(null);
   const bridalScrollRef = useRef<HTMLDivElement>(null);
 
@@ -71,10 +71,8 @@ export default function LandingPage() {
             return {
               key: match.id,
               image: match.image,
-              title: match.title,
-              subtitle: match.subtitle,
-              priceUSD: match.priceUSD,
-              to: `/ready-to-wear/${getCreationSlug(match)}`,
+              alt: match.title,
+              to: "/ready-to-wear",
               pos: match.imagePosition || "object-top",
             };
           }
@@ -83,9 +81,7 @@ export default function LandingPage() {
             image:
               landingConfig.showcaseImages?.rtw?.[idx] ||
               "/images/hero-couture.jpg",
-            title: "Seasonal Capsule Look",
-            subtitle: "Ready-to-wear atelier silhouette",
-            priceUSD: undefined,
+            alt: `Ready-to-Wear Look ${idx + 1}`,
             to: "/ready-to-wear",
             pos: "object-top",
           };
@@ -97,9 +93,8 @@ export default function LandingPage() {
             return {
               key: match.id,
               image: match.image,
-              title: match.title,
-              subtitle: match.subtitle,
-              to: `/haute-couture/${getCreationSlug(match)}`,
+              alt: match.title,
+              to: "/haute-couture",
               pos: match.imagePosition || "object-top",
             };
           }
@@ -108,8 +103,7 @@ export default function LandingPage() {
             image:
               landingConfig.showcaseImages?.couture?.[idx] ||
               "/images/bridal-editorial.jpg",
-            title: "Atelier Silhouette Study",
-            subtitle: "Bespoke hand-draped couture commission",
+            alt: `Haute Couture Look ${idx + 1}`,
             to: "/haute-couture",
             pos: "object-top",
           };
@@ -121,9 +115,8 @@ export default function LandingPage() {
             return {
               key: match.id,
               image: match.image,
-              title: match.title,
-              subtitle: match.subtitle,
-              to: `/bridal/${getCreationSlug(match)}`,
+              alt: match.title,
+              to: "/bridal",
               pos: match.imagePosition || "object-top",
             };
           }
@@ -135,8 +128,7 @@ export default function LandingPage() {
           return {
             key: `bridal-fallback-${idx}`,
             image: fallbackBridalImage,
-            title: "Bespoke Bridal Fittings",
-            subtitle: "Custom cathedral veil & silhouette study",
+            alt: `Bridal Couture Look ${idx + 1}`,
             to: "/bridal",
             pos: "object-top",
           };
@@ -148,31 +140,11 @@ export default function LandingPage() {
             return {
               key: match.id,
               image: match.image,
-              title: match.title,
-              subtitle: match.subtitle,
-              meta: match.collection || "Archival Piece",
-              to: `/atelier-archive/${getCreationSlug(match)}`,
+              alt: match.title,
+              to: "/atelier-archive",
               pos: match.imagePosition || "object-top",
             };
           }
-          const fallbackLabels = [
-            {
-              title: "Past Couture Study",
-              subtitle: "Preserved silhouette from earlier salon presentations",
-              meta: "Atelier Vault",
-            },
-            {
-              title: "Archival Bridal Edition",
-              subtitle: "Heirloom lace & hand-beaded gown study",
-              meta: "Bridal Archive",
-            },
-            {
-              title: "Capsule Presentation",
-              subtitle: "Rare studio piece from the house collection",
-              meta: "House Archive",
-            },
-          ];
-          const fallback = fallbackLabels[idx];
           const defaultImgs = [
             "/images/hero-couture.jpg",
             "/images/bridal-editorial.jpg",
@@ -182,9 +154,7 @@ export default function LandingPage() {
             key: `archive-fallback-${idx}`,
             image:
               landingConfig.showcaseImages?.archive?.[idx] || defaultImgs[idx],
-            title: fallback.title,
-            subtitle: fallback.subtitle,
-            meta: fallback.meta,
+            alt: `Atelier Archive Look ${idx + 1}`,
             to: "/atelier-archive",
             pos: "object-top",
           };
@@ -197,7 +167,7 @@ export default function LandingPage() {
               id="landing-rtw"
               className="scroll-mt-20 bg-[#FFFFFF] px-4 py-12 sm:px-8 md:flex md:min-h-[calc(100svh-5rem)] md:flex-col md:justify-center md:py-6 lg:px-10 lg:py-8"
             >
-              <div className="mx-auto w-full max-w-[1600px] md:max-w-[min(1600px,calc((100svh-17.75rem)*2))]">
+              <div className="mx-auto w-full max-w-[1600px] md:max-w-[min(1600px,calc((100svh-14.5rem)*2))]">
                 <div className="mb-6 flex flex-col items-center text-center md:mb-6">
                   <p className="text-[10px] font-medium uppercase tracking-[0.3em] text-[#7D633A]">
                     Seasonal Capsule
@@ -224,24 +194,9 @@ export default function LandingPage() {
                       <div className="aspect-[2/3] overflow-hidden bg-[#F6F5F3]">
                         <img
                           src={item.image}
-                          alt={item.title}
+                          alt={item.alt}
                           className={`h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 ${item.pos}`}
                         />
-                      </div>
-                      <div className="mt-3 flex items-baseline justify-between gap-4">
-                        <div>
-                          <h3 className="font-editorial text-lg text-[#161412] transition-colors group-hover:text-[#7D633A] lg:text-xl">
-                            {item.title}
-                          </h3>
-                          <p className="mt-0.5 line-clamp-1 text-xs text-[#4A443E]">
-                            {item.subtitle}
-                          </p>
-                        </div>
-                        {typeof item.priceUSD === "number" && (
-                          <span className="shrink-0 text-xs font-medium tracking-[0.08em] text-[#161412]">
-                            {formatPrice(item.priceUSD, currency)}
-                          </span>
-                        )}
                       </div>
                     </Link>
                   ))}
@@ -303,18 +258,9 @@ export default function LandingPage() {
                     >
                       <img
                         src={item.image}
-                        alt={item.title}
+                        alt={item.alt}
                         className={`h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 ${item.pos}`}
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#161412]/80 via-[#161412]/15 to-transparent" />
-                      <div className="absolute inset-x-0 bottom-0 p-4 text-[#FFFFFF] lg:p-5">
-                        <p className="font-editorial text-lg font-normal lg:text-xl">
-                          {item.title}
-                        </p>
-                        <p className="mt-0.5 line-clamp-2 text-[11px] text-[#EDE6DC]">
-                          {item.subtitle}
-                        </p>
-                      </div>
                     </Link>
                   ))}
                 </div>
@@ -326,7 +272,7 @@ export default function LandingPage() {
               id="landing-bridal"
               className="scroll-mt-20 border-t border-[#161412]/10 bg-[#FFFFFF] px-4 py-12 sm:px-8 md:flex md:min-h-[calc(100svh-5rem)] md:flex-col md:justify-center md:py-6 lg:px-10 lg:py-8"
             >
-              <div className="mx-auto w-full max-w-[1600px] md:max-w-[min(1600px,calc((100svh-19.25rem)*2))]">
+              <div className="mx-auto w-full max-w-[1600px] md:max-w-[min(1600px,calc((100svh-16rem)*2))]">
                 <div className="mb-6 flex flex-col items-center text-center md:mb-6">
                   <p className="text-[10px] font-medium uppercase tracking-[0.3em] text-[#7D633A]">
                     Bespoke Bridal
@@ -354,22 +300,9 @@ export default function LandingPage() {
                       <div className="aspect-[2/3] overflow-hidden bg-[#F6F5F3]">
                         <img
                           src={item.image}
-                          alt={item.title}
+                          alt={item.alt}
                           className={`h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 ${item.pos}`}
                         />
-                      </div>
-                      <div className="mt-3 flex items-baseline justify-between gap-4">
-                        <div>
-                          <h3 className="font-editorial text-lg text-[#161412] transition-colors group-hover:text-[#7D633A] lg:text-xl">
-                            {item.title}
-                          </h3>
-                          <p className="mt-0.5 line-clamp-1 text-xs text-[#4A443E]">
-                            {item.subtitle}
-                          </p>
-                        </div>
-                        <span className="shrink-0 text-[10px] uppercase tracking-[0.22em] text-[#7D633A]">
-                          Discover
-                        </span>
                       </div>
                     </Link>
                   ))}
@@ -430,18 +363,9 @@ export default function LandingPage() {
                     >
                       <img
                         src={item.image}
-                        alt={item.title}
+                        alt={item.alt}
                         className={`h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 ${item.pos}`}
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#161412]/80 via-[#161412]/15 to-transparent" />
-                      <div className="absolute inset-x-0 bottom-0 p-4 text-[#FFFFFF] lg:p-5">
-                        <p className="font-editorial text-lg font-normal lg:text-xl">
-                          {item.title}
-                        </p>
-                        <p className="mt-0.5 line-clamp-2 text-[11px] text-[#EDE6DC]">
-                          {item.subtitle}
-                        </p>
-                      </div>
                     </Link>
                   ))}
                 </div>
