@@ -1,10 +1,21 @@
-import React from "react";
+import React, { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { MILESTONES, formatPrice, getCreationSlug } from "@/data/collections";
 import { useAtelier } from "@/context/AtelierContext";
 
 export default function LandingPage() {
   const { creations, landingConfig, currency } = useAtelier();
+  const rtwScrollRef = useRef<HTMLDivElement>(null);
+  const bridalScrollRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (window.innerWidth >= 768) return;
+    [rtwScrollRef.current, bridalScrollRef.current].forEach((el) => {
+      if (el && el.scrollWidth > el.clientWidth) {
+        el.scrollLeft = (el.scrollWidth - el.clientWidth) / 2;
+      }
+    });
+  }, []);
 
   const scrollToSection = (id: string) => {
     const el = document.getElementById(id);
@@ -200,12 +211,15 @@ export default function LandingPage() {
                   </p>
                 </div>
 
-                <div className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:grid md:grid-cols-3 md:gap-5 md:overflow-visible md:pb-0">
+                <div
+                  ref={rtwScrollRef}
+                  className="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-[16vw] pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:-mx-8 md:mx-0 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible md:px-0 md:pb-0"
+                >
                   {rtwCards.map((item) => (
                     <Link
                       key={item.key}
                       to={item.to}
-                      className="group block w-[74vw] shrink-0 snap-start sm:w-[46vw] md:w-auto"
+                      className="group block w-[68vw] shrink-0 snap-center sm:w-[54vw] md:w-auto"
                     >
                       <div className="aspect-[2/3] overflow-hidden bg-[#F6F5F3]">
                         <img
@@ -325,12 +339,15 @@ export default function LandingPage() {
                   </p>
                 </div>
 
-                <div className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:grid md:grid-cols-3 md:items-start md:gap-5 md:overflow-visible md:pb-0">
+                <div
+                  ref={bridalScrollRef}
+                  className="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-[16vw] pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:-mx-8 md:mx-0 md:grid md:grid-cols-3 md:items-start md:gap-5 md:overflow-visible md:px-0 md:pb-0"
+                >
                   {bridalCards.map((item, idx) => (
                     <Link
                       key={item.key}
                       to={item.to}
-                      className={`group block w-[74vw] shrink-0 snap-start sm:w-[46vw] md:w-auto ${
+                      className={`group block w-[68vw] shrink-0 snap-center sm:w-[54vw] md:w-auto ${
                         idx === 1 ? "md:mt-6" : ""
                       }`}
                     >
