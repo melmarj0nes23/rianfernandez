@@ -1,3 +1,9 @@
+import {
+  escapeHtml,
+  renderAtelierEmail,
+  sendResendEmail,
+} from "../../_lib/resend";
+
 interface D1PreparedStatement {
   bind(...values: unknown[]): D1PreparedStatement;
   run(): Promise<unknown>;
@@ -9,7 +15,10 @@ interface D1Database {
 
 interface Env {
   DB?: D1Database;
+  RESEND_API_KEY?: string;
 }
+
+const ATELIER_NOTIFICATION_EMAIL = "rianfernandez888@gmail.com";
 
 export const onRequestPost = async ({
   request,
@@ -84,6 +93,83 @@ export const onRequestPost = async ({
       now
     )
     .run();
+
+  if (env.RESEND_API_KEY) {
+    const isAcquisition = kind === "acquisition";
+    const itemsListHtml =
+      payload.items.length > 0
+        ? `<p style="margin:12px 0 4px;"><strong>Selected Pieces:</strong></p><ul style="margin:0;padding-left:18px;">${payload.items
+            .map(
+              (item) =>
+                `<li>${escapeHtml(item.title)}${
+                  item.size ? ` · Size ${escapeHtml(item.size)}` : ""
+                }${item.quantity && item.quantity > 1 ? ` × ${item.quantity}` : ""}</li>`
+            )
+            .join("")}</ul>`
+        : "";
+
+    const summaryRows = [
+      `<p style="margin:0 0 6px;"><strong>Reference:</strong> ${escapeHtml(id)}</p>`,
+      payload.salon || payload.inquiryType
+        ? `<p style="margin:0 0 6px;"><strong>Salon / Service:</strong> ${escapeHtml(
+            [payload.salon, payload.inquiryType].filter(Boolean).join(" · ")
+          )}</p>`
+        : "",
+      payload.preferredDate
+        ? `<p style="margin:0 0 6px;"><strong>Preferred Date:</strong> ${escapeHtml(
+            payload.preferredDate
+          )}</p>`
+        : "",
+    ]
+      .filter(Boolean)
+      .join("");
+
+    await Promise.all([
+      sendResendEmail(env.RESEND_API_KEY, {
+        to: clientEmail,
+        subject: isAcquisition
+          ? "Acquisition Inquiry Received — Rian Fernandez Atelier"
+          : "Private Consultation Request Received — Rian Fernandez Atelier",
+        html: renderAtelierEmail({
+          eyebrow: "Private Client Services",
+          headline: `We Have Received Your Request, ${clientName}.`,
+          bodyHtml: `<p style="margin:0 0 16px;">Thank you for reaching out to Rian Fernandez Atelier. Our salon concierge is reviewing your request and will respond personally within 24 hours to confirm arrangements.</p><div style="background:#F6F5F3;padding:16px;border-left:2px solid #7D633A;">${summaryRows}${itemsListHtml}</div>`,
+          ctaLabel: "Return to the Atelier",
+          ctaUrl: "https://rian-fernandez.com/",
+        }),
+      }),
+      sendResendEmail(env.RESEND_API_KEY, {
+        to: ATELIER_NOTIFICATION_EMAIL,
+        replyTo: clientEmail,
+        subject: `[New ${isAcquisition ? "Acquisition" : "Appointment"}] ${clientName}${
+          payload.salon || payload.inquiryType
+            ? ` — ${payload.salon || payload.inquiryType}`
+            : ""
+        }`,
+        html: renderAtelierEmail({
+          eyebrow: "Atelier Concierge Dispatch",
+          headline: `New ${isAcquisition ? "Acquisition" : "Consultation"} Inquiry`,
+          bodyHtml: `<p style="margin:0 0 6px;"><strong>Client:</strong> ${escapeHtml(
+            clientName
+          )} (${escapeHtml(clientEmail)})</p>${
+            payload.clientPhone
+              ? `<p style="margin:0 0 6px;"><strong>Phone:</strong> ${escapeHtml(
+                  payload.clientPhone
+                )}</p>`
+              : ""
+          }${summaryRows}${
+            payload.notes
+              ? `<p style="margin:12px 0 0;"><strong>Notes:</strong><br/>${escapeHtml(
+                  payload.notes
+                ).replace(/\n/g, "<br/>")}</p>`
+              : ""
+          }${itemsListHtml}`,
+          ctaLabel: "Open in Admin Inquiries",
+          ctaUrl: "https://rian-fernandez.com/admin/inquiries",
+        }),
+      }),
+    ]);
+  }
 
   return Response.json({ ok: true, persisted: true, id });
 };

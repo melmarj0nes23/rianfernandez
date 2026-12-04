@@ -1,6 +1,8 @@
+import { renderAtelierEmail, sendResendEmail } from "../../_lib/resend";
+
 interface D1PreparedStatement {
   bind(...values: unknown[]): D1PreparedStatement;
-  run(): Promise<unknown>;
+  run(): Promise<{ meta?: { changes?: number } }>;
 }
 
 interface D1Database {
@@ -9,6 +11,7 @@ interface D1Database {
 
 interface Env {
   DB?: D1Database;
+  RESEND_API_KEY?: string;
 }
 
 export const onRequestPost = async ({
@@ -28,11 +31,27 @@ export const onRequestPost = async ({
     return Response.json({ ok: true, persisted: false });
   }
 
-  await env.DB.prepare(
+  const result = await env.DB.prepare(
     "INSERT OR IGNORE INTO subscribers (email, created_at) VALUES (?, ?)"
   )
     .bind(normalized, Date.now())
     .run();
+
+  const isNewSubscriber = (result?.meta?.changes ?? 1) > 0;
+  if (isNewSubscriber && env.RESEND_API_KEY) {
+    await sendResendEmail(env.RESEND_API_KEY, {
+      to: normalized,
+      subject: "Welcome to The Inner Circle — Rian Fernandez Atelier",
+      html: renderAtelierEmail({
+        eyebrow: "The Inner Circle · Est. 2012",
+        headline: "Welcome to the Atelier.",
+        bodyHtml:
+          "<p style='margin:0 0 12px;'>Thank you for joining <strong>The Inner Circle</strong> of Rian Fernandez Atelier.</p><p style='margin:0;'>You will be among the first to receive private previews of upcoming haute couture and bridal presentations, capsule Ready-to-Wear releases, and salon dispatches from Manila and Alcala.</p>",
+        ctaLabel: "Explore the Atelier",
+        ctaUrl: "https://rian-fernandez.com/",
+      }),
+    });
+  }
 
   return Response.json({ ok: true, persisted: true });
 };
