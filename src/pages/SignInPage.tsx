@@ -1,9 +1,11 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useSignIn } from "@clerk/react/legacy";
+import { useAtelier } from "@/context/AtelierContext";
 
 export default function SignInPage() {
   const { isLoaded, signIn, setActive } = useSignIn();
+  const { landingConfig } = useAtelier();
   const navigate = useNavigate();
 
   const [email, setEmail] = useState("");
@@ -109,9 +111,9 @@ export default function SignInPage() {
         {/* Left Editorial Image */}
         <div className="relative hidden overflow-hidden bg-[#F6F5F3] lg:col-span-5 lg:block">
           <img
-            src="/images/bridal-editorial.jpg"
+            src={landingConfig.heroImage || "/images/og-cover.jpg"}
             alt="Rian Fernandez Atelier Private Client"
-            className="h-full w-full object-cover object-top"
+            className="h-full w-full object-cover object-center"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#161412]/90 via-[#161412]/45 to-transparent" />
           <div className="absolute inset-x-0 bottom-0 p-9 text-[#FFFFFF]">
