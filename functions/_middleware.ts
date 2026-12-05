@@ -131,22 +131,6 @@ function toAbsoluteUrl(origin: string, img: string): string {
   return `${origin}${img.startsWith("/") ? "" : "/"}${img}`;
 }
 
-function toSocialOgUrl(origin: string, img: string): string {
-  const abs = toAbsoluteUrl(origin, img);
-  try {
-    const parsed = new URL(abs);
-    if (
-      parsed.hostname === "rian-fernandez.com" ||
-      parsed.hostname.endsWith(".rian-fernandez.com")
-    ) {
-      return `${origin}/cdn-cgi/image/width=1200,height=630,fit=cover,gravity=0.5x0.15,format=jpeg,quality=85/${abs}`;
-    }
-  } catch {
-    // Fallback to untransformed URL
-  }
-  return abs;
-}
-
 export const onRequest = async ({
   request,
   env,
@@ -231,7 +215,7 @@ export const onRequest = async ({
     if (matched) {
       pageTitle = `${matched.title} | Rian Fernandez Atelier`;
       pageDescription = matched.subtitle || pageDescription;
-      pageImage = toSocialOgUrl(origin, matched.image);
+      pageImage = toAbsoluteUrl(origin, matched.image);
       pageImageAlt = matched.title;
     }
   } else if (STATIC_ROUTE_META[path]) {
